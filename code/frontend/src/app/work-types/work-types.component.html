@@ -102,7 +102,7 @@
  </p-table>
  <p-contextMenu #cm [model]="items"></p-contextMenu>
 </div>
-<p-dialog [header]="newWorkType? 'Nowy typ zlecenia' : 'Modyfikacja typu zlecenia'" [(visible)]="displayEditDialog" [responsive]="true" [minWidth]="800">
+<p-dialog [header]="newWorkType? 'Nowy typ zlecenia' : 'Modyfikacja typu zlecenia'" [(visible)]="displayEditDialog" [responsive]="true" [style]="{'minWidth': '800'}">
     <form name="f" (ngSubmit)="f.form?.valid && save()" #f="ngForm">
         <div class="ui-grid ui-grid-responsive ui-fluid" *ngIf="editedWorkType">
 

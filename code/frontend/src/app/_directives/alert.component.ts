@@ -1,6 +1,7 @@
-import { Component, OnDestroy } from '@angular/core';
+import { Component, OnDestroy, Injectable } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { Message } from 'primeng/api';
+import { MessageService } from 'primeng/api';
 
 import { AlertService, AuthenticationService } from '../_services/index';
 import { User } from '../_models/user';
@@ -9,14 +10,15 @@ import { User } from '../_models/user';
     selector: 'alert',
     templateUrl: 'alert.component.html'
 })
-
+@Injectable({
+  providedIn: 'root'
+})
 export class AlertComponent implements OnDestroy {
     private subscription: Subscription;
     private subLogin: Subscription;
 
-    growlMsgs: Message[] = [];
     lastMessage: Message[] = [];
-    constructor(private alertService: AlertService, private authService: AuthenticationService) {
+    constructor(private alertService: AlertService, private authService: AuthenticationService, private messageService: MessageService) {
         // subscribe to alert messages
         this.subscription = alertService.getMessage().subscribe(message => this.handleMessage(message));
         this.subLogin = this.authService.userAsObs.subscribe(user => this.clean(user));
@@ -37,15 +39,10 @@ export class AlertComponent implements OnDestroy {
     private handleMessage(message: Message):void {
         if (message !== undefined) {
 
-            console.log("growl: "+JSON.stringify(message)  );
-            this.growlMsgs.push(message);           
+            console.log("toast: " + JSON.stringify(message));
             this.lastMessage.push(message);
-
-            setTimeout(() =>
-                {
-                    this.removeGrowl(message);
-                },
-                10000);
+            message.life = 10000;
+            this.messageService.add(message);
         }
         else {
             this.lastMessage = [];
@@ -53,13 +50,4 @@ export class AlertComponent implements OnDestroy {
  
     }
 
-    private removeGrowl(message:Message):void {
-        let newMessages: Message[] = [];
-        for (let m of this.growlMsgs) {
-            if (m.detail !== message.detail) {
-                newMessages.push(m);
-            }
-        }
-        this.growlMsgs = newMessages;
-    }
 }

@@ -276,7 +276,7 @@
     </p-accordionTab>
 </p-accordion>
 <p-dialog *ngIf="aSelectedPayroll?.periodDate" [header]="'Akceptacja płac za okres '+aSelectedPayroll.periodDate"
-    [(visible)]="displayApproveDialog" [responsive]="true" [minWidth]="500" [width]="800">
+    [(visible)]="displayApproveDialog" [responsive]="true" [style]="{'minWidth': '500', 'width': '800'}">
     <form name="f" (ngSubmit)="f.form?.valid && approve()" #f="ngForm">
         <div class="ui-grid ui-grid-responsive ui-fluid">
             <div class="form-group" [ngClass]="{ 'has-error': f.submitted && !overTimeFactor?.valid }">
@@ -308,8 +308,7 @@
     </form>
 </p-dialog>
 <p-dialog *ngIf="approvedPayroll" [(visible)]="displayApproveResultDialog"
-    [header]="'Zatwierdzone płace za okres '+approvedPayroll[0].periodDate" [responsive]="true" [minWidth]="1400"
-    [width]="1400">
+    [header]="'Zatwierdzone płace za okres '+approvedPayroll[0].periodDate" [responsive]="true" [style]="{'minWidth': '1400', 'width': '1400'}">
     <p-panel header="Zatwierdzone" *ngIf="approvedPayroll">
         <div class="ui-grid-row" style="margin-top: 10px;">
             <div class="ui-grid-col-11">
@@ -405,7 +404,7 @@
     </p-panel>
 </p-dialog>
 <p-dialog [(visible)]="completedOrderService.displayCompletedOrdersDialog"
-    [header]="'Zlecenia zrealizowane ('+completedOrderService.completedOrders.length+')'" [minWidth]="800" 
+    [header]="'Zlecenia zrealizowane ('+completedOrderService.completedOrders.length+')'" [style]="{'minWidth': '800'}"
     [responsive]="true" [blockScroll]="false" [resizable]= "true">
     <app-wo-list [listToDisplay]="completedOrderService.completedOrders" [exportFileName]="'Zlecenia zrealizowane'"></app-wo-list>
 </p-dialog>

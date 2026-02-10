@@ -89,7 +89,7 @@
     </ng-template>
   </p-table>
   <p-contextMenu #cm [model]="items"></p-contextMenu>
-  <p-dialog *ngIf="operator.roleCode.indexOf('PR') >= 0" [(visible)]="displayUserHistoryDialog" [header]="'Historia '+selectedUser?.email" [minWidth]="900" [responsive]="true" [blockScroll]="true" [contentStyle]="{'height': '900px'}">
+  <p-dialog *ngIf="operator.roleCode.indexOf('PR') >= 0" [(visible)]="displayUserHistoryDialog" [header]="'Historia '+selectedUser?.email" [responsive]="true" [blockScroll]="true" [contentStyle]="{'height': '900px', 'minWidth': '900'}">
     <app-user-history [selectedUser]="selectedUser" [staff]="users"></app-user-history>
   </p-dialog>
 </div>

@@ -9,7 +9,7 @@
           powtórną generacją w zakładce "Zlecenia" cofnięto status WO zawartego w protokole na "Wydane"</p>
         <p>3. Aby wyświetlić zlecenia nie gotowe do protokołu należy klinkąć przycisk "Zlecenia nie gotowe"</p>
         <button type="button" pButton (click)="showNotReadyWoDetails()" label="Zlecenia nie gotowe"></button>
-        <p-dialog [(visible)]="displayNotReadyForProtocolDetailsDialog" header="Zlecenia nie gotowe do protokołu" [minWidth]="600"
+        <p-dialog [(visible)]="displayNotReadyForProtocolDetailsDialog" header="Zlecenia nie gotowe do protokołu" [style]="{'minWidth': '600'}"
           [responsive]="true" [blockScroll]="false" [contentStyle]="{'height': '800px'}">
           <app-wo-list [listToDisplay]="ordersNotReady" [exportFileName]="'Zlecenia nie gotowe do protokołu'"></app-wo-list>
         </p-dialog>
@@ -217,12 +217,11 @@
       </ng-template>
     </p-table>
   </div>
-  <p-dialog [(visible)]="displayDetailsDialog" [header]="'Zamówienie '+selectedOrder?.workNo" [minWidth]="600"
+  <p-dialog [(visible)]="displayDetailsDialog" [header]="'Zamówienie '+selectedOrder?.workNo" [style]="{'minWidth': '600'}"
   [responsive]="true" [blockScroll]="false" [contentStyle]="{'height': '800px'}" [positionTop]="20">
   <app-wo-details [selectedOrder]="selectedOrder"></app-wo-details>
 </p-dialog>
-  <p-dialog header="Protokół dla zleceń" [(visible)]="displayClearingDialog" [responsive]="true" [minWidth]="500"
-    [width]="800">
+  <p-dialog header="Protokół dla zleceń" [(visible)]="displayClearingDialog" [responsive]="true" [style]="{'minWidth': '500', 'width': '800'}">
     <div class="ui-grid ui-grid-responsive ui-fluid">
       <div class="ui-grid-row" style="margin-top: 10px;">
         <span>Ilość zleceń: {{selectedOrders?.length}}</span>

@@ -29,11 +29,10 @@ import {CalendarModule} from 'primeng/calendar'
 import {ChartModule} from 'primeng/chart'
 import {ColorPickerModule} from 'primeng/colorpicker';
 import {ContextMenuModule} from 'primeng/contextmenu'
-import {DataGridModule} from 'primeng/datagrid'
 import {DialogModule} from 'primeng/dialog'
 import {DropdownModule} from 'primeng/dropdown'
 import {FieldsetModule} from 'primeng/fieldset'
-import {GrowlModule} from 'primeng/growl'
+import {ToastModule} from 'primeng/toast';
 import {InplaceModule} from 'primeng/inplace'
 import {InputMaskModule} from 'primeng/inputmask'
 import {InputTextareaModule} from 'primeng/inputtextarea'
@@ -42,15 +41,15 @@ import {MenubarModule} from 'primeng/menubar'
 import {MenuItem} from 'primeng/api'
 import {MessagesModule} from 'primeng/messages';
 import {MessageModule} from 'primeng/message';
+import {MessageService} from 'primeng/api';
 import {OverlayPanelModule} from 'primeng/overlaypanel'
 import {PanelModule} from 'primeng/panel'
 import {PasswordModule} from 'primeng/password'
 import {ProgressBarModule} from 'primeng/progressbar'
 import {ProgressSpinnerModule} from 'primeng/progressspinner'
 import {RadioButtonModule} from 'primeng/radiobutton'
-import {ScheduleModule} from 'primeng/schedule'
+import {FullCalendarModule} from 'primeng/fullcalendar';
 import {SelectButtonModule} from 'primeng/selectbutton'
-import {SharedModule} from 'primeng/shared'
 import {TabMenuModule} from 'primeng/tabmenu'
 import {TabViewModule} from 'primeng/tabview'
 import {TooltipModule} from 'primeng/tooltip'
@@ -108,7 +107,7 @@ import { ReportService } from './_services/report.service';
         BrowserModule,
         FormsModule,
         ReactiveFormsModule,
-        AccordionModule, ProgressSpinnerModule, InplaceModule, ProgressBarModule, OverlayPanelModule, ChartModule, TooltipModule, ScheduleModule, GrowlModule, MessagesModule, MessageModule, InputTextModule, InputTextareaModule, InputMaskModule, PasswordModule, TabViewModule,TabMenuModule,PanelModule,DropdownModule,SelectButtonModule,FieldsetModule,ButtonModule,CalendarModule,RadioButtonModule,DialogModule,ContextMenuModule,AutoCompleteModule,MenubarModule,ColorPickerModule,ToolbarModule,
+        AccordionModule, ProgressSpinnerModule, InplaceModule, ProgressBarModule, OverlayPanelModule, ChartModule, TooltipModule, FullCalendarModule, ToastModule, MessagesModule, MessageModule, InputTextModule, InputTextareaModule, InputMaskModule, PasswordModule, TabViewModule,TabMenuModule,PanelModule,DropdownModule,SelectButtonModule,FieldsetModule,ButtonModule,CalendarModule,RadioButtonModule,DialogModule,ContextMenuModule,AutoCompleteModule,MenubarModule,ColorPickerModule,ToolbarModule,
         BrowserAnimationsModule,
         TableModule,
         SliderModule,
@@ -156,10 +155,11 @@ import { ReportService } from './_services/report.service';
         UsersLeaveCancellationComponent,
         RateValidatorDirective,
         ProjectFactorValidatorDirective,
-      WoGenericListComponent
+        WoGenericListComponent
    ],
 
     providers: [
+        MessageService,
         AlertService,
         AuthGuard,
         AuthenticationService,

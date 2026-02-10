@@ -18,7 +18,7 @@
 
     <div *ngIf="operator?.roleCode?.indexOf('PR') != -1">
       <button type="button" pButton (click)="displayUserHistoryDialog=true" icon="fa fa-search" label="Historia"></button>
-      <p-dialog [(visible)]="displayUserHistoryDialog" [header]="'Historia '+selectedUser?.user?.email" [minWidth]="900" [responsive]="true" [blockScroll]="true" [contentStyle]="{'height': '900px'}">
+      <p-dialog [(visible)]="displayUserHistoryDialog" [header]="'Historia '+selectedUser?.user?.email" [responsive]="true" [blockScroll]="true" [contentStyle]="{'height': '900px', 'minWidth': '900'}">
         <app-user-history [selectedUser]="selectedUser?.user" [staff]="users"></app-user-history>
       </p-dialog>
       <button *ngIf="selectedUser?.user?.roleCode?.indexOf('VE') == -1 && selectedUser?.user?.isEmployed == 'Y'" type="button" pButton (click)="showDismissDialog()" icon="fa fa-window-close" label="Zakończ współprace" class="ui-button-warning"></button>

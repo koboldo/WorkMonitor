@@ -83,7 +83,7 @@ loadingIcon="fa fa-spinner" csvSeparator=";" [exportFilename]="_exportFileName" 
 </ng-template>
 </p-table>
 
-<p-dialog [(visible)]="displayDetailsDialog" [header]="'Zamówienie '+selectedOrder?.workNo" [minWidth]="600"
+<p-dialog [(visible)]="displayDetailsDialog" [header]="'Zamówienie '+selectedOrder?.workNo" [style]="{width: '70vw'}"
     [responsive]="true" [blockScroll]="false" [contentStyle]="{'height': '800px'}">
     <app-wo-details [selectedOrder]="selectedOrder"></app-wo-details>
   </p-dialog>

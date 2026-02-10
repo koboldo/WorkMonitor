@@ -4,8 +4,6 @@ import { DecimalPipe } from '@angular/common';
 import { Observable }    from 'rxjs';
 import { catchError, map, tap, delay, mergeMap } from 'rxjs/operators';
 
-
-
 import { User, UserReport, RelatedItem, Order, WorkType, CodeValue, Timesheet } from '../_models/index';
 import { WOService, RelatedItemService, UserService, DictService, AlertService, WorkTypeService, AuthenticationService, ToolsService, TimesheetService } from '../_services/index';
 import { Calendar } from '../_models/calendar';
@@ -180,6 +178,7 @@ export class ReportMonitorEngineersComponent implements OnInit {
                 let event: any = {};
                 event.start = order.assignedDate;
                 event.orderId = order.id;
+                event.id = order.id;
                 event.color = this.workTypeService.getWorkTypeColor(order); //this.toolsService.getOrderColor(order.typeCode);
                 if (order.doneDate) {
                     event.title = order.workNo;

@@ -1,7 +1,7 @@
 <p-panel [header]="dictService.getWorkStatus(orderStatus)+' zlecenia'">
   <div style="margin-top: 5px" *ngIf="orders" class="ui-g">
-    <p-dialog [(visible)]="displayDetailsDialog" [header]="'Zamówienie '+selectedOrder?.workNo" [minWidth]="600"
-      [responsive]="true" [blockScroll]="true" [contentStyle]="{'height': '800px'}">
+    <p-dialog [(visible)]="displayDetailsDialog" [header]="'Zamówienie '+selectedOrder?.workNo"
+      [responsive]="true" [blockScroll]="true" [contentStyle]="{'height': '800px', 'width': '600'}">
       <app-wo-details [selectedOrder]="selectedOrder"></app-wo-details>
     </p-dialog>
     <p-table  [scrollable]="true" #tt dataKey="id" [columns]="cols" [value]="orders" [rows]="20" [paginator]="true" [resizableColumns]="true"
@@ -91,7 +91,7 @@
     <p-contextMenu #cm [model]="items"></p-contextMenu>
   </div>
   <p-dialog [header]="'Dodawanie komentarza do zlecenia nr '+selectedOrder?.workNo" [(visible)]="displayAddComment"
-    [responsive]="true" [minWidth]="900">
+    [responsive]="true" [style]="{'width': '900'}">
     <div class="ui-grid-row" style="max-width: 900px;">
       <div class="ui-grid-col-6" style="margin-top: 10px;">
         <p-fieldset legend="Detale zlecenia"

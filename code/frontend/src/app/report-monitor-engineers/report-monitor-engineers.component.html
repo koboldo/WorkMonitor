@@ -182,12 +182,12 @@
     </div>
 </div>
 <!-- defaultDate="2017-11-01" -->
-<p-dialog *ngIf="selectedReport" [header]="selectedReport?.firstName +' '+selectedReport?.lastName +' ('+selectedReport?.timeUtilizationPercentage+'%)'" [(visible)]="schedulerDisplay" [responsive]="true" [minWidth]="800" [width]="800">
+<p-dialog *ngIf="selectedReport" [header]="selectedReport?.firstName +' '+selectedReport?.lastName +' ('+selectedReport?.timeUtilizationPercentage+'%)'" [(visible)]="schedulerDisplay" [responsive]="true" [style]="{'minWidth': '800'}">
     <div class="ui-grid ui-grid-responsive ui-fluid">
-        <p-schedule [events]="schedulerEvents" [header]="schedulerHeader" [eventLimit]="8" [editable]="false" (onEventClick)="handleOrderClick($event)" [locale]="'pl'"></p-schedule>
+        <p-fullCalendar [events]="schedulerEvents" [header]="schedulerHeader" [eventLimit]="8" [editable]="false" (onEventClick)="handleOrderClick($event)" [locale]="'pl'"></p-fullCalendar>
     </div>
 </p-dialog>
-<p-dialog [header]="selectedOrder?.workNo + (selectedOrder?.doneDate? ' wykonano': ' w realizacji...' )" [(visible)]="orderDialogDisplay" [responsive]="true" [minWidth]="800" [width]="900" [blockScroll]="true" [contentStyle]="{'height': '800px'}">
+<p-dialog [header]="selectedOrder?.workNo + (selectedOrder?.doneDate? ' wykonano': ' w realizacji...' )" [(visible)]="orderDialogDisplay" [responsive]="true" [style]="{'minWidth': '800', 'width': '900'}" [blockScroll]="true" [contentStyle]="{'height': '800px'}">
     <div *ngIf="selectedOrder?.workNo">
         <div class="ui-grid-row">
             <div class="ui-grid-col-12">
@@ -214,7 +214,7 @@
     </div>
 </p-dialog>
 <p-dialog [header]="selectedReport?.firstName +' '+ selectedReport?.lastName+' zlecenia od '+toolsService.formatDate(this.afterDate, 'yyyy-MM-dd')+' do '+toolsService.formatDate(this.beforeDate, 'yyyy-MM-dd')"
- [(visible)]="doneOrdersDialogDisplay" [minWidth]="900" [style]="{'margin':'10px'}" [responsive]="true" [blockScroll]="true">
+ [(visible)]="doneOrdersDialogDisplay" [style]="{'minWidth':'900', 'margin':'10px'}" [responsive]="true" [blockScroll]="true">
     <div *ngIf="selectedReport?.workOrders">
         <div class="ui-grid-row">
             <p-table #ordersTable dataKey="id" [columns]="colsForOrdersTable" [value]="selectedReport.workOrders" [rows]="20" [paginator]="true"

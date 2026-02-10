@@ -10,31 +10,32 @@
       "prefix": "app",
       "schematics": {
         "@schematics/angular:class": {
-          "spec": false
+          "skipTests": true
         },
         "@schematics/angular:component": {
-          "spec": false
+          "skipTests": true
         },
         "@schematics/angular:directive": {
-          "spec": false
+          "skipTests": true
         },
         "@schematics/angular:guard": {
-          "spec": false
+          "skipTests": true
         },
         "@schematics/angular:module": {
-          "spec": false
+          "skipTests": true
         },
         "@schematics/angular:pipe": {
-          "spec": false
+          "skipTests": true
         },
         "@schematics/angular:service": {
-          "spec": false
+          "skipTests": true
         }
       },
       "architect": {
         "build": {
           "builder": "@angular-devkit/build-angular:browser",
           "options": {
+            "aot": true,
             "outputPath": "bot",
             "index": "src/index.html",
             "main": "src/main.ts",
@@ -64,22 +65,28 @@
           },
           "configurations": {
             "production": {
+              "budgets": [
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "6kb"
+                }
+              ],
               "fileReplacements": [
                 {
-                  "replace":  "src/environments/environment.ts",
-                  "with":     "src/environments/environment.prod.ts"
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.prod.ts"
                 },
                 {
-                  "replace":  "src/environments/background.css",
-                  "with":     "src/environments/background.prod.css"
+                  "replace": "src/environments/background.css",
+                  "with": "src/environments/background.prod.css"
                 },
                 {
-                  "replace":  "src/assets/bot.jpg",
-                  "with":     "src/assets/bot.prod.jpg"
+                  "replace": "src/assets/bot.jpg",
+                  "with": "src/assets/bot.prod.jpg"
                 },
                 {
-                  "replace":  "src/assets/projects-banner-m2.png",
-                  "with":     "src/assets/projects-banner-m2.prod.png"
+                  "replace": "src/assets/projects-banner-m2.png",
+                  "with": "src/assets/projects-banner-m2.prod.png"
                 }
               ],
               "optimization": true,
@@ -170,5 +177,8 @@
       }
     }
   },
-  "defaultProject": "ngapp"
+  "defaultProject": "ngapp",
+  "cli": {
+    "analytics": false
+  }
 }
