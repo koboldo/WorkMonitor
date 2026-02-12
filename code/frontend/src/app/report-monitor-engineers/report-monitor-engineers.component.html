@@ -35,8 +35,7 @@
       [responsive]="false"
      (onRowSelect)="filterReports($event)" (onHeaderCheckboxToggle)="filterReports($event)"
       [metaKeySelection]="true"
-      csvSeparator=";" exportFilename="Wydajność zespołu"
-      >
+      csvSeparator=";" exportFilename="Wydajność zespołu">
       <ng-template pTemplate="caption">
         <div class="ui-g">
           <div class="ui-g-2"></div>
@@ -184,7 +183,7 @@
 <!-- defaultDate="2017-11-01" -->
 <p-dialog *ngIf="selectedReport" [header]="selectedReport?.firstName +' '+selectedReport?.lastName +' ('+selectedReport?.timeUtilizationPercentage+'%)'" [(visible)]="schedulerDisplay" [responsive]="true" [style]="{'minWidth': '800'}">
     <div class="ui-grid ui-grid-responsive ui-fluid">
-        <p-fullCalendar [events]="schedulerEvents" [header]="schedulerHeader" [eventLimit]="8" [editable]="false" (onEventClick)="handleOrderClick($event)" [locale]="'pl'"></p-fullCalendar>
+        <p-fullCalendar [events]="schedulerEvents" [options]="options"></p-fullCalendar>
     </div>
 </p-dialog>
 <p-dialog [header]="selectedOrder?.workNo + (selectedOrder?.doneDate? ' wykonano': ' w realizacji...' )" [(visible)]="orderDialogDisplay" [responsive]="true" [style]="{'minWidth': '800', 'width': '900'}" [blockScroll]="true" [contentStyle]="{'height': '800px'}">

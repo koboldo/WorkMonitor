@@ -15,6 +15,10 @@ import { ReportService } from 'app/_services/report.service';
 declare var jquery:any;
 declare var $ :any;
 
+import dayGridPlugin from '@fullcalendar/daygrid';
+import interactionPlugin from '@fullcalendar/interaction';
+import plLocale from '@fullcalendar/core/locales/pl';
+
 @Component({
     selector: 'app-report-monitor-engineers',
     templateUrl: './report-monitor-engineers.component.html',
@@ -35,7 +39,7 @@ export class ReportMonitorEngineersComponent implements OnInit {
     //scheduler
     schedulerDisplay:boolean;
     schedulerEvents: any[];
-    schedulerHeader: any;
+    options: any;
 
     selectedOrder: Order;
     orderDialogDisplay:boolean;
@@ -83,11 +87,25 @@ export class ReportMonitorEngineersComponent implements OnInit {
     ngOnInit() {
         this.userService.getAllStaff().subscribe(users => this.users = users);
         this.workTypeService.getAllWorkTypes().subscribe(workTypes => this.workTypes = workTypes);
-        this.schedulerHeader = {
-            left: 'prev,next today',
-            center: 'title',
-            right: 'month,agendaWeek,agendaDay'
+        
+        this.options = {
+            plugins: [ dayGridPlugin, interactionPlugin ],
+            defaultView: 'dayGridMonth',
+            defaultDate: new Date(),
+            locales: [ plLocale ],
+            locale: 'pl',
+            header: {
+                left: 'prev,next today',
+                center: 'title',
+                right: 'dayGridMonth,dayGridWeek,dayGridDay'
+            },
+            editable: false,
+            eventLimit: 8,
+            eventClick: (e) => {
+                this.handleOrderClick(e);
+            }
         };
+
         this.search();
         this.cols = [
             { field: 'none', excludeGlobalFilter: true,  sortable: false, filter:false,class:"width-10 col-icon", check:true,exportable:false},            
@@ -174,15 +192,18 @@ export class ReportMonitorEngineersComponent implements OnInit {
         this.selectedReport = report;
         this.schedulerEvents = [];
         if (this.selectedReport.workOrders && this.selectedReport.workOrders.length > 0) {
+            let events = [];
             for(let order of this.selectedReport.workOrders) {
                 let event: any = {};
-                event.start = order.assignedDate;
+                event.allDay = true;
+                event.start = this.toolsService.formatDate(this.toolsService.parseDate(order.assignedDate), 'yyyy-MM-dd');
                 event.orderId = order.id;
                 event.id = order.id;
                 event.color = this.workTypeService.getWorkTypeColor(order); //this.toolsService.getOrderColor(order.typeCode);
                 if (order.doneDate) {
                     event.title = order.workNo;
-                    event.end = order.doneDate;
+                    let doneDate = this.toolsService.parseDate(order.doneDate);
+                    event.end = this.toolsService.formatDate(doneDate, 'yyyy-MM-dd');
                     event.borderColor = "green";
                     event.textColor = "black";
                 } else {
@@ -191,9 +212,10 @@ export class ReportMonitorEngineersComponent implements OnInit {
                     event.borderColor = "orange";
                     event.textColor = "#29293d";
                 }
-                console.log(event.title + "doneDate = "+order.doneDate + " => event.end = "+event.end +", event.start="+event.start);
-                this.schedulerEvents.push(event);
-            }
+                console.log(event.title + " doneDate = "+order.doneDate+" => event.end = "+event.end+", event.start="+event.start);
+                events.push(event);
+            } 
+            this.schedulerEvents = events;
             this.schedulerDisplay = true;
         } else {
             this.alertService.info("Nie ma żadnych prac do pokazania dla "+this.selectedReport.firstName+ " "+this.selectedReport.lastName);
@@ -206,10 +228,13 @@ export class ReportMonitorEngineersComponent implements OnInit {
     }
 
     public handleOrderClick(e: any) {
-        console.log("order clicked title:"+e.calEvent.title);
-        console.log("order clicked orderId:"+e.calEvent.orderId);
+        console.log("order clicked title:"+e.event.title);
+        // In FC6, custom properties (like orderId) are in extendedProps, but we also set 'id' to order.id in prepareAndShowCalendar
+        let orderId = e.event.id;
+        console.log("order clicked orderId:"+orderId);
+        
         loop: for(let order of this.selectedReport.workOrders) {
-            if (order.id === e.calEvent.orderId) {
+            if (order.id == orderId) {
                 //ambigous since 12.2017 this.woService.getOrdersByWorkNo(order.workNo).subscribe(order => this.showOrder(order));
                 this.woService.getOrderById(order.id).subscribe(order => this.showOrder(order));
                 break loop;
