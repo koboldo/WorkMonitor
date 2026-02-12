@@ -126,7 +126,7 @@
       </div>
     </p-footer>
 </p-dialog>
-<p-dialog [header]="'Podsumowanie czasów dla ' + (isManualWeekMode ? 'wybranych tygodni' : selectedDate)" [(visible)]="displayReportResultDialog" [responsive]="true" [width]="1200">
+<p-dialog [header]="'Podsumowanie czasów dla ' + (isManualWeekMode ? 'wybranych tygodni' : selectedDate)" [(visible)]="displayReportResultDialog" [responsive]="true" [style]="{width: '1200px'}">
   <!-- WARN data manipulation - trainingTime added to workTime in userTimeStats.service !!!
       "leaveTime": 40,
       "workTime": 138.58,
