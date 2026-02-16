@@ -65,8 +65,8 @@ export class TimesheetsComponent implements OnInit {
             { field: 'firstName', header: 'Imie', sortable:true, filter:true, class:"width-50"},
             { field: 'lastName', header: 'Nazwisko',sortable:true, filter:true,class:"width-35" },
             { field: 'isManagerOrOperator', header: '',hidden:true, sortable:true, filter:false,class:"width-35 text-right"}, 
-            { field: 'copy.fromMobileDevice', nested: 'fromMobileDevice', header: 'Wejście', sortable:true, filter:true, class:"width-35", inOut: true },
-            { field: 'copy.toMobileDevice', nested: 'toMobileDevice', header: 'Wyjście', sortable:true , filter:true, class:"width-35", inOut:true },
+            { field: 'copy.fromMobileDevice', nested: 'fromMobileDevice', header: 'Wejście', sortable:true, filter:true, class:"width-35 text-center", inOut: true },
+            { field: 'copy.toMobileDevice', nested: 'toMobileDevice', header: 'Wyjście', sortable:true , filter:true, class:"width-35 text-center", inOut:true },
             { field: 'timesheetWorkDate', header: 'Dnia' , sortable:true, filter:true, class:"width-50 text-center"},
             { field: 'isLeave', header: 'Urlop',sortable:true , filter:true, class:"width-35 text-center", edit: true, isLeave:true},
             { field: 'timesheetFrom', header: 'Obecny od', sortable:true , filter:true, class:"width-35 text-center", edit: true }, 
@@ -74,7 +74,7 @@ export class TimesheetsComponent implements OnInit {
             { field: 'timesheetBreakInMinutes', header: 'Przerwa [min]' ,sortable:true, filter:true,class:"width-50 text-center", edit: true, break:true},      
             { field: 'timesheetTrainingInGMM', header: 'Szkolenie [g:mm]', sortable:true, filter:true, class:"width-50 text-center", edit: true, training:true },
             { field: 'timesheetUsedTime', header: 'Obecność', sortable:true, filter:true, class:"width-50 text-center"},           
-            { field: 'status', header: 'Zapisano', sortable: true, filter:true, class:"width-35 col-icon", status:true},             
+            { field: 'status', header: 'Zapisano', sortable: true, filter:true, class:"width-35 col-icon text-center", status:true},             
         ]
     }
 

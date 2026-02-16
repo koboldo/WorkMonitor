@@ -1,6 +1,6 @@
-<div class="ui-grid-row" style="max-width: 1200px;">
+<div class="p-grid" style="max-width: 1200px;">
 
-  <div style="margin-top: 5px" *ngIf="userHistory" class="ui-g">
+  <div style="margin-top: 5px" *ngIf="userHistory" class="p-grid">
     <p-table #tt dataKey="histCreationDate" [columns]="cols" [value]="userHistory" [rows]="20" [paginator]="true"
       [resizableColumns]="true" sortField="histCreationDate" sortOrder="1" loadingIcon="fa fa-spinner"
       [globalFilterFields]="cols" [responsive]="false" expandableRows="true">
@@ -29,28 +29,28 @@
               <i [ngClass]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"></i>
             </a>
             <span *ngIf="col.user">
-              <span *ngIf="rowData['isDeleted']!='Y'" [style.font-weight]="'bolder'" class="ui-inputgroup-addon color-green">{{rowData.firstName}}
+              <span *ngIf="rowData['isDeleted']!='Y'" [style.font-weight]="'bolder'" class="color-green">{{rowData.firstName}}
                 {{rowData.lastName}}</span>
-              <span *ngIf="rowData['isDeleted']=='Y'" [style.text-decoration]="'line-through'" [style.color]="'grey'" class="ui-inputgroup-addon color-grey">{{rowData.firstName}}
+              <span *ngIf="rowData['isDeleted']=='Y'" [style.text-decoration]="'line-through'" [style.color]="'grey'" class="color-grey">{{rowData.firstName}}
                 {{rowData.lastName}}</span>
             </span>
             <span *ngIf="col.isFromPool">
-              <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'" class="ui-inputgroup-addon"><i
+              <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'" class=""><i
                   [class]="'fa fa-users'"></i></span>
-              <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'" class="ui-inputgroup-addon"><i
+              <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'" class=""><i
                   [class]="'fa fa-street-view'"></i></span>
             </span>
 
             <span *ngIf="col.lastModDate && rowData['histCreationDate']==CURRENT_EOF" [style.color]="'green'">
-              <span class="ui-inputgroup-addon">{{rowData[col.field]}}</span>
+              <span class="">{{rowData[col.field]}}</span>
             </span>
             <span *ngIf="col.lastModDate && rowData['histCreationDate']!=CURRENT_EOF">
-              <span class="ui-inputgroup-addon">{{rowData[col.field]}}</span>
+              <span class="">{{rowData[col.field]}}</span>
             </span>
 
             <span *ngIf="col.histCreationDate">
               <span *ngIf="rowData[col.field]==CURRENT_EOF" [style.color]="'green'"
-                class="ui-inputgroup-addon">Bieżący</span>
+                class="">Bieżący</span>
               <span *ngIf="rowData[col.field]!=CURRENT_EOF">{{rowData[col.field]}}</span>
             </span>
             <span *ngIf="!col.icon">
@@ -62,56 +62,56 @@
       <ng-template let-user pTemplate="rowexpansion" let-columns="columns">
         <tr>
           <td [attr.colspan]="columns.length + 1">
-            <div class="ui-grid ui-grid-responsive ui-fluid" style="font-size:16px;padding:20px">
+            <div class=" p-fluid" style="font-size:16px;padding:20px">
 
-              <div *ngIf="user?.modifiedBy" class="ui-grid-row" style="text-align:left; font-size: smaller;">
+              <div *ngIf="user?.modifiedBy" class="p-grid" style="text-align:left; font-size: smaller;">
                 Rekord modyfikowany przez: <span style="font-weight: bold">{{user?.modifiedByUser?.email}}</span>
               </div>
 
               <!-- Samę for all
-              <div *ngIf="user?.creationDate" class="ui-grid-row" style="text-align:left; font-size: smaller;">
+              <div *ngIf="user?.creationDate" class="p-grid" style="text-align:left; font-size: smaller;">
                 Utworzony dnia: <span style="font-weight: bold">{{user?.creationDate}}</span>
               </div>
               -->
 
-              <div *ngIf="user?.histCreationDate == CURRENT_EOF" class="ui-grid-row"
+              <div *ngIf="user?.histCreationDate == CURRENT_EOF" class="p-grid"
                 style="text-align:left; font-size: smaller;">
                 Rekord bieżący
               </div>
-              <div *ngIf="user?.histCreationDate && user?.histCreationDate != CURRENT_EOF" class="ui-grid-row" style="text-align:left; font-size: smaller;">
+              <div *ngIf="user?.histCreationDate && user?.histCreationDate != CURRENT_EOF" class="p-grid" style="text-align:left; font-size: smaller;">
                 Zarchiwizowany dnia: <span style="font-weight: bold">{{user?.histCreationDate}}</span>
               </div>
 
-              <div *ngIf="user?.lastModDate && user?.isDeleted=='Y'" class="ui-grid-row" style="text-align:left; font-size: smaller;">
+              <div *ngIf="user?.lastModDate && user?.isDeleted=='Y'" class="p-grid" style="text-align:left; font-size: smaller;">
                 W przeszłości obowiązywał od: <span style="font-weight: bold">{{user?.lastModDate}}</span>
               </div>
-              <div *ngIf="user?.lastModDate && user?.isDeleted!='Y'" class="ui-grid-row" style="text-align:left; font-size: smaller;">
+              <div *ngIf="user?.lastModDate && user?.isDeleted!='Y'" class="p-grid" style="text-align:left; font-size: smaller;">
                 Oobowiązujący od: <span style="font-weight: bold">{{user?.lastModDate}}</span>
               </div>
 
 
               <hr>
-              <div class="ui-grid-row">
-                <div *ngIf="user?.email" class="ui-grid-col-12" style="text-align:left; font-size: smaller;">
+              <div class="p-grid">
+                <div *ngIf="user?.email" class="p-col-12" style="text-align:left; font-size: smaller;">
                   Dane kontaktowe: tel. <span style="font-weight: bold">{{user?.phone}}</span>, email: <span
                     style="font-weight: bold">{{user?.email}}</span>, adres: <span
                     style="font-weight: bold">{{user?.addressStreet}}, {{user?.addressPost}}</span>
                 </div>
               </div>
-              <div class="ui-grid-row">
-                <div *ngIf="user?.account" class="ui-grid-col-12" style="text-align:left; font-size: smaller;">
+              <div class="p-grid">
+                <div *ngIf="user?.account" class="p-col-12" style="text-align:left; font-size: smaller;">
                   Rachunek: <span style="font-weight: bold">{{user.account}}</span>
                 </div>
               </div>
-              <div class="ui-grid-row">
-                <div *ngIf="user?.company" class="ui-grid-col-12" style="text-align:left; font-size: smaller;">
+              <div class="p-grid">
+                <div *ngIf="user?.company" class="p-col-12" style="text-align:left; font-size: smaller;">
                   <span style="font-weight: bold">{{user?.company}}</span>
                 </div>
               </div>
-              <div *ngIf="user?.excelId" class="ui-grid-row" style="text-align:left; font-size: smaller;">
+              <div *ngIf="user?.excelId" class="p-grid" style="text-align:left; font-size: smaller;">
                 Numer Excel: <span style="font-weight: bold">{{user?.excelId}}</span>
               </div>
-              <div *ngIf="user" class="ui-grid-row" style="text-align:left; font-size: smaller;">
+              <div *ngIf="user" class="p-grid" style="text-align:left; font-size: smaller;">
                 Aktywny: <span style="font-weight: bold; padding-right: 5px;">{{user?.isActive}}</span>
                 Zatrudniony: <span style="font-weight: bold">{{user?.isEmployed}}</span>
               </div>

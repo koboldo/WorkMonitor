@@ -2,8 +2,8 @@
 </p>
 
 <p-dialog header="Historia zmian" [(visible)]="showHistory" [responsive]="true" [style]="{width: '800'}">
-  <div class="ui-grid ui-grid-responsive ui-fluid">
-    <div class="ui-grid-row" style="margin-top: 10px; margin-bottom: 10px;">
+  <div class=" p-fluid">
+    <div class="p-grid" style="margin-top: 10px; margin-bottom: 10px;">
 
       <p-table [value]="versionService.history" [rows]="20" [paginator]="true"
                [columns]="cols"

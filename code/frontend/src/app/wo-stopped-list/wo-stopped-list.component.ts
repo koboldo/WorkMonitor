@@ -55,7 +55,7 @@ export class WoStoppedListComponent implements OnInit {
             { field: 'id', header: 'id', hidden: true, sortable: true, filter:true,exportable:false},
             { field: 'workNo', header: 'Zlecenie', sortable: true, filter:true, class:"width-35 text-center"},
             { field: 'status', header: 'Status' ,sortable: true, filter:false,statusCode:true, class:"width-20 text-center", icon:true},
-            { field: 'type', header: 'Typ', sortable:true, filter:true, type:true, class:"width-50"},
+            { field: 'type', header: 'Typ', sortable:true, filter:true, type:true, class:"width-50 text-center"},
             { field: 'mdCapex', header: 'CAPEX', sortable:true, filter:true,class:"width-35" },
             { field: 'price', header: 'Cena', sortable:true, filter:true,class:"width-35 text-right", price:true},
             { field: 'complexityCode', header: 'Zł.', hidden:true, sortable:true, filter:false,complexity:true, icon:true,class:"width-35 text-center" },
@@ -74,7 +74,7 @@ export class WoStoppedListComponent implements OnInit {
             { field: 'itemDescription', header: 'Opis obiektu', hidden:true, sortable:true , filter:true},
             { field: 'ventureCompany', header: 'Inwestor',hidden:true, sortable:true , filter:true, class:"width-135"},
             { field: 'ventureDisplay', header: 'Zleceniodawca',hidden:true, sortable:true , filter:true, class:"width-135" },
-            { field: 'none',excludeGlobalFilter: true , button: true, details:true, icon:true, class:"width-20",exportable:false},
+            { field: 'none',excludeGlobalFilter: true , button: true, details:true, icon:true, class:"width-20 text-center",exportable:false},
             
         ]
         

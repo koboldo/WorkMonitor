@@ -348,11 +348,11 @@ export class UsersPayrollComponent implements OnInit {
 
         //console.log('diffMs: '+diffMs+', theDate:'+this.toolsService.formatDate(theDate, 'yyyy-MM-dd'));
         if (diffMs > 5*this.AVG_MONTH_MS) {
-            return 'ui-button-danger';
+            return 'p-button-danger';
         } else if (diffMs > 3*this.AVG_MONTH_MS) {
-            return 'ui-button-warning';
+            return 'p-button-warning';
         }
-        return 'ui-button-success';
+        return 'p-button-success';
     }
 
     public setHistroicalPayrolls() {

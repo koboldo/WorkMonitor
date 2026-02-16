@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 
 import { AlertService, UserService, DictService, AuthenticationService } from '../_services/index';
 import { User, CodeValue, SearchUser } from '../_models/index';
-import {SelectItem} from 'primeng/primeng'
+import {SelectItem} from 'primeng/api';
 import { catchError, map, tap, delay, mergeMap } from 'rxjs/operators';
 
 import { Observable }    from 'rxjs';
@@ -49,7 +49,7 @@ export class UsersDisplayComponent implements OnInit {
         this.authService.userAsObs.subscribe(user => this.removeRolesAndGetManagedUsers(user));
         // If the order of elements is changed, the method hideHistoryColumn() should be corrected 
         this.cols = [
-            { field: 'none', header:'Historia', excludeGlobalFilter: true,  sortable: false, filter:false,class:"width-10 col-icon", icon:true, button:true , history:true, exportable:false},            
+            { field: 'none', header:'Historia', excludeGlobalFilter: true,  sortable: false, filter:false,class:"width-10 col-icon text-center", icon:true, button:true , history:true, exportable:false},            
             { field: 'excelId', header: 'Id excel',hidden:false, sortable: true, filter:true, class:"width-35 text-center" },
             { field: 'officeCode', header: 'Biuro' ,filter:true,sortable:true,  class:"width-35 text-center"},
             { field: 'lastName', header: 'Osoba', sortable:true, filter:true, class:"width-50 text-center", user:true, icon:true},          

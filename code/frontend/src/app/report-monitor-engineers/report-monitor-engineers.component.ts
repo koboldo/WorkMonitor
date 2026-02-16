@@ -110,7 +110,7 @@ export class ReportMonitorEngineersComponent implements OnInit {
         this.cols = [
             { field: 'none', excludeGlobalFilter: true,  sortable: false, filter:false,class:"width-10 col-icon", check:true,exportable:false},            
             { field: 'id', header: 'Id',hidden:true, sortable: true, filter:true,exportable:false},
-            { field: 'none', header: 'Ocena' ,excludeGlobalFilter: true,  class:"text-center-30", icon: true,exportable:false, rating: true},
+            { field: 'none', header: 'Ocena' ,excludeGlobalFilter: true,  class:"text-center-30 text-center", icon: true,exportable:false, rating: true},
             { field: 'timeUtilizationPercentage', header: 'Wydajność', sortable:true, filter:true, class:"width-50 text-center", utilization:true, icon:true},
             { field: 'firstName', header: 'Imię',sortable:true, filter:true,class:"width-35 text-center"},
             { field: 'lastName', header: 'Nazwisko', sortable:true, filter:true, class:"width-35 text-center" },
@@ -125,8 +125,8 @@ export class ReportMonitorEngineersComponent implements OnInit {
           ]
         this.colsForOrdersTable = [                    
             { field: 'workNo', header: 'Zlecenie' ,filter:true, sortable:true, class:"width-35"},
-            { field: 'typeCode', header: 'Typ', sortable:true, filter:true, class:"width-50 text-left-30", typeCode:true, icon:true},
-            { field: 'status', header: 'Status',sortable:true, filter:true,class:"text-left-30", status:true, icon:true},
+            { field: 'typeCode', header: 'Typ', sortable:true, filter:true, class:"width-50 text-center", typeCode:true, icon:true},
+            { field: 'status', header: 'Status',sortable:true, filter:true,class:"text-center", status:true, icon:true},
             { field: 'complexityCode', header: 'Zł.', sortable:true, class:"width-20 text-center", complexity:true, icon:true },
             { field: 'complexity', header: 'Wycena [H]', sortable:true , class:"width-35 text-center"},
             { field: 'price', header: 'Cena' , sortable:true, filter:true, class:"width-35 text-center"},

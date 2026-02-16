@@ -4,7 +4,7 @@ import { Timesheet, User, Calendar } from 'app/_models';
 import { mergeMap } from 'rxjs/operators';
 import { Observable } from 'rxjs';
 import { UserWithSheet } from 'app/_models/userWithSheet';
-import { error } from 'util';
+
 import { DatePipe } from '@angular/common'
 
 @Component({
@@ -43,7 +43,7 @@ export class UsersLeaveCancellationComponent implements OnInit {
     this.pl=new Calendar();
     this.getIsLeaveCollection();
     this.cols = [          
-      { field: 'none', excludeGlobalFilter: true,  sortable: false, filter:false,class:"width-10 col-icon", check: true},
+      { field: 'none', excludeGlobalFilter: true,  sortable: false, filter:false,class:"width-10 col-icon text-center", check: true},
       { field: 'rowid', header: 'tabid', hidden:true, sortable: true, filter:true, class:"width-35",exportable: false},
       { field: 'office', header: 'Biuro' , filter:true, class:"width-35"},
       { field: 'firstName', header: 'Imie', sortable:true, filter:true, class:"width-35"},
@@ -51,7 +51,7 @@ export class UsersLeaveCancellationComponent implements OnInit {
       { field: 'copy.from',nested: 'from', header: 'Od kiedy',sortable:true, filter:true,class:"width-35", fromCopy: true  },
       { field: 'copy.to',nested: 'to', header: 'Do kiedy',sortable:true, filter:true,class:"width-35", fromCopy: true },
       { field: 'copy.createdBy',nested: 'createdBy', header: 'Dodany przez',sortable:true, filter:true,class:"width-35",fromCopy: true },     
-      { field: 'none', excludeGlobalFilter: true,  sortable: false, filter:false,class:"width-35 col-icon", cancelLeave: true},                
+      { field: 'none', excludeGlobalFilter: true,  sortable: false, filter:false,class:"width-35 col-icon text-center", cancelLeave: true},                
     ]
   }
 

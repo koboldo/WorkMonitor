@@ -1,6 +1,6 @@
 <p-panel header="Generowanie/Pobieranie protokołu">
-  <div class="ui-grid-row">
-    <div class="ui-grid-col-6">
+  <div class="p-grid">
+    <div class="p-col-6">
       <p-fieldset legend="Instrukcja">
         <p>1. Aby utworzyć protokół z wykonanych zleceń (tych w stanie Wydane) należy zaznaczyć w tabeli te zlecenia,
           które mają zostać dołączone do protokołu i kliknąć przycisk pod tabelą.</p>
@@ -15,22 +15,22 @@
         </p-dialog>
       </p-fieldset>
     </div>
-    <div class="ui-grid-col-6">
+    <div class="p-col-6">
       <p-fieldset legend="Pobieranie protokołów">
-          <div class="ui-grid ui-grid-responsive ui-fluid ui-grid-pad" style="margin-bottom: 40px;">
-            <div class="ui-grid-row" style="margin-top: 20px;">
-              <div class="ui-grid-col-2" style="text-align: right;">
+          <div class=" p-fluid " style="margin-bottom: 40px;">
+            <div class="p-grid" style="margin-top: 20px;">
+              <div class="p-col-2" style="text-align: right;">
                 <label for="protocolNo">Wybierz protokół:</label>
               </div>
-              <div class="ui-grid-col-3">
+              <div class="p-col-3">
                 <p-autoComplete [(ngModel)]="filter" [suggestions]="filteredProtocols" (completeMethod)="filterProtocols($event)" (onSelect)="protocolSelected($event)" field="protocolNo" [size]="30"
                                 placeholder="Protokoły" [minLength]="1" [dropdown]="true"></p-autoComplete>
               </div>
-              <div class="ui-grid-col-3">
+              <div class="p-col-3">
                 <button pButton type="button" (click)="fetchProtocol()" icon="fa fa-cog" label="Generuj ponownie"
                   style="margin-left: 0px; min-width: 140px;" [disabled]="protocolIsSelected"></button>
               </div>
-              <div class="ui-grid-col-3">
+              <div class="p-col-3">
                 <button pButton type="button" (click)="showOrdersFromProtocol()" icon="fa fa-search" label="Pokaż zlecenia"
                   style="margin-left: 0px; min-width: 140px;" [disabled]="protocolIsSelected"></button>
               </div>
@@ -40,13 +40,13 @@
      
     </div>
   </div>
-  <div class="ui-grid-row" *ngIf="operator?.roleCode?.indexOf('PR') != -1">
-    <div class="ui-grid-col-6">
+  <div class="p-grid" *ngIf="operator?.roleCode?.indexOf('PR') != -1">
+    <div class="p-col-6">
       <p-table #summaryOrdersReady dataKey="id" [columns]="colsForProtocolSummary" [value]="summaryForOrdersReadyForProtocol" [rows]="20" 
         [resizableColumns]="true" sortOrder="-1" [metaKeySelection]="true"
         loadingIcon="fa fa-spinner" [responsive]="false">
       <ng-template pTemplate="caption">
-        <div class="ui-grid-row">
+        <div class="p-grid">
           <span>Zlecenia gotowe do protokołu</span>
         </div>
       </ng-template>
@@ -76,12 +76,12 @@
       </ng-template>
     </p-table>
     </div>
-    <div class="ui-grid-col-6">
+    <div class="p-col-6">
       <p-table #summaryOrdersNotReady dataKey="id" [columns]="colsForProtocolSummary" [value]="summaryForOrdersNotReadyForProtocol" [rows]="20"
         [resizableColumns]="true" sortOrder="-1" [metaKeySelection]="true"
         loadingIcon="fa fa-spinner" [responsive]="false">
       <ng-template pTemplate="caption">
-        <div class="ui-grid-row">
+        <div class="p-grid">
           <span>Zlecenia nie gotowe do protokołu</span>
         </div>
       </ng-template>
@@ -113,16 +113,16 @@
     </div>
   </div>
 
-  <div style="margin-top: 5px" *ngIf="orders" class="ui-g">
+  <div style="margin-top: 5px" *ngIf="orders" class="p-grid">
     <p-table #tt dataKey="id" [columns]="cols" [value]="ordersReadyForProtocol" [rows]="20" [paginator]="true"
       [resizableColumns]="true" sortOrder="-1" [(selection)]="selectedOrders" (onRowSelect)="onRowSelect($event)" (onRowUnselect)="onRowSelect($event)" (onHeaderCheckboxToggle)="onRowSelect($event)" [metaKeySelection]="true"
       loadingIcon="fa fa-spinner" csvSeparator=";" exportFilename="Zlecenia" [globalFilterFields]="cols"
       [responsive]="false">
       <ng-template pTemplate="caption">
-        <div class="ui-grid-row">
+        <div class="p-grid">
 
-          <div class="ui-grid-col-4 filter-input">
-              <div class="ui-grid-col-12" style="text-align: left;"><label class="label-for-office-code" for="officeCode">Wybierz biuro obsługujące:</label>
+          <div class="p-col-4 filter-input">
+              <div class="p-col-12" style="text-align: left;"><label class="label-for-office-code" for="officeCode">Wybierz biuro obsługujące:</label>
 
                 <p-dropdown class="office-drop-down" id="officeCode"
                             name="officeCode" [options]="offices" [(ngModel)]="selectedOfficeCode" [autoWidth]="false" styleClass="office-drop-down"
@@ -130,12 +130,12 @@
               </div>
           </div>
 
-          <div class="ui-grid-col-4 filter-input"><i class="fa fa-search"></i>
+          <div class="p-col-4 filter-input"><i class="fa fa-search"></i>
             <input type="text" pInputText size="50" placeholder="Filtruj"
               (input)="tt.filterGlobal($event.target.value, 'contains')" style="width:auto">
           </div>
 
-          <div class="ui-grid-col-4">
+          <div class="p-col-4">
           </div>
 
         </div>
@@ -165,16 +165,16 @@
           <td *ngFor="let col of columns" [hidden]="col.hidden" filterMatchMode="col.contains" [ngClass]="col.class">
             <p-tableCheckbox [value]="rowData" *ngIf="col.check"></p-tableCheckbox>
             <span *ngIf="col.type" [style.color]="workTypeService.getWorkTypeColor(rowData)"
-              class="ui-inputgroup-addon"><i [class]="'fa fa-square'"></i> </span>
-            <span *ngIf="col.complexity" class="ui-inputgroup-addon"><i
+              class=""><i [class]="'fa fa-square'"></i> </span>
+            <span *ngIf="col.complexity" class=""><i
                 [class]="rowData[col.field]=='STD' ? 'fa fa-thumbs-o-up': 'fa fa-life-bouy'"></i></span>
             <span *ngIf="col.isFromPool">
-              <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'" class="ui-inputgroup-addon"><i
+              <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'" class=""><i
                   [class]="'fa fa-users'"></i></span>
-              <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'" class="ui-inputgroup-addon"><i
+              <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'" class=""><i
                   [class]="'fa fa-street-view'"></i></span>
             </span>
-            <span *ngIf="col.header === 'Status'" class="ui-inputgroup-addon"><i
+            <span *ngIf="col.header === 'Status'" class=""><i
                 [class]="toolsService.getStatusIcon(rowData.statusCode)"></i> {{rowData.status}}</span>
             <span *ngIf="!col.icon && !col.price">
               {{rowData[col.field]}}
@@ -199,16 +199,16 @@
         </tr>
       </ng-template>
       <ng-template pTemplate="summary" let-columns="columns">
-        <div class="ui-grid ui-grid-responsive ui-fluid ui-grid-pad">
-          <div class="ui-grid-row" style="margin-top: 15px;">
-            <div class="ui-grid-col-1"></div>
-            <div class="ui-grid-col-2"></div>
-            <div class="ui-grid-col-2"></div>
-            <div class="ui-grid-col-2"> <button [disabled]="!(selectedOrders?.length > 0)" type="button" pButton
+        <div class=" p-fluid ">
+          <div class="p-grid" style="margin-top: 15px;">
+            <div class="p-col-1"></div>
+            <div class="p-col-2"></div>
+            <div class="p-col-2"></div>
+            <div class="p-col-2"> <button [disabled]="!(selectedOrders?.length > 0)" type="button" pButton
                 icon="fa fa-check" style="float:left" (click)="showDialog()" label="Protokół"></button> </div>
-            <div class="ui-grid-col-2"> </div>
-            <div class="ui-grid-col-2"> </div>
-            <div class="ui-grid-col-1"> </div>
+            <div class="p-col-2"> </div>
+            <div class="p-col-2"> </div>
+            <div class="p-col-1"> </div>
           </div>
         </div>
       </ng-template>
@@ -222,16 +222,16 @@
   <app-wo-details [selectedOrder]="selectedOrder"></app-wo-details>
 </p-dialog>
   <p-dialog header="Protokół dla zleceń" [(visible)]="displayClearingDialog" [responsive]="true" [style]="{'minWidth': '500', 'width': '800'}">
-    <div class="ui-grid ui-grid-responsive ui-fluid">
-      <div class="ui-grid-row" style="margin-top: 10px;">
+    <div class=" p-fluid">
+      <div class="p-grid" style="margin-top: 10px;">
         <span>Ilość zleceń: {{selectedOrders?.length}}</span>
       </div>
-      <div class="ui-grid-row" style="margin-top: 2px;">
+      <div class="p-grid" style="margin-top: 2px;">
         <span>Łączna kwota zleceń: {{summarySelected?.summaryPrice | currency:'PLN'}}</span>
       </div>
       <hr>
-      <div class="ui-grid-row" style="margin-top: 10px;">
-        <div class="ui-grid-col-12">
+      <div class="p-grid" style="margin-top: 10px;">
+        <div class="p-col-12">
           <p-table #tableForProtocol dataKey="id" [columns]="colsForProtocol" [value]="selectedOrders" [rows]="20"
             [paginator]="true" [resizableColumns]="true" sortOrder="-1" [metaKeySelection]="true"
             loadingIcon="fa fa-spinner" csvSeparator=";" exportFilename="Zlecenia"
@@ -267,16 +267,16 @@
                   [ngClass]="col.class">
                   <p-tableCheckbox [value]="rowData" *ngIf="col.check"></p-tableCheckbox>
                   <span *ngIf="col.type" [style.color]="workTypeService.getWorkTypeColor(rowData)"
-                    class="ui-inputgroup-addon"><i [class]="'fa fa-square'"></i> </span>
-                  <span *ngIf="col.complexity" class="ui-inputgroup-addon"><i
+                    class=""><i [class]="'fa fa-square'"></i> </span>
+                  <span *ngIf="col.complexity" class=""><i
                       [class]="rowData[col.field]=='STD' ? 'fa fa-thumbs-o-up': 'fa fa-life-bouy'"></i></span>
                   <span *ngIf="col.isFromPool">
-                    <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'" class="ui-inputgroup-addon"><i
+                    <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'" class=""><i
                         [class]="'fa fa-users'"></i></span>
-                    <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'" class="ui-inputgroup-addon"><i
+                    <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'" class=""><i
                         [class]="'fa fa-street-view'"></i></span>
                   </span>
-                  <span *ngIf="col.header === 'Status'" class="ui-inputgroup-addon"><i
+                  <span *ngIf="col.header === 'Status'" class=""><i
                       [class]="toolsService.getStatusIcon(rowData.statusCode)"></i> {{rowData.status}}</span>
                   <span *ngIf="!col.icon && !col.price">
                     {{rowData[col.field]}}
@@ -294,12 +294,12 @@
         </div>
       </div>
     </div>
-    <p-footer>
-      <div class="ui-dialog-buttonpane ui-helper-clearfix">
+    <ng-template pTemplate="footer">
+      <div class="ui-dialog-buttonpane p-clearfix">
         <button width="200px" type="button" pButton icon="fa fa-check" (click)="prepareProtocol()"
           label="Protokół"></button>
       </div>
-    </p-footer>
+    </ng-template>
   </p-dialog>
 </p-panel>
 <p-dialog [(visible)]="displayOrderFromProtocolVisibility" [header]="'Zlecenia z protokołu ' + protocolNo "  

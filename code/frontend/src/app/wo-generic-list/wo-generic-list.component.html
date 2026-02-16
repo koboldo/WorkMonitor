@@ -3,12 +3,12 @@
 loadingIcon="fa fa-spinner" csvSeparator=";" [exportFilename]="_exportFileName" [globalFilterFields]="cols"
 [responsive]="false">
 <ng-template pTemplate="caption">
-  <div class="ui-grid-row">
-    <div class="ui-grid-col-4 filter-input"><i class="fa fa-search"></i>
+  <div class="p-grid">
+    <div class="p-col-4 filter-input"><i class="fa fa-search"></i>
       <input type="text" pInputText size="50" placeholder="Filtruj"
         (input)="tt.filterGlobal($event.target.value, 'contains')" style="width:auto">
     </div>
-    <div class="ui-grid-col-4">
+    <div class="p-col-4">
     </div>
   </div>
 </ng-template>
@@ -33,16 +33,16 @@ loadingIcon="fa fa-spinner" csvSeparator=";" [exportFilename]="_exportFileName" 
   <tr [pSelectableRow]="rowData" [pSelectableRowDblClick]="rowData" [pContextMenuRow]="rowData">
     <td *ngFor="let col of columns" [hidden]="col.hidden" filterMatchMode="col.contains" [ngClass]="col.class">
       <span *ngIf="col.type" [style.color]="workTypeService.getWorkTypeColor(rowData)"
-        class="ui-inputgroup-addon"><i [class]="'fa fa-square'"></i> </span>
-      <span *ngIf="col.complexity" class="ui-inputgroup-addon"><i
+        class=""><i [class]="'fa fa-square'"></i> </span>
+      <span *ngIf="col.complexity" class=""><i
           [class]="rowData[col.field]=='STD' ? 'fa fa-thumbs-o-up': 'fa fa-life-bouy'"></i></span>
       <span *ngIf="col.isFromPool">
-        <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'" class="ui-inputgroup-addon"><i
+        <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'" class=""><i
             [class]="'fa fa-users'"></i></span>
-        <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'" class="ui-inputgroup-addon"><i
+        <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'" class=""><i
             [class]="'fa fa-street-view'"></i></span>
       </span>
-      <span *ngIf="col.header === 'Status'" class="ui-inputgroup-addon"><i
+      <span *ngIf="col.header === 'Status'" class=""><i
           [class]="toolsService.getStatusIcon(rowData.statusCode)"></i> {{rowData.status}}</span>
       <p-button *ngIf="col.details" type="button" [style]="{'width':'25px'}" (click)="showWoDetails(rowData)"
           icon="fa fa-search"></p-button>
@@ -64,17 +64,17 @@ loadingIcon="fa fa-spinner" csvSeparator=";" [exportFilename]="_exportFileName" 
   </tr>
 </ng-template>
 <ng-template pTemplate="summary" let-columns="columns">
-  <div class="ui-grid ui-grid-responsive ui-fluid ui-grid-pad">
-    <div class="ui-grid-row"  style="margin-top: 15px;">
-      <div class="ui-grid-col-1"></div>
-      <div class="ui-grid-col-2"></div>
-      <div class="ui-grid-col-2"></div>
-      <div class="ui-grid-col-2"> 
+  <div class=" p-fluid ">
+    <div class="p-grid"  style="margin-top: 15px;">
+      <div class="p-col-1"></div>
+      <div class="p-col-2"></div>
+      <div class="p-col-2"></div>
+      <div class="p-col-2"> 
           <button type="button" pButton icon="fa fa-file-o" iconPos="left" label="CSV" (click)="customExportCsv(tt)"></button>        
       </div>
-      <div class="ui-grid-col-2">  </div>
-      <div class="ui-grid-col-2"> </div>
-      <div class="ui-grid-col-1"> </div>
+      <div class="p-col-2">  </div>
+      <div class="p-col-2"> </div>
+      <div class="p-col-1"> </div>
     </div>
   </div>
 </ng-template>

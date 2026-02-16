@@ -1,8 +1,8 @@
 <p-accordion>
   <p-accordionTab header="Bieżace" [selected]="currentPayroll" *ngIf="currentPayroll">
 
-    <div class="ui-grid-row" style="margin-top: 10px;">
-      <div class="ui-grid-col-12">
+    <div class="p-grid" style="margin-top: 10px;">
+      <div class="p-col-12">
         <div style="margin-top: 0px; margin-bottom: 10px;">
           <span style="margin-right: 2px;">
             Poniżej zaprezentowano dane z bieżącego okresu. Nie można ich zaakceptować dopóki okres rozliczeniowy się
@@ -13,8 +13,8 @@
       </div>
     </div>
 
-    <div class="ui-grid-row" style="margin-top: 10px;" *ngIf="currentPayroll[0]">
-      <div class="ui-grid-col-11">
+    <div class="p-grid" style="margin-top: 10px;" *ngIf="currentPayroll[0]">
+      <div class="p-col-11">
 
         <span style="margin-right: 2px;" [style.color]="'black'">Za okres:</span><span
           [style.color]="'#286090'">{{currentPayroll[0].periodDate}}</span>
@@ -50,19 +50,19 @@
         <tr>
           <td *ngFor="let col of columns" [hidden]="col.hidden" [ngClass]="col.class">
             <span *ngIf="col.user">
-              <span class="ui-inputgroup-addon color-green">{{rowData.user['firstName']}}
+              <span class="color-green">{{rowData.user['firstName']}}
                 {{rowData.user['lastName']}}</span>
             </span>
             <span *ngIf="col.isFromPool">
-              <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'" class="ui-inputgroup-addon"><i
+              <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'" class=""><i
                   [class]="'fa fa-users'"></i></span>
-              <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'" class="ui-inputgroup-addon"><i
+              <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'" class=""><i
                   [class]="'fa fa-street-view'"></i></span>
             </span>
             <span *ngIf="col.field === 'nonpoolWorkTime'">
               <span *ngIf="rowData.isFromPool=='Y'" [style.color]="'green'"
-                class="ui-inputgroup-addon">{{rowData[col.field]}}</span>
-              <span *ngIf="rowData.isFromPool!='Y'" [style.color]="'grey'" class="ui-inputgroup-addon">brak</span>
+                class="">{{rowData[col.field]}}</span>
+              <span *ngIf="rowData.isFromPool!='Y'" [style.color]="'grey'" class="">brak</span>
             </span>
             <button *ngIf="col.completedOrders" type="button" pButton icon="fa fa-table" iconPos="center"
               (click)="completedOrderService.showOrders(rowData.periodDate, rowData.completedWo)"
@@ -130,19 +130,19 @@
             <tr>
                 <td *ngFor="let col of columns" [hidden]="col.hidden" [ngClass]="col.class">
             <span *ngIf="col.user">
-              <span class="ui-inputgroup-addon color-green">{{rowData.user['firstName']}}
+              <span class="color-green">{{rowData.user['firstName']}}
                 {{rowData.user['lastName']}}</span>
             </span>
                     <span *ngIf="col.isFromPool">
-              <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'" class="ui-inputgroup-addon"><i
+              <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'" class=""><i
                       [class]="'fa fa-users'"></i></span>
-              <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'" class="ui-inputgroup-addon"><i
+              <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'" class=""><i
                       [class]="'fa fa-street-view'"></i></span>
             </span>
                     <span *ngIf="col.field === 'nonpoolWorkTime'">
               <span *ngIf="rowData.isFromPool=='Y'" [style.color]="'green'"
-                    class="ui-inputgroup-addon">{{rowData[col.field]}}</span>
-              <span *ngIf="rowData.isFromPool!='Y'" [style.color]="'grey'" class="ui-inputgroup-addon">brak</span>
+                    class="">{{rowData[col.field]}}</span>
+              <span *ngIf="rowData.isFromPool!='Y'" [style.color]="'grey'" class="">brak</span>
             </span>
                     <button *ngIf="col.completedOrders" type="button" pButton icon="fa fa-table" iconPos="center"
                             (click)="completedOrderService.showOrders(rowData.periodDate, rowData.completedWo)"

@@ -45,7 +45,7 @@ export class UsersTimeStatsComponent extends UsersDisplayComponent{
     this.initMonths();
     this.initWeeks();
     this.colsTime = [
-      { field: 'none', excludeGlobalFilter: true,  sortable: false, filter:false,class:"width-10 col-icon", check:true,exportable:false },            
+      { field: 'none', excludeGlobalFilter: true,  sortable: false, filter:false,class:"width-10 col-icon text-center", check:true,exportable:false },            
       { field: 'excelId', header: 'Id excel', sortable: true, filter:true, class:"width-35"},
       { field: 'officeCode', header: 'Biuro' , filter:true, sortable:true, class:"width-35 text-center"},
       { field: 'lastName', header: 'Osoba', sortable:true, filter:true, class:"width-50 text-center", person:true, icon:true},
@@ -107,6 +107,15 @@ export class UsersTimeStatsComponent extends UsersDisplayComponent{
 
       d.setDate(d.getDate() - 7);
     }
+  }
+
+  public getSelectedWeekNumbers(): string {
+    let weekNumbers: number[] = [];
+    for (let selectedWeek of this.selectedWeeks) {
+      let date = this.toolsService.parseDate(selectedWeek);
+      weekNumbers.push(this.getWeekNumber(date));
+    }
+    return weekNumbers.join('_');
   }
 
   // Helper to get ISO week number

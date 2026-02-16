@@ -1,21 +1,29 @@
 /* You can add global styles to this file, and also import other style files */
 
 /* button icon was too narrow */
-body .ui-button-icon-only { width: 25px; }
+body .p-button-icon-only { width: 25px; }
 
 td.text-right {
     text-align: right;
 }
 
-div.text-center {
+.text-center {
     text-align: center;
 }
 
-.ui-fieldset, .ui-fieldset .ui-fieldset-legend {
+body .p-datatable .p-datatable-tbody > tr > td.text-center {
+    text-align: center;
+}
+
+body .p-datatable .p-datatable-tbody > tr > td.text-center p-tableCheckbox {
+    display: inline-block;
+}
+
+.p-fieldset, .p-fieldset .p-fieldset-legend {
     padding: 0.2em 0.5em;
 }
 
-ul.ui-menu-child {
+ul.p-submenu-list {
     white-space: nowrap;
     width: auto !important;
     margin-right: 5px;
@@ -23,8 +31,13 @@ ul.ui-menu-child {
 }
 
 /* primeng 8 override nova-light theme */
-body .ui-table .ui-table-tbody > tr > td {
+body .p-datatable .p-datatable-tbody > tr > td {
   padding: 0.271em 0.457em;
+  border: 1px solid #c8c8c8;
+}
+
+body .p-datatable .p-datatable-thead > tr > th {
+    border: 1px solid #c8c8c8;
 }
 
 /*Style for turbo table*/
@@ -142,3 +155,14 @@ td {
 .turbo-table-filtr-icon {
     margin-right: 10px;
 }
+
+/* User Request: Slightly bigger */
+body, .p-component, .p-component * {
+    font-size: 15px; 
+}
+
+/* Darken default text color without overriding specific status colors or buttons */
+body, .p-component:not(.p-button) {
+    color: #2a2a2a;
+}
+

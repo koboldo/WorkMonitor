@@ -1,31 +1,31 @@
-<div class="ui-g">
-    <div class="ui-g-12">
+<div class="p-grid">
+    <div class="p-col-12">
         <p-accordion>
             <p-accordionTab header="Zakres dat" [selected]="false">
                 <p-panel [style]="{'margin-bottom':'20px'}">
-                    <div class="ui-grid ui-grid-responsive ui-fluid ui-grid-pad">
-                        <div class="ui-grid-row" style="margin-top: 20px;">
-                            <div class="ui-grid-col-1"></div>
-                            <div class="ui-grid-col-5">
+                    <div class=" p-fluid ">
+                        <div class="p-grid" style="margin-top: 20px;">
+                            <div class="p-col-1"></div>
+                            <div class="p-col-5">
                                 <label for="lastModAfter">Od</label>
                                 <p-calendar [(ngModel)]="dateFrom" view="month" dateFormat="mm/yy"
                                     [yearNavigator]="true" [(yearRange)]="yearRangeForDatePicker" [showIcon]="true" [locale]="pl">
                                 </p-calendar>
                             </div>
-                            <div class="ui-grid-col-5">
+                            <div class="p-col-5">
                                 <label for="lastModBefore">do</label>
                                 <p-calendar [(ngModel)]="dateTo" view="month" dateFormat="mm/yy" [yearNavigator]="true"
                                     [(yearRange)]="yearRangeForDatePicker" [showIcon]="true" [locale]="pl"></p-calendar>
                             </div>
-                            <div class="ui-grid-col-1"></div>
+                            <div class="p-col-1"></div>
                         </div>
-                        <div class="ui-grid-row" style="margin-top: 15px; margin-bottom: 65px;">
-                            <div class="ui-grid-col-4"></div>
-                            <div class="ui-grid-col-4">
+                        <div class="p-grid" style="margin-top: 15px; margin-bottom: 65px;">
+                            <div class="p-col-4"></div>
+                            <div class="p-col-4">
                                 <button pButton type="button" (click)="refresh()" icon="fa fa-cogs"
                                     label="Generuj Raport" style="margin-left: 0px; min-width: 140px;"></button>
                             </div>
-                            <div class="ui-grid-col-4"></div>
+                            <div class="p-col-4"></div>
                         </div>
                     </div>
                 </p-panel>
@@ -34,31 +34,31 @@
         </p-accordion>
     </div>
 </div>
-<div  class="ui-g">
-  <div class="ui-g-6">
+<div  class="p-grid">
+  <div class="p-col-6">
       <p-chart  type="line" [data]="budgetData" [options]="optionsForChart"></p-chart>
   </div>
-    <div class="ui-g-6">
+    <div class="p-col-6">
      <p-chart  type="line" [data]="poolRateData" [options]="optionsForChart"></p-chart>
     </div>
 </div>
-<div  class="ui-g">
-    <div class="ui-g-6">
+<div  class="p-grid">
+    <div class="p-col-6">
         <p-chart  type="line" [data]="payrollCostData" [options]="optionsForChart"></p-chart>
     </div>
-      <div class="ui-g-6">
+      <div class="p-col-6">
         <p-table #tt dataKey="date" [columns]="cols" [value]="payrollReportData" [resizableColumns]="true"
         sortField="date" sortOrder="1" scrollable="true" scrollHeight="600px"
         loadingIcon="fa fa-spinner" [globalFilterFields]="cols" [responsive]="false" [metaKeySelection]="false"
         rowGroupMode="rowspan" csvSeparator=";"
         exportFilename="Raport" >
         <ng-template pTemplate="caption">
-            <div class="ui-g">
-                <div class="ui-g-4"></div>
-                <div class="ui-g-4"> 
+            <div class="p-grid">
+                <div class="p-col-4"></div>
+                <div class="p-col-4"> 
                     <button (click)="customExportCsv(tt)" type="button" pButton icon="fa fa-file-o" label="Eksport danych "></button>
                 </div>
-                <div class="ui-g-4"></div>
+                <div class="p-col-4"></div>
             </div>
         </ng-template>
         <ng-template pTemplate="header" let-columns let-rowData>

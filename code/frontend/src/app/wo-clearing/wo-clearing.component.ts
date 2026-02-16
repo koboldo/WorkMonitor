@@ -75,8 +75,8 @@ export class WoClearingComponent implements OnInit {
         this.cols = [
             { field: 'none', excludeGlobalFilter: true, sortable: false, filter:false,class:"width-35 text-center", check: true},
             { field: 'workNo', header: 'Zlecenie', sortable: true, filter:true, class:"width-35"},
-            { field: 'status', header: 'Status' , filter:true,statusCode:true, class:"width-35", icon:true},
-            { field: 'type', header: 'Typ', sortable:true, filter:true, type:true, class:"width-100"},
+            { field: 'status', header: 'Status' , filter:true,statusCode:true, class:"width-35 text-center", icon:true},
+            { field: 'type', header: 'Typ', sortable:true, filter:true, type:true, class:"width-100 text-center"},
             { field: 'mdCapex', header: 'CAPEX',hidden:false, sortable:true, filter:true,class:"width-35" },
             { field: 'price', header: 'Wartość', sortable:true, filter:true,class:"width-35 text-right", price:true}, 
             // { field: 'protocolNo', header: 'Protokół',hidden:false, sortable:true, filter:true, class:"width-100" },
@@ -103,7 +103,7 @@ export class WoClearingComponent implements OnInit {
         ]
         this.colsForProtocol = [   
             { field: 'workNo', header: 'Zlecenie', sortable: true, filter:true, class:"width-35"},         
-            { field: 'type', header: 'Typ', sortable:true, filter:true, type:true, class:"width-50"},
+            { field: 'type', header: 'Typ', sortable:true, filter:true, type:true, class:"width-50 text-center"},
             { field: 'mdCapex', header: 'CAPEX',hidden:false, sortable:true, filter:true,class:"width-35" },
             { field: 'price', header: 'Wartość', sortable:true, filter:true,class:"width-35 text-right", price:true}, 
             { field: 'itemNo', header: 'Numer obiektu' , sortable:true, filter:true, class:"width-50"},           
@@ -112,7 +112,7 @@ export class WoClearingComponent implements OnInit {
             // hidden columns 
             { field: 'creationDate', header: 'Utw.',hidden:true, sortable:true , filter:true, class:"width-50"},
             { field: 'protocolNo', header: 'Protokół',hidden:true, sortable:true, filter:true, class:"width-100" },
-            { field: 'status', header: 'Status' , hidden:true, filter:true,statusCode:true, class:"width-35", icon:true},
+            { field: 'status', header: 'Status' , hidden:true, filter:true,statusCode:true, class:"width-35 text-center", icon:true},
             { field: 'complexityCode', header: 'Zł.', hidden:true, sortable:true, filter:false,complexity:true, icon:true,class:"width-35 text-center" },
             { field: 'complexity', header: 'Wycena [H]' , hidden:true, sortable:true, filter:false,class:"width-50 text-center"},      
             { field: 'assignee', header: 'Wykonawca',hidden:true, sortable:true, filter:true, class:"width-100" },
@@ -148,8 +148,8 @@ export class WoClearingComponent implements OnInit {
         this.colsForOrderFromProtocol = 
         [
             { field: 'workNo', header: 'Zlecenie', sortable: true, filter:true, class:"width-35"},
-            { field: 'status', header: 'Status' , filter:true,statusCode:true, class:"width-35", icon:true},
-            { field: 'type', header: 'Typ', sortable:true, filter:true, type:true, class:"width-100"},
+            { field: 'status', header: 'Status' , filter:true,statusCode:true, class:"width-35 text-center", icon:true},
+            { field: 'type', header: 'Typ', sortable:true, filter:true, type:true, class:"width-100 text-center"},
             { field: 'mdCapex', header: 'CAPEX',hidden:false, sortable:true, filter:true,class:"width-35" },
             { field: 'price', header: 'Wartość', sortable:true, filter:true,class:"width-35 text-right", price:true}, 
             { field: 'lastModDate', header: 'Mod.' , sortable:true, filter:true, class:"width-50"},

@@ -19,6 +19,7 @@ export class VersionService {
 
     constructor() {
         this._history = [
+            new CodeValue('1.9.0',  'NG v10'),
             new CodeValue('1.8.0',  'NG v9'),
             new CodeValue('1.7.0',  'Manualne raporty tygodniowe'),
             new CodeValue('1.6.0',  'Raporty tygodniowe + NG v8'),

@@ -1,22 +1,22 @@
-<div class="ui-grid-row">
-  <div class="ui-grid-col-12">
+<div class="p-grid">
+  <div class="p-col-12">
     <form #f="ngForm" (submit)="search()">
-      <div class="ui-grid ui-grid-responsive ui-fluid ui-grid-pad">
-        <div class="ui-grid-row"  style="margin-top: 20px;">
-          <div class="ui-grid-col-1"></div>
-          <div class="ui-grid-col-5">
+      <div class=" p-fluid ">
+        <div class="p-grid"  style="margin-top: 20px;">
+          <div class="p-col-1"></div>
+          <div class="p-col-5">
             <p-dropdown placeholder="Ilość miesięcy..." [style]="{'width': '100%'}" id="NO_MONTHS" name="NO_MONTHS" [options]="possibleNoMonths" [(ngModel)]="NO_MONTHS" required autoWidth="false" ></p-dropdown>
           </div>
-          <div class="ui-grid-col-2">
+          <div class="p-col-2">
             <button pButton type="button" (click)="search()" icon="fa fa-search" label="Szukaj" style="margin-left: 0px; min-width: 140px; max-width: 200px;" [disabled]="!f?.valid"></button>
           </div>
-          <div class="ui-grid-col-5"></div>
+          <div class="p-col-5"></div>
         </div>
       </div>
     </form>
   </div>
 </div>
-<div style="margin-top: 5px" *ngIf="reports" class="ui-g">
+<div style="margin-top: 5px" *ngIf="reports" class="p-grid">
   <p-table #tt dataKey="id" [columns]="cols" [value]="reports" [rows]="20" [paginator]="true"
     [resizableColumns]="true"  sortField="timeUtilizationPercentage" sortOrder="-1"  
     [(selection)]="selectedReports" 
@@ -57,15 +57,15 @@
     <tr [pSelectableRow]="rowData" [pSelectableRowIndex]="rowIndex">
       <td *ngFor="let col of columns" [hidden]="col.hidden" filterMatchMode="col.contains" [ngClass]="col.class"> 
         <p-tableCheckbox [value]="rowData" *ngIf="col.check"></p-tableCheckbox>
-        <span *ngIf="col.header === 'Ocena'" class="ui-inputgroup-addon" [style.color]="rowData.iconColor"><i [class]="rowData.icon"></i></span>
+        <span *ngIf="col.header === 'Ocena'" class="" [style.color]="rowData.iconColor"><i [class]="rowData.icon"></i></span>
         <span *ngIf="col.utilization">          
             <span *ngIf="rowData?.timeUtilizationPercentage >= 0" style="padding: 3px">{{rowData.timeUtilizationPercentage}}%</span>
             <span *ngIf="rowData?.timeUtilizationPercentage === noTimesheets" style="padding: 3px">Brak deklaracji czasu pracy</span>
             <span *ngIf="rowData?.timeUtilizationPercentage === holidays" style="padding: 3px">Urlop</span>    
         </span>
         <span *ngIf="col.isFromPool">
-            <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'" class="ui-inputgroup-addon"><i [class]="'fa fa-users'"></i></span>
-            <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'" class="ui-inputgroup-addon"><i [class]="'fa fa-street-view'"></i></span>
+            <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'" class=""><i [class]="'fa fa-users'"></i></span>
+            <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'" class=""><i [class]="'fa fa-street-view'"></i></span>
         </span>
         <span *ngIf="col.declaredTime">
             <span>{{rowData[col.field] | number: '1.2-2'}} godz.</span>
@@ -97,16 +97,16 @@
       </tr>
     </ng-template>
   <ng-template pTemplate="summary" let-columns="columns">
-    <div class="ui-grid ui-grid-responsive ui-fluid ui-grid-pad">
-      <div class="ui-grid-row"  style="margin-top: 15px;">
-        <div class="ui-grid-col-3"></div>
-        <div class="ui-grid-col-2"> </div>
-        <div class="ui-grid-col-2">  
+    <div class=" p-fluid ">
+      <div class="p-grid"  style="margin-top: 15px;">
+        <div class="p-col-3"></div>
+        <div class="p-col-2"> </div>
+        <div class="p-col-2">  
            <button type="button" pButton icon="fa fa-file-o" iconPos="left" label="CSV" (click)="customExportCsv(tt)"></button>
           </div>
-        <div class="ui-grid-col-2">
+        <div class="p-col-2">
         </div>
-        <div class="ui-grid-col-3"></div>
+        <div class="p-col-3"></div>
       </div>
     </div>
   </ng-template>
@@ -116,26 +116,26 @@
 </p-table>
 </div>
 <div *ngIf="chartsReady">
-  <div class="ui-grid-row" style="margin-left: 50px; margin-right: 50px; margin-top: 10px; margin-bottom: 10px;">
-    <div class="ui-grid-col-6">
+  <div class="p-grid" style="margin-left: 50px; margin-right: 50px; margin-top: 10px; margin-bottom: 10px;">
+    <div class="p-col-6">
       <p-chart type="line" [data]="lineUtilizationData" [height]="'400'" [options]="lineUtilizationOptions"></p-chart>
     </div>
-    <div class="ui-grid-col-6">
+    <div class="p-col-6">
       <p-chart type="line" [data]="lineEarnedData" [height]="'400'" [options]="personalEarnedOptions"></p-chart>
     </div>
   </div>
 
-  <div class="ui-grid-row" style="margin-left: 50px; margin-right: 50px; margin-top: 10px; margin-bottom: 10px;">
-    <div class="ui-grid-col-6">
+  <div class="p-grid" style="margin-left: 50px; margin-right: 50px; margin-top: 10px; margin-bottom: 10px;">
+    <div class="p-col-6">
       <p-chart type="line" [data]="avgUtilizationData" [height]="'300'" [options]="lineUtilizationOptions"></p-chart>
     </div>
-    <div class="ui-grid-col-6">
+    <div class="p-col-6">
       <p-chart type="line" [data]="totalEarnedData" [height]="'300'" [options]="totalEarnedOptions"></p-chart>
     </div>
   </div>
 
-  <div class="ui-grid-row" style="margin-left: 50px; margin-right: 50px; margin-top: 40px; margin-bottom: 10px;">
-    <div class="ui-grid-col-6">
+  <div class="p-grid" style="margin-left: 50px; margin-right: 50px; margin-top: 40px; margin-bottom: 10px;">
+    <div class="p-col-6">
       <p>Instrukcja porównania regionów (ludzie z puli): Otwórz dwa okna przeglądarki, dla każdego z okien:</p>
       <p>1. Filtruj region - kolumna "Biuro"</p>
       <p>2. Filtruj tylko jeden miesiąc - kolumna "Od"</p>
@@ -143,7 +143,7 @@
       <p>4. Zaznacz wszyskich, ew. przejdz po stronach doklikaj ręcznie</p>
       <p>5. Sprawdź wykresy</p>
     </div>
-    <div class="ui-grid-col-6">
+    <div class="p-col-6">
       <p-chart type="line" [data]="perCapitaEarnedData" [height]="'300'" [options]="perCapitaEarnedOptions"></p-chart>
     </div>
   </div>

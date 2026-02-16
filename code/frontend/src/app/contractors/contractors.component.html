@@ -1,4 +1,4 @@
-<div style="margin-top: 5px" *ngIf="users" class="ui-g">
+<div style="margin-top: 5px" *ngIf="users" class="p-grid">
   <p-table #tt dataKey="id" [columns]="cols" [value]="users" [rows]="20" [paginator]="true" [resizableColumns]="true"
     sortField="excelId" sortOrder="1" [(selection)]="selectedUser" selectionMode="single" loadingIcon="fa fa-spinner"
     [globalFilterFields]="cols" [responsive]="false"  [metaKeySelection]="false"
@@ -34,26 +34,26 @@
     <ng-template pTemplate="body" let-rowData let-columns="columns">
       <tr [pSelectableRow]="rowData" [pContextMenuRow]="rowData" [pSelectableRowDblClick]="rowData" (dblclick)="onRowDblclick(rowData)">
         <td *ngFor="let col of columns" [hidden]="col.hidden" filterMatchMode="col.contains" [ngClass]="col.class"
-          exportable="col.exportable" >
+          exportable="col.exportable">
           <div *ngIf="operator.roleCode.indexOf('PR') >= 0 && col.history">
             <button type="button" pButton (click)="showUserHistory($event, rowData)" icon="fa fa-search"></button>       
           </div>
           <span *ngIf="col.user">
-            <span [style.font-weight]="'bolder'" class="ui-inputgroup-addon">{{rowData.firstName}}
+            <span [style.font-weight]="'bolder'" class="">{{rowData.firstName}}
               {{rowData.lastName}}</span>
           </span>
           <span *ngIf="col.isActive">
-            <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'" class="ui-inputgroup-addon"><i
+            <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'" class=""><i
                 [class]="'fa fa-check'"></i></span>
-            <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'" class="ui-inputgroup-addon"><i
+            <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'" class=""><i
                 [class]="'fa fa-ban'"></i></span>
           </span>
           <span *ngIf="col.role">
             <span *ngIf="rowData.roleCode.indexOf('CN') > -1" [style.color]="'darkblue'"
-              class="ui-inputgroup-addon">{{rowData.role}}<i [class]="'fa fa-hand-o-down'"
+              class="">{{rowData.role}}<i [class]="'fa fa-hand-o-down'"
                 [style.margin-left]="'5px'"></i></span>
             <span *ngIf="rowData.roleCode.indexOf('CN') == -1" [style.color]="'darkviolet'"
-              class="ui-inputgroup-addon">{{rowData.role}}<i [class]="'fa fa-hand-o-right'"
+              class="">{{rowData.role}}<i [class]="'fa fa-hand-o-right'"
                 [style.margin-left]="'5px'"></i></span>
           </span>
           <span *ngIf="!col.icon">
@@ -69,18 +69,18 @@
       </tr>
     </ng-template>
     <ng-template pTemplate="summary" let-columns="columns">
-      <div class="ui-grid ui-grid-responsive ui-fluid ui-grid-pad">
-        <div class="ui-grid-row" style="margin-top: 15px;">
-          <div class="ui-grid-col-1"></div>
-          <div class="ui-grid-col-2">
+      <div class=" p-fluid ">
+        <div class="p-grid" style="margin-top: 15px;">
+          <div class="p-col-1"></div>
+          <div class="p-col-2">
             <button type="button" pButton icon="fa fa-plus" style="float:left" (click)="add()" label="Dodaj"></button>
           </div>
-          <div class="ui-grid-col-6"></div>
-          <div class="ui-grid-col-2">
+          <div class="p-col-6"></div>
+          <div class="p-col-2">
             <button type="button" pButton icon="fa fa-file-o" iconPos="left" label="CSV"
               (click)="tt.exportCSV()"></button>
           </div>
-          <div class="ui-grid-col-1"></div>
+          <div class="p-col-1"></div>
         </div>
       </div>
     </ng-template>

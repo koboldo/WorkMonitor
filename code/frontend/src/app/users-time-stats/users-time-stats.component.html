@@ -1,17 +1,17 @@
-<div style="margin-top: 5px" *ngIf="users" class="ui-g">
-  <div class="ui-g" style="width:250px;margin-bottom:10px">
-    <div class="ui-g-12"><p-radioButton name="group2" value="ALL" label="Pokaż wszystkich" [(ngModel)]="employedOnlyFilter" inputId="preopt1" (onClick)="filter('ALL')"></p-radioButton></div>
-    <div class="ui-g-12"><p-radioButton name="group2" value="EMPLOYED_ONLY" label="Ukryjwaj byłych pracowników" [(ngModel)]="employedOnlyFilter" inputId="preopt2" (onClick)="filter('EMPLOYED_ONLY')"></p-radioButton></div>
+<div style="margin-top: 5px" *ngIf="users" class="p-grid">
+  <div class="p-field-radiobutton" style="width:250px;margin-bottom:10px">
+    <div class="p-col-12"><p-radioButton name="group2" value="ALL" label="Pokaż wszystkich" [(ngModel)]="employedOnlyFilter" inputId="preopt1" (onClick)="filter('ALL')"></p-radioButton></div>
+    <div class="p-col-12"><p-radioButton name="group2" value="EMPLOYED_ONLY" label="Ukrywaj byłych pracowników" [(ngModel)]="employedOnlyFilter" inputId="preopt2" (onClick)="filter('EMPLOYED_ONLY')"></p-radioButton></div>
   </div>
-  <div class="ui-g-12">
-    <div class="ui-grid-row" style="margin-top: 15px;">
-      <div class="ui-grid-col-1"></div>
-      <div class="ui-grid-col-2">
+  <div class="p-col-12">
+    <div class="p-grid" style="margin-top: 15px;">
+      <div class="p-col-1"></div>
+      <div class="p-col-2">
         <button [disabled]="!selectedUsers || selectedUsers.length < 1" type="button" pButton icon="fa fa-calendar" iconPos="left" style="float:left" (click)="showDateChooser()" label="Generuj podsumowanie"></button>
       </div>
-      <div class="ui-grid-col-6"></div>
-      <div class="ui-grid-col-2"></div>
-      <div class="ui-grid-col-1"></div>
+      <div class="p-col-6"></div>
+      <div class="p-col-2"></div>
+      <div class="p-col-1"></div>
     </div>
   </div>
   <p-table #tt dataKey="id" [columns]="colsTime" [value]="users" [rows]="50" [paginator]="true"
@@ -19,7 +19,7 @@
       loadingIcon="fa fa-spinner" csvSeparator=";" exportFilename="pracownicy" [globalFilterFields]="colsTime"
       [responsive]="false">
       <ng-template pTemplate="caption">
-        <div>
+        <div class="text-center">
           <i class="fa fa-search"></i>
           <input type="text" pInputText size="50" placeholder="Filtruj"
             (input)="tt.filterGlobal($event.target.value, 'contains')" style="width:auto">
@@ -49,18 +49,18 @@
         <tr [pSelectableRow]="rowData" [pSelectableRowDblClick]="rowData" [pContextMenuRow]="rowData">
           <td *ngFor="let col of columns" [hidden]="col.hidden" filterMatchMode="col.contains" [ngClass]="col.class" exportable="col.exportable">
             <p-tableCheckbox [value]="rowData" *ngIf="col.check"></p-tableCheckbox>
-            <span *ngIf="col.person" [style.font-weight]="'bolder'" class="ui-inputgroup-addon">{{rowData.firstName}} {{rowData.lastName}}</span>
+            <span *ngIf="col.person" [style.font-weight]="'bolder'" class="">{{rowData.firstName}} {{rowData.lastName}}</span>
             <span *ngIf="col.isActive">
-              <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'" class="ui-inputgroup-addon"><i [class]="'fa fa-check'"></i></span>
-              <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'"  class="ui-inputgroup-addon"><i [class]="'fa fa-ban'"></i></span>
+              <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'" class=""><i [class]="'fa fa-check'"></i></span>
+              <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'"  class=""><i [class]="'fa fa-ban'"></i></span>
             </span>
             <span *ngIf="col.isEmployed">
-              <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'" class="ui-inputgroup-addon"><i [class]="'fa fa-check'"></i></span>
-              <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'"  class="ui-inputgroup-addon"><i [class]="'fa fa-ban'"></i></span>
+              <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'" class=""><i [class]="'fa fa-check'"></i></span>
+              <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'"  class=""><i [class]="'fa fa-ban'"></i></span>
             </span>
             <span *ngIf="col.isFromPool">
-              <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'" class="ui-inputgroup-addon"><i [class]="'fa fa-users'"></i></span>
-              <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'" class="ui-inputgroup-addon"><i [class]="'fa fa-street-view'"></i></span>
+              <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'" class=""><i [class]="'fa fa-users'"></i></span>
+              <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'" class=""><i [class]="'fa fa-street-view'"></i></span>
             </span>
             <span *ngIf="!col.icon">
               {{rowData[col.field]}}
@@ -80,17 +80,17 @@
         </tr>
       </ng-template>
       <ng-template pTemplate="summary" let-columns="columns">
-        <div class="ui-grid ui-grid-responsive ui-fluid ui-grid-pad">
-          <div class="ui-grid-row"  style="margin-top: 15px;">
-            <div class="ui-grid-col-1"></div>
-            <div class="ui-grid-col-2">
+        <div class=" p-fluid ">
+          <div class="p-grid"  style="margin-top: 15px;">
+            <div class="p-col-1"></div>
+            <div class="p-col-2">
               <button [disabled]="!selectedUsers || selectedUsers.length < 1" type="button" pButton icon="fa fa-calendar" iconPos="left" style="float:left" (click)="showDateChooser()" label="Generuj podsumowanie"></button>
             </div>
-            <div class="ui-grid-col-6"></div>
-            <div class="ui-grid-col-2">
+            <div class="p-col-6"></div>
+            <div class="p-col-2">
               <button type="button" pButton icon="fa fa-file-o" iconPos="left" label="CSV" (click)="tt.exportCSV()"></button>
             </div>
-            <div class="ui-grid-col-1"></div>
+            <div class="p-col-1"></div>
           </div>
         </div>
       </ng-template>
@@ -99,11 +99,11 @@
       </ng-template>
     </p-table>
 </div>
-<p-dialog [header]="'Podsumowanie czasów (wybór okresu)'" [(visible)]="displayDateChooserDialog" [responsive]="true" [style]="{'minWidth': '800'}">
+<p-dialog [header]="'Podsumowanie czasów (wybór okresu)'" [(visible)]="displayDateChooserDialog" [style]="{'minWidth': '800'}">
     <div>
-        <div class="ui-grid-row" style="margin-top: 10px; margin-bottom: 200px;">
-          <div class="ui-grid-col-4"><label for="reportDate">*</label></div>
-          <div class="ui-grid-col-8">
+        <div class="p-grid" style="margin-top: 10px; margin-bottom: 200px;">
+          <div class="p-col-4"><label for="reportDate">*</label></div>
+          <div class="p-col-8">
             <div style="margin-bottom: 10px;">
           <p-checkbox binary="true" label="Wybór ręczny tygodni" [(ngModel)]="isManualWeekMode"></p-checkbox>
         </div>
@@ -115,18 +115,18 @@
           </div>
         </div>
     </div>
-    <p-footer>
-      <div class="ui-dialog-buttonpane ui-helper-clearfix">
+    <ng-template pTemplate="footer">
+      <div class="ui-dialog-buttonpane p-clearfix">
               <button [disabled]="(!selectedDate && !isManualWeekMode) || (isManualWeekMode && (!selectedWeeks || selectedWeeks.length < 1))"
         (click)="isManualWeekMode ? getManualWeeklyTimestatReport() : getWeeklyTimestatReport()"
-        style="width: 200px; height: 30px;" width="200px" pButton class="btn btn-primary"><i [class]="'fa fa-check'"></i> Raport tygodniowy</button>
+        style="width: 200px; height: 30px;" width="200px" pButton class="btn btn-primary" icon="fa fa-check" label="Raport tygodniowy"></button>
       <button [disabled]="(!selectedDate || isManualWeekMode)" 
         (click)="getTimestatReport()"
-        style="width: 200px; height: 30px;" width="200px" pButton class="btn btn-primary"><i [class]="'fa fa-check'"></i> Raport miesięczny</button>
+        style="width: 200px; height: 30px;" width="200px" pButton class="btn btn-primary" icon="fa fa-check" label="Raport miesięczny"></button>
       </div>
-    </p-footer>
+    </ng-template>
 </p-dialog>
-<p-dialog [header]="'Podsumowanie czasów dla ' + (isManualWeekMode ? 'wybranych tygodni' : selectedDate)" [(visible)]="displayReportResultDialog" [responsive]="true" [style]="{width: '1200px'}">
+<p-dialog [header]="'Podsumowanie czasów dla ' + (isManualWeekMode ? 'wybranych tygodni' : selectedDate)" [(visible)]="displayReportResultDialog" [style]="{width: '1200px'}">
   <!-- WARN data manipulation - trainingTime added to workTime in userTimeStats.service !!!
       "leaveTime": 40,
       "workTime": 138.58,
@@ -140,7 +140,7 @@
   sortField="user.excelId" sortOrder="1" 
   [columns]="colsForTimeSummary" [value]="timestats" [rows]="20" [paginator]="true"
   [resizableColumns]="true"  
-  loadingIcon="fa fa-spinner" csvSeparator=";" [exportFilename]="'podsumowanie_czasow_'+selectedDate" 
+  loadingIcon="fa fa-spinner" csvSeparator=";" [exportFilename]="'podsumowanie_czasow_'+(isManualWeekMode ? getSelectedWeekNumbers() : selectedDate)" 
   [globalFilterFields]="['user.excelId','user.firstName','user.lastName','user.officeCode', 'isFromPool', 'periodBeginning','periodEnd','workTime','poolWorkTime','nonpoolWorkTime','trainingTime','leaveTime','overTime']"
   [responsive]="false" >
   <ng-template pTemplate="caption">
@@ -183,8 +183,8 @@
        <span *ngIf="col.lastName">{{rowData.user.lastName}}</span>
        <span *ngIf="col.officeCode">{{rowData.user.officeCode}}</span>
        <span *ngIf="col.isFromPool">
-        <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'" class="ui-inputgroup-addon"><i [class]="'fa fa-users'"></i></span>
-        <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'" class="ui-inputgroup-addon"><i [class]="'fa fa-street-view'"></i></span>
+        <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'" class=""><i [class]="'fa fa-users'"></i></span>
+        <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'" class=""><i [class]="'fa fa-street-view'"></i></span>
        </span>
         <span *ngIf="!col.details">
           {{rowData[col.field]}}
@@ -193,13 +193,13 @@
     </tr>
   </ng-template>
   <ng-template pTemplate="summary" let-columns="columns">
-    <div class="ui-grid ui-grid-responsive ui-fluid ui-grid-pad">
-      <div class="ui-grid-row"  style="margin-top: 15px;">
-        <div class="ui-grid-col-2"></div>
-        <div class="ui-grid-col-2"></div>
-        <div class="ui-grid-col-4"> <button type="button" pButton icon="fa fa-file-o" style="float:left"label="CSV" (click)="customExportCsv(timeSummary)"></button> </div>
-        <div class="ui-grid-col-2"> </div>
-        <div class="ui-grid-col-2"> </div>
+    <div class=" p-fluid ">
+      <div class="p-grid"  style="margin-top: 15px;">
+        <div class="p-col-2"></div>
+        <div class="p-col-2"></div>
+        <div class="p-col-4"> <button type="button" pButton icon="fa fa-file-o" style="float:left"label="CSV" (click)="customExportCsv(timeSummary)"></button> </div>
+        <div class="p-col-2"> </div>
+        <div class="p-col-2"> </div>
       </div>
     </div>
   </ng-template>

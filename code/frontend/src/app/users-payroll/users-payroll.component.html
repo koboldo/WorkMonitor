@@ -1,8 +1,8 @@
 <p-accordion (onOpen)="onTabOpen($event)">
     <p-accordionTab header="Bieżace" [selected]="false">
         <div *ngIf="currentPayroll">
-            <div class="ui-grid-row" style="margin-top: 10px;">
-                <div class="ui-grid-col-12">
+            <div class="p-grid" style="margin-top: 10px;">
+                <div class="p-col-12">
                     <div style="margin-top: 0px; margin-bottom: 10px;">
                         <span style="margin-right: 2px;">
                             Poniżej zaprezentowano dane z bieżącego okresu. Nie można ich zaakceptować dopóki okres
@@ -12,8 +12,8 @@
                     </div>
                 </div>
             </div>
-            <div class="ui-grid-row" style="margin-top: 10px;">
-                <div class="ui-grid-col-11">
+            <div class="p-grid" style="margin-top: 10px;">
+                <div class="p-col-11">
                     <span style="margin-right: 2px;" [style.color]="'black'">Za okres:</span><span
                         [style.color]="'#286090'">{{currentPayroll[0]?.formattedPeriodDate}}</span>
                     <span style="margin-left: 10px; margin-right: 2px;" [style.color]="'black'">Współczynnik
@@ -33,7 +33,7 @@
                         wypłat:</span><span
                         [style.color]="'#286090'">{{calculatePayrollCost(currentPayroll[0]?.periodDate) | currency:'PLN'}}</span>
                 </div>
-                <div class="ui-grid-col-1">
+                <div class="p-col-1">
                     <div style="margin-top: 0px; margin-bottom: 10px;">
                         <button type="button" pButton icon="fa fa-file-o" iconPos="left" label="Bieżące CSV"
                             (click)="customExportCsv(current)"></button>
@@ -89,14 +89,14 @@
                                 {{rowData['user'].officeCode }}
                             </span>
                             <span *ngIf="col.lastName" [style.font-weight]="'bolder'">
-                                <span class="ui-inputgroup-addon">{{rowData.user['firstName']}}
+                                <span class="">{{rowData.user['firstName']}}
                                     {{rowData.user['lastName']}}</span>
                             </span>
                             <span *ngIf="col.isFromPool">
                                 <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'"
-                                    class="ui-inputgroup-addon"><i [class]="'fa fa-users'"></i></span>
+                                    class=""><i [class]="'fa fa-users'"></i></span>
                                 <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'"
-                                    class="ui-inputgroup-addon"><i [class]="'fa fa-street-view'"></i></span>
+                                    class=""><i [class]="'fa fa-street-view'"></i></span>
                             </span>
                             <span *ngIf="col.price">
                                 {{rowData[col.field] | currency:'PLN' }}
@@ -115,25 +115,25 @@
     </p-accordionTab>
     <p-accordionTab header="Historyczne" [selected]="false">
         <div *ngIf="historicalPayrolls">
-            <div class="ui-grid-row" style="margin-top: 10px;">
-                <div class="ui-grid-col-12">
+            <div class="p-grid" style="margin-top: 10px;">
+                <div class="p-col-12">
                     <span>Pobierz całą historię: </span>
                     <button type="button" pButton icon="fa fa-file-o" iconPos="left" label="Historia CSV"
                         (click)="customExportCsv(allHistorical)"></button>
                 </div>
             </div>
-            <div class="ui-grid-row" style="margin-top: 10px;">
-                <div class="ui-grid-col-12">
+            <div class="p-grid" style="margin-top: 10px;">
+                <div class="p-col-12">
                     <p-panel header="Wynagrodzenia historyczne">
-                        <div class="ui-g">
-                            <div class="ui-g-2">
+                        <div class="p-grid">
+                            <div class="p-col-2">
                                 <span>Aby wyświetlić historyczne wypłaty proszę wybrać miesiąc</span>
                             </div>
-                            <div class="ui-g-3">
+                            <div class="p-col-3">
                                 <p-dropdown [options]="periodForDropDown" [(ngModel)]="selectedPeriod"
                                     (onChange)="setHistroicalPayrolls()" placeholder="-- Wybierz --"></p-dropdown>
                             </div>
-                            <div class="ui-g-7">
+                            <div class="p-col-7">
                                 <div *ngIf="firsHistoricalPayroll != null">
 
                                     <div style="vertical-align: center">
@@ -173,12 +173,12 @@
                                             icon="fa fa-repeat" iconPos="left" label="Przelicz"
                                             (click)="showApproveDialog(firsHistoricalPayroll.periodDate)"
                                             [class]="firsHistoricalPayroll.recalculateButtonStyle"
-                                            [disabled]="firsHistoricalPayroll.recalculateButtonStyle === 'ui-button-danger'"></button>
+                                            [disabled]="firsHistoricalPayroll.recalculateButtonStyle === 'p-button-danger'"></button>
                                         <button *ngIf="firsHistoricalPayroll['approved']!='Y'" type="button"
                                             style="margin: 5px; margin-right: 15px; width: 160px;" pButton
                                             icon="fa fa-check" iconPos="left" label="Zaakceptuj"
                                             (click)="showApproveDialog(firsHistoricalPayroll.periodDate)"
-                                            class="ui-button-success"></button>
+                                            class="p-button-success"></button>
                                         <button type="button" pButton icon="fa fa-file-o" iconPos="left" label="CSV"
                                             (click)="exportCSV(firsHistoricalPayroll.periodDate,historical)"
                                             style="margin: 5px; margin-right: 15px; width: 160px;"></button>
@@ -238,14 +238,14 @@
                                         {{rowData['user'].officeCode }}
                                     </span>
                                     <span *ngIf="col.lastName" [style.font-weight]="'bolder'">
-                                        <span class="ui-inputgroup-addon">{{rowData.user['firstName']}}
+                                        <span class="">{{rowData.user['firstName']}}
                                             {{rowData.user['lastName']}}</span>
                                     </span>
                                     <span *ngIf="col.isFromPool">
                                         <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'"
-                                            class="ui-inputgroup-addon"><i [class]="'fa fa-users'"></i></span>
+                                            class=""><i [class]="'fa fa-users'"></i></span>
                                         <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'"
-                                            class="ui-inputgroup-addon"><i [class]="'fa fa-street-view'"></i></span>
+                                            class=""><i [class]="'fa fa-street-view'"></i></span>
                                     </span>
                                     <span *ngIf="col.price">
                                         {{rowData[col.field] | currency:'PLN' }}
@@ -278,11 +278,11 @@
 <p-dialog *ngIf="aSelectedPayroll?.periodDate" [header]="'Akceptacja płac za okres '+aSelectedPayroll.periodDate"
     [(visible)]="displayApproveDialog" [responsive]="true" [style]="{'minWidth': '500', 'width': '800'}">
     <form name="f" (ngSubmit)="f.form?.valid && approve()" #f="ngForm">
-        <div class="ui-grid ui-grid-responsive ui-fluid">
+        <div class=" p-fluid">
             <div class="form-group" [ngClass]="{ 'has-error': f.submitted && !overTimeFactor?.valid }">
-                <div class="ui-grid-row" style="margin-top: 10px;">
-                    <div class="ui-grid-col-4"><label for="overTimeFactor">Współczynnik nadgodzin [%]</label></div>
-                    <div class="ui-grid-col-8 ui-fluid">
+                <div class="p-grid" style="margin-top: 10px;">
+                    <div class="p-col-4"><label for="overTimeFactor">Współczynnik nadgodzin [%]</label></div>
+                    <div class="p-col-8 p-fluid">
                         <input id="overTimeFactor" type="number" class="form-control" name="overTimeFactor"
                             [(ngModel)]="overTimeFactor" required min="0" max="500" pattern="^[0-9]\d*$" />
                         <div *ngIf="f.submitted && !overTimeFactor?.valid" class="help-block">wymagany jest współczynni
@@ -290,28 +290,27 @@
                     </div>
                 </div>
             </div>
-            <div class="ui-grid-row" style="margin-top: 10px;">
-                <div class="ui-grid-col-4"><label for="poolRate">Stawka za 1h pracy puli</label></div>
-                <div class="ui-grid-col-8 ui-fluid">
+            <div class="p-grid" style="margin-top: 10px;">
+                <div class="p-col-4"><label for="poolRate">Stawka za 1h pracy puli</label></div>
+                <div class="p-col-8 p-fluid">
                     <span id="poolRate">{{aSelectedPayroll.poolRate | currency:'PLN'}}</span>
                 </div>
             </div>
         </div>
-        <p-footer>
+        <ng-template pTemplate="footer">
             <div class="form-group">
-                <div class="ui-dialog-buttonpane ui-helper-clearfix">
-                    <button style="width: 200px; height: 30px;" width="200px" pButton class="btn btn-primary"><i
-                            [class]="'fa fa-check'"></i>Zatwierdź</button>
+                <div class="ui-dialog-buttonpane p-clearfix">
+                    <button style="width: 200px; height: 30px;" width="200px" pButton class="btn btn-primary" icon="fa fa-check" label="Zatwierdź"></button>
                 </div>
             </div>
-        </p-footer>
+        </ng-template>
     </form>
 </p-dialog>
 <p-dialog *ngIf="approvedPayroll" [(visible)]="displayApproveResultDialog"
     [header]="'Zatwierdzone płace za okres '+approvedPayroll[0].periodDate" [responsive]="true" [style]="{'minWidth': '1400', 'width': '1400'}">
     <p-panel header="Zatwierdzone" *ngIf="approvedPayroll">
-        <div class="ui-grid-row" style="margin-top: 10px;">
-            <div class="ui-grid-col-11">
+        <div class="p-grid" style="margin-top: 10px;">
+            <div class="p-col-11">
                 <span style="margin-left: 10px; margin-right: 2px;" [style.color]="'black'">Za okres:</span><span
                     [style.color]="'#286090'">{{approvedPayroll[0]?.formattedPeriodDate}}</span>
                 <span style="margin-left: 10px; margin-right: 2px;" [style.color]="'black'">Wspólczynnik
@@ -325,7 +324,7 @@
                 <span style="margin-left: 10px; margin-right: 2px;" [style.color]="'black'">Wypłaty:</span><span
                     [style.color]="'#286090'">{{approvedPayrollCost | currency:'PLN'}}</span>
             </div>
-            <div class="ui-grid-col-1">
+            <div class="p-col-1">
                 <div style="margin-top: 0px; margin-bottom: 10px;">
                     <button type="button" pButton icon="fa fa-file-o" iconPos="left" label="CSV"
                         (click)="customExportCsv(approvedPayrollTable)"></button>
@@ -379,13 +378,13 @@
                             {{rowData['user'].officeCode }}
                         </span>
                         <span *ngIf="col.lastName" [style.font-weight]="'bolder'">
-                            <span class="ui-inputgroup-addon">{{rowData.user['firstName']}}
+                            <span class="">{{rowData.user['firstName']}}
                                 {{rowData.user['lastName']}}</span>
                         </span>
                         <span *ngIf="col.isFromPool">
-                            <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'" class="ui-inputgroup-addon"><i
+                            <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'" class=""><i
                                     [class]="'fa fa-users'"></i></span>
-                            <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'" class="ui-inputgroup-addon"><i
+                            <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'" class=""><i
                                     [class]="'fa fa-street-view'"></i></span>
                         </span>
                         <span *ngIf="col.price">
