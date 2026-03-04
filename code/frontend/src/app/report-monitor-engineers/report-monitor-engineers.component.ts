@@ -275,7 +275,7 @@ export class ReportMonitorEngineersComponent implements OnInit {
 
     private calculateLineCharts(): void {
         this.clearChartSettings();
-        this.calculateUtilizationForAll(this.reports);
+        this.calculateUtilizationForAll(this.reports, false);
     }
     
     private mapEngineersCallTimesheets(reportData: UserReport[], after:string, before:string):Observable<Timesheet[]> {
@@ -312,9 +312,23 @@ export class ReportMonitorEngineersComponent implements OnInit {
         }
     }
 
-    private calculateUtilizationForAll(reports: UserReport[]) {
+    private calculateUtilizationForAll(reports: UserReport[], showWarnings: boolean = true) {
+        let warnings: string[] = [];
         for (let report of reports) {
             this.calculateUtilization(report);
+            if (showWarnings && report.declaredTime === 0) {
+                let user: User = this.toolsService.getUserById(this.users, report.id);
+                if (user.isEmployed) {
+                    let warning: string = user.firstName + " " + user.lastName;
+                    if(warnings.indexOf(warning) === -1) {
+                        warnings.push(warning);
+                    }
+                }
+            }
+        }
+        if (warnings.length > 0) {
+            this.alertService.warn("Nie wypełnione deklaracje czasu pracy dla: " + warnings.join(", "));
+            
         }
         this.chartsReady = true;
     }
@@ -333,10 +347,6 @@ export class ReportMonitorEngineersComponent implements OnInit {
                 }
             }           
             if (userData.declaredTime === 0) {
-                let user: User = this.toolsService.getUserById(this.users, userData.id);
-                if (user.isEmployed) {
-                  this.alertService.warn("Nie wypełnione deklaracje czasu pracy dla " + userData.firstName + " " + userData.lastName);
-                }
                 this.setMarkAndAddDataToChart(userData, this.noTimesheets);
                 userData.timeUtilizationPercentage = this.noTimesheets;
             } else {

@@ -297,14 +297,14 @@
                 </div>
             </div>
         </div>
-        <ng-template pTemplate="footer">
-            <div class="form-group">
-                <div class="ui-dialog-buttonpane p-clearfix">
-                    <button style="width: 200px; height: 30px;" width="200px" pButton class="btn btn-primary" icon="fa fa-check" label="Zatwierdź"></button>
-                </div>
-            </div>
-        </ng-template>
     </form>
+    <ng-template pTemplate="footer">
+        <div class="form-group">
+            <div class="ui-dialog-buttonpane p-clearfix">
+                <button (click)="f.form?.valid && approve()" style="width: 200px; height: 30px;" width="200px" pButton class="btn btn-primary" icon="fa fa-check" label="Zatwierdź"></button>
+            </div>
+        </div>
+    </ng-template>
 </p-dialog>
 <p-dialog *ngIf="approvedPayroll" [(visible)]="displayApproveResultDialog"
     [header]="'Zatwierdzone płace za okres '+approvedPayroll[0].periodDate" [responsive]="true" [style]="{'minWidth': '1400', 'width': '1400'}">

@@ -260,9 +260,23 @@ export class ReportMonthlyEngineersComponent implements OnInit {
         }
       }
 
+      let warnings: string[] = [];
       for (let report of reportData) {
         this.calculateUtilization(report);
+        if (report.declaredTime === 0) {
+          let user: User = this.toolsService.getUserById(this.users, report.id);
+          if (user.isEmployed) {
+            warnings.push(report.firstName + " " + report.lastName);
+          }
+        }
       }
+
+      if (warnings.length > 0) {
+        this.alertService.warn("Nie wypełnione deklaracje czasu pracy w okresie [" 
+          + this.toolsService.formatDate(reportData[0].dateRange.beginDate, 'yyyy-MM') 
+          + "] - " + warnings.join(", "));
+      }
+
     } else {
       this.alertService.warn("Nie znaleziono timesheetów w tym zakresie dat!");
     }
@@ -403,10 +417,6 @@ export class ReportMonthlyEngineersComponent implements OnInit {
 
 
       if (userData.declaredTime === 0) {
-        let user: User = this.toolsService.getUserById(this.users, userData.id);
-        if (user.isEmployed) {
-          this.alertService.warn("Nie wypełnione deklaracje czasu pracy dla " + userData.firstName + " " + userData.lastName);
-        }
         userData.timeUtilizationPercentage = this.noTimesheets;
         this.setMark(userData);
       } else {

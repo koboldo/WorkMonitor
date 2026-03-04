@@ -166,3 +166,17 @@ body, .p-component:not(.p-button) {
     color: #2a2a2a;
 }
 
+/* Center all p-table captions / global filter */
+body .p-datatable .p-datatable-header,
+body .ui-table .ui-table-caption {
+    text-align: center;
+}
+
+body .p-datatable .p-datatable-thead > tr > th > span.header {
+    display: block;
+    margin-bottom: 5px;
+}
+
+body .p-datatable .p-datatable-thead > tr > th {
+    text-align: center;
+}
