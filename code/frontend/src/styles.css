@@ -180,3 +180,26 @@ body .p-datatable .p-datatable-thead > tr > th > span.header {
 body .p-datatable .p-datatable-thead > tr > th {
     text-align: center;
 }
+
+/* PrimeNG 12 compatibility: restore full-width fixed-layout tables without horizontal scroll */
+p-table {
+    display: block;
+    width: 100%;
+}
+
+body .p-datatable:not(.p-datatable-scrollable) table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+}
+
+body .p-datatable.p-datatable-resizable:not(.p-datatable-scrollable) > .p-datatable-wrapper {
+    overflow-x: visible;
+}
+
+/* FullCalendar v6: prevent global td overflow:hidden from clipping day grid and multi-day events */
+.fc td {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+}

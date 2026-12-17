@@ -64,46 +64,54 @@ export class ReportMonthlyEngineersComponent implements OnInit {
     this.initMounths();
 
     this.lineUtilizationOptions = {
-      title: {
-        display: true,
-        text: 'Wydajność [%]',
-        fontSize: 16
-      },
-      legend: {
-        position: 'top'
+      plugins: {
+        title: {
+          display: true,
+          text: 'Wydajność [%]',
+          font: { size: 16 }
+        },
+        legend: {
+          position: 'top'
+        }
       }
     };
 
     this.personalEarnedOptions = {
-      title: {
-        display: true,
-        text: 'Indywidualny obrót [PLN]',
-        fontSize: 16
-      },
-      legend: {
-        position: 'top'
+      plugins: {
+        title: {
+          display: true,
+          text: 'Indywidualny obrót [PLN]',
+          font: { size: 16 }
+        },
+        legend: {
+          position: 'top'
+        }
       }
     };
 
     this.totalEarnedOptions = {
-      title: {
-        display: true,
-        text: 'Sumaryczny obrót [PLN]',
-        fontSize: 16
-      },
-      legend: {
-        position: 'top'
+      plugins: {
+        title: {
+          display: true,
+          text: 'Sumaryczny obrót [PLN]',
+          font: { size: 16 }
+        },
+        legend: {
+          position: 'top'
+        }
       }
     };
 
     this.perCapitaEarnedOptions = {
-      title: {
-        display: true,
-        text: 'Obrót per capita w [PLN]',
-        fontSize: 16
-      },
-      legend: {
-        position: 'top'
+      plugins: {
+        title: {
+          display: true,
+          text: 'Obrót per capita w [PLN]',
+          font: { size: 16 }
+        },
+        legend: {
+          position: 'top'
+        }
       }
     };
 

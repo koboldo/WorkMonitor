@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 
 import { Observable }    from 'rxjs';
@@ -12,6 +12,8 @@ import { TableModule, Table } from 'primeng/table';
 import { ExportService } from 'app/_services/export.service';
 import { ReportService } from 'app/_services/report.service';
 
+import { FullCalendarComponent } from '@fullcalendar/angular';
+import { CalendarOptions, EventInput } from '@fullcalendar/core';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import interactionPlugin from '@fullcalendar/interaction';
 import plLocale from '@fullcalendar/core/locales/pl';
@@ -34,9 +36,10 @@ export class ReportMonitorEngineersComponent implements OnInit {
     doneOrdersDialogDisplay: boolean;
 
     //scheduler
+    @ViewChild('calendar') calendarComponent: FullCalendarComponent;
     schedulerDisplay:boolean;
-    schedulerEvents: any[];
-    options: any;
+    schedulerEvents: EventInput[];
+    options: CalendarOptions;
 
     selectedOrder: Order;
     orderDialogDisplay:boolean;
@@ -87,17 +90,18 @@ export class ReportMonitorEngineersComponent implements OnInit {
         
         this.options = {
             plugins: [ dayGridPlugin, interactionPlugin ],
-            defaultView: 'dayGridMonth',
-            defaultDate: new Date(),
+            initialView: 'dayGridMonth',
+            initialDate: new Date(),
             locales: [ plLocale ],
             locale: 'pl',
-            header: {
+            headerToolbar: {
                 left: 'prev,next today',
                 center: 'title',
                 right: 'dayGridMonth,dayGridWeek,dayGridDay'
             },
             editable: false,
-            eventLimit: 8,
+            height: 'auto',
+            dayMaxEvents: 8,
             eventClick: (e) => {
                 this.handleOrderClick(e);
             }
@@ -189,14 +193,16 @@ export class ReportMonitorEngineersComponent implements OnInit {
         this.selectedReport = report;
         this.schedulerEvents = [];
         if (this.selectedReport.workOrders && this.selectedReport.workOrders.length > 0) {
-            let events = [];
+            let events: EventInput[] = [];
             for(let order of this.selectedReport.workOrders) {
-                let event: any = {};
+                let event: EventInput = {};
                 event.allDay = true;
                 event.start = this.toolsService.formatDate(this.toolsService.parseDate(order.assignedDate), 'yyyy-MM-dd');
-                event.orderId = order.id;
-                event.id = order.id;
-                event.color = this.workTypeService.getWorkTypeColor(order); //this.toolsService.getOrderColor(order.typeCode);
+                event.id = String(order.id);
+                event.extendedProps = { orderId: order.id };
+                const workTypeColor = this.workTypeService.getWorkTypeColor(order);
+                event.backgroundColor = workTypeColor;
+                event.color = workTypeColor; //this.toolsService.getOrderColor(order.typeCode);
                 if (order.doneDate) {
                     event.title = order.workNo;
                     let doneDate = this.toolsService.parseDate(order.doneDate);
@@ -214,9 +220,18 @@ export class ReportMonitorEngineersComponent implements OnInit {
             } 
             this.schedulerEvents = events;
             this.schedulerDisplay = true;
+            this.updateCalendarSize();
         } else {
             this.alertService.info("Nie ma żadnych prac do pokazania dla "+this.selectedReport.firstName+ " "+this.selectedReport.lastName);
         }
+    }
+
+    public updateCalendarSize(): void {
+        setTimeout(() => {
+            if (this.calendarComponent && this.calendarComponent.getApi()) {
+                this.calendarComponent.getApi().updateSize();
+            }
+        }, 0);
     }
     
     public showDoneOrders(event, report: UserReport) {

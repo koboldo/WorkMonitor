@@ -57,13 +57,15 @@ export class UsersPayrollReportComponent extends UsersPayrollComponent implement
     ];
     this.pl=new Calendar();
     this.optionsForChart = {
-      tooltips: {
-        callbacks: {
-            label: function(tooltipItem) {
-                return " Wartość: " + Number(tooltipItem.yLabel).toFixed(2) + " zł";
+      plugins: {
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              return " Wartość: " + Number(context.parsed.y).toFixed(2) + " zł";
             }
+          }
         }
-    },
+      }
     };
   }
 

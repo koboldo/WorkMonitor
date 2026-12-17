@@ -48,7 +48,7 @@ import {PasswordModule} from 'primeng/password'
 import {ProgressBarModule} from 'primeng/progressbar'
 import {ProgressSpinnerModule} from 'primeng/progressspinner'
 import {RadioButtonModule} from 'primeng/radiobutton'
-import {FullCalendarModule} from 'primeng/fullcalendar';
+import {FullCalendarModule} from '@fullcalendar/angular';
 import {SelectButtonModule} from 'primeng/selectbutton'
 import {TabMenuModule} from 'primeng/tabmenu'
 import {TabViewModule} from 'primeng/tabview'

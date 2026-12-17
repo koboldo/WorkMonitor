@@ -4,7 +4,7 @@
       [responsive]="true" [blockScroll]="true" [contentStyle]="{'height': '800px', 'width': '600'}">
       <app-wo-details [selectedOrder]="selectedOrder"></app-wo-details>
     </p-dialog>
-    <p-table  [scrollable]="true" #tt dataKey="id" [columns]="cols" [value]="orders" [rows]="20" [paginator]="true" [resizableColumns]="true"
+    <p-table #tt dataKey="id" [columns]="cols" [value]="orders" [rows]="20" [paginator]="true" [resizableColumns]="true"
       sortOrder="-1" selectionMode="single" [(selection)]="selectedOrder" (onRowSelect)="onRowSelect($event)"
       [metaKeySelection]="true" loadingIcon="fa fa-spinner" [contextMenu]="cm" contextMenuSelectionMode="joint"
       csvSeparator=";" exportFilename="Zawieszone" [globalFilterFields]="cols"  >

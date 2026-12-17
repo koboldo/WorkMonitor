@@ -182,9 +182,9 @@
     </div>
 </div>
 <!-- defaultDate="2017-11-01" -->
-<p-dialog *ngIf="selectedReport" [header]="selectedReport?.firstName +' '+selectedReport?.lastName +' ('+selectedReport?.timeUtilizationPercentage+'%)'" [(visible)]="schedulerDisplay" [style]="{'minWidth': '800'}">
-    <div class=" p-fluid">
-        <p-fullCalendar [events]="schedulerEvents" [options]="options"></p-fullCalendar>
+<p-dialog *ngIf="selectedReport" [header]="selectedReport?.firstName +' '+selectedReport?.lastName +' ('+selectedReport?.timeUtilizationPercentage+'%)'" [(visible)]="schedulerDisplay" [style]="{'width': '85vw', 'minWidth': '900px', 'maxWidth': '1600px'}" [maximizable]="true" (onShow)="updateCalendarSize()" (onMaximize)="updateCalendarSize()">
+    <div class="p-fluid">
+        <full-calendar #calendar *ngIf="schedulerDisplay" [options]="options" [events]="schedulerEvents"></full-calendar>
     </div>
 </p-dialog>
 <p-dialog [header]="selectedOrder?.workNo + (selectedOrder?.doneDate? ' wykonano': ' w realizacji...' )" [(visible)]="orderDialogDisplay" [style]="{'minWidth': '800', 'width': '900'}" [blockScroll]="true" [contentStyle]="{'height': '800px'}">

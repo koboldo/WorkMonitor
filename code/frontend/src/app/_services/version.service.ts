@@ -19,6 +19,7 @@ export class VersionService {
 
     constructor() {
         this._history = [
+            new CodeValue('1.11.0', 'NG v12, PrimeNG v12, FullCalendar v6'),
             new CodeValue('1.10.0', 'NG v11, mniej ostrzezen o niewypelnionych deklaracjach czasu pracy'),
             new CodeValue('1.9.0',  'NG v10'),
             new CodeValue('1.8.0',  'NG v9'),
