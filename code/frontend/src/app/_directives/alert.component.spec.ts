@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { Subject } from 'rxjs';
-import { Message, MessageService } from 'primeng/api';
+import { ToastMessageOptions, MessageService } from 'primeng/api';
 import { AlertComponent } from './alert.component';
 import { AlertService, AuthenticationService } from '../_services/index';
 import { SharedTestModule } from '../_testing/shared-test.module';
@@ -12,13 +12,13 @@ import {
 describe('AlertComponent', () => {
   let component: AlertComponent;
   let fixture: ComponentFixture<AlertComponent>;
-  let messageSubject: Subject<Message>;
+  let messageSubject: Subject<ToastMessageOptions>;
   let alertServiceSpy: jasmine.SpyObj<AlertService>;
   let authMock: ReturnType<typeof createAuthServiceMock>;
   let messageService: MessageService;
 
   beforeEach(waitForAsync(() => {
-    messageSubject = new Subject<Message>();
+    messageSubject = new Subject<ToastMessageOptions>();
     alertServiceSpy = createAlertServiceSpy();
     alertServiceSpy.getMessage.and.returnValue(messageSubject.asObservable());
     authMock = createAuthServiceMock();
@@ -48,7 +48,7 @@ describe('AlertComponent', () => {
   });
 
   it('should push incoming alert messages to PrimeNG MessageService', () => {
-    const msg: Message = { severity: 'info', summary: 'Info', detail: 'Hello' };
+    const msg: ToastMessageOptions = { severity: 'info', summary: 'Info', detail: 'Hello' };
     messageSubject.next(msg);
 
     expect(component.lastMessage.length).toBe(1);

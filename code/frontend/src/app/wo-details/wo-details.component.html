@@ -154,7 +154,7 @@
                         <tr [pSelectableRow]="rowData">
                             <td *ngFor="let col of columns" [hidden]="col.hidden" filterMatchMode="col.contains"
                                 [ngClass]="col.class">
-                                <textarea *ngIf="col.text" readonly="readonly" style="color: black;" pInputTextarea
+                                <textarea *ngIf="col.text" readonly="readonly" style="color: black;" pTextarea
                                     [rows]="2" [cols]="30">{{rowData.text}}</textarea>
                                 <span *ngIf="!col.icon">
                                     {{rowData[col.field]}}

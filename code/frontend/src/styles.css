@@ -23,7 +23,8 @@ body .p-datatable .p-datatable-tbody > tr > td.text-center p-tableCheckbox {
     padding: 0.2em 0.5em;
 }
 
-ul.p-submenu-list {
+ul.p-submenu-list,
+ul.p-menubar-submenu {
     white-space: nowrap;
     width: auto !important;
     margin-right: 5px;
@@ -198,12 +199,14 @@ body .p-datatable:not(.p-datatable-scrollable) table {
     table-layout: fixed;
 }
 
-body .p-datatable:not(.p-datatable-scrollable):not(.payroll-scroll-table) > .p-datatable-wrapper {
+body .p-datatable:not(.p-datatable-scrollable):not(.payroll-scroll-table) > .p-datatable-wrapper,
+body .p-datatable:not(.p-datatable-scrollable):not(.payroll-scroll-table) > .p-datatable-table-container {
     overflow: visible;
 }
 
 /* Vertically scrollable tables with sticky headers and guaranteed HTML table column alignment */
-body .p-datatable.payroll-scroll-table > .p-datatable-wrapper {
+body .p-datatable.payroll-scroll-table > .p-datatable-wrapper,
+body .p-datatable.payroll-scroll-table > .p-datatable-table-container {
     max-height: 600px;
     overflow-y: auto;
     overflow-x: hidden;
@@ -220,4 +223,20 @@ body .p-datatable.payroll-scroll-table .p-datatable-thead {
     white-space: normal;
     overflow: visible;
     text-overflow: clip;
+}
+
+/* PrimeNG 18 compatibility: restore .p-fluid full-width behavior for forms and modals */
+.p-fluid .p-inputtext,
+.p-fluid .p-textarea,
+.p-fluid .p-dropdown,
+.p-fluid .p-select,
+.p-fluid .p-multiselect,
+.p-fluid .p-calendar,
+.p-fluid .p-datepicker,
+.p-fluid .p-autocomplete,
+.p-fluid .p-autocomplete-input,
+.p-fluid .p-password,
+.p-fluid .p-password-input,
+.p-fluid .p-button:not(.p-button-icon-only) {
+    width: 100%;
 }

@@ -20,7 +20,7 @@ import { FullCalendarModule } from '@fullcalendar/angular';
 import { InplaceModule } from 'primeng/inplace';
 import { InputMaskModule } from 'primeng/inputmask';
 import { InputTextModule } from 'primeng/inputtext';
-import { InputTextareaModule } from 'primeng/inputtextarea';
+import { TextareaModule } from 'primeng/textarea';
 import { MenubarModule } from 'primeng/menubar';
 import { MessageModule } from 'primeng/message';
 import { MessagesModule } from 'primeng/messages';
@@ -43,6 +43,7 @@ import { TreeModule } from 'primeng/tree';
 
 import { RateValidatorDirective } from '../_directives/rateValidator';
 import { ProjectFactorValidatorDirective } from '../_directives/projectFactorValidator';
+import { provideWorkMonitorPrimeNG } from '../primeng-theme';
 
 registerLocaleData(localePl, 'pl');
 
@@ -67,7 +68,7 @@ const SHARED_MODULES = [
   InplaceModule,
   InputMaskModule,
   InputTextModule,
-  InputTextareaModule,
+  TextareaModule,
   MenubarModule,
   MessageModule,
   MessagesModule,
@@ -101,6 +102,7 @@ const SHARED_MODULES = [
     ProjectFactorValidatorDirective
   ],
   providers: [
+    provideWorkMonitorPrimeNG(),
     { provide: LOCALE_ID, useValue: 'pl-PL' }
   ]
 })

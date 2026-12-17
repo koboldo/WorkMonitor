@@ -32,12 +32,12 @@
 
         <div class="p-grid" *ngIf="selectedOrder?.comment">
           <div class="p-col-12">
-            <textarea pInputTextarea disabled [(ngModel)]="selectedOrder.comment" [rows]="3" [cols]="30"></textarea>
+            <textarea pTextarea disabled [(ngModel)]="selectedOrder.comment" [rows]="3" [cols]="30"></textarea>
           </div>
         </div>
         <div class="p-grid" *ngIf="selectedOrder?.description">
           <div class="p-col-12">
-            <textarea pInputTextarea disabled [(ngModel)]="selectedOrder.description" [rows]="3" [cols]="30"></textarea></div>
+            <textarea pTextarea disabled [(ngModel)]="selectedOrder.description" [rows]="3" [cols]="30"></textarea></div>
         </div>
       </p-fieldset>
     </div>

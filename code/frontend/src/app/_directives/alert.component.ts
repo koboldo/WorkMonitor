@@ -1,6 +1,6 @@
 import { Component, OnDestroy, Injectable } from '@angular/core';
 import { Subscription } from 'rxjs';
-import { Message } from 'primeng/api';
+import { ToastMessageOptions } from 'primeng/api';
 import { MessageService } from 'primeng/api';
 
 import { AlertService, AuthenticationService } from '../_services/index';
@@ -17,7 +17,7 @@ export class AlertComponent implements OnDestroy {
     private subscription: Subscription;
     private subLogin: Subscription;
 
-    lastMessage: Message[] = [];
+    lastMessage: ToastMessageOptions[] = [];
     constructor(private alertService: AlertService, private authService: AuthenticationService, private messageService: MessageService) {
         // subscribe to alert messages
         this.subscription = alertService.getMessage().subscribe(message => this.handleMessage(message));
@@ -36,7 +36,7 @@ export class AlertComponent implements OnDestroy {
         this.lastMessage = [];
     }
 
-    private handleMessage(message: Message):void {
+    private handleMessage(message: ToastMessageOptions):void {
         if (message !== undefined) {
 
             console.log("toast: " + JSON.stringify(message));

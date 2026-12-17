@@ -8,7 +8,7 @@ registerLocaleData(localePl, 'pl');
 
 import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule, ReactiveFormsModule }     from '@angular/forms';
-import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 import { AppComponent }  from './app.component';
 import { routing }        from './app.routing';
@@ -35,7 +35,7 @@ import {FieldsetModule} from 'primeng/fieldset'
 import {ToastModule} from 'primeng/toast';
 import {InplaceModule} from 'primeng/inplace'
 import {InputMaskModule} from 'primeng/inputmask'
-import {InputTextareaModule} from 'primeng/inputtextarea'
+import {TextareaModule} from 'primeng/textarea'
 import {InputTextModule} from 'primeng/inputtext'
 import {MenubarModule} from 'primeng/menubar'
 import {MenuItem} from 'primeng/api'
@@ -97,24 +97,11 @@ import { ProjectFactorValidatorDirective } from './_directives/projectFactorVali
 import { ExportService } from './_services/export.service';
 import { WoGenericListComponent } from './wo-generic-list/wo-generic-list.component';
 import { ReportService } from './_services/report.service';
+import { provideWorkMonitorPrimeNG } from './primeng-theme';
 
 
 
-@NgModule({
-    imports: [
-        HttpClientModule,
-        BrowserModule,
-        FormsModule,
-        ReactiveFormsModule,
-        AccordionModule, ProgressSpinnerModule, InplaceModule, ProgressBarModule, OverlayPanelModule, ChartModule, TooltipModule, FullCalendarModule, ToastModule, MessagesModule, MessageModule, InputTextModule, InputTextareaModule, InputMaskModule, PasswordModule, TabViewModule,TabMenuModule,PanelModule,DropdownModule,SelectButtonModule,FieldsetModule,ButtonModule,CalendarModule,RadioButtonModule,DialogModule,ContextMenuModule,AutoCompleteModule,MenubarModule,ColorPickerModule,ToolbarModule,
-        BrowserAnimationsModule,
-        TableModule,
-        SliderModule,
-        MultiSelectModule,
-        routing,
-        CheckboxModule
-    ],
-    declarations: [	
+@NgModule({ declarations: [
         AppComponent,
         AlertComponent,
         HomeComponent,
@@ -155,9 +142,17 @@ import { ReportService } from './_services/report.service';
         RateValidatorDirective,
         ProjectFactorValidatorDirective,
         WoGenericListComponent
-   ],
-
-    providers: [
+    ],
+    bootstrap: [AppComponent], imports: [BrowserModule,
+        FormsModule,
+        ReactiveFormsModule,
+        AccordionModule, ProgressSpinnerModule, InplaceModule, ProgressBarModule, OverlayPanelModule, ChartModule, TooltipModule, FullCalendarModule, ToastModule, MessagesModule, MessageModule, InputTextModule, TextareaModule, InputMaskModule, PasswordModule, TabViewModule, TabMenuModule, PanelModule, DropdownModule, SelectButtonModule, FieldsetModule, ButtonModule, CalendarModule, RadioButtonModule, DialogModule, ContextMenuModule, AutoCompleteModule, MenubarModule, ColorPickerModule, ToolbarModule,
+        BrowserAnimationsModule,
+        TableModule,
+        SliderModule,
+        MultiSelectModule,
+        routing,
+        CheckboxModule], providers: [
         MessageService,
         AlertService,
         AuthGuard,
@@ -174,7 +169,7 @@ import { ReportService } from './_services/report.service';
         HttpBotWrapper,
         UserTimeStatsService,
         ClientDeviceService,
-        {provide: LOCALE_ID, useValue: 'pl-PL'},
+        { provide: LOCALE_ID, useValue: 'pl-PL' },
         {
             provide: HTTP_INTERCEPTORS,
             useClass: HttpHeadersInterceptor,
@@ -192,9 +187,9 @@ import { ReportService } from './_services/report.service';
             multi: true,
         },
         ExportService,
-        ReportService
-    ],
-    bootstrap: [AppComponent]
-})
+        ReportService,
+        provideHttpClient(withInterceptorsFromDi()),
+        provideWorkMonitorPrimeNG()
+    ] })
 
 export class AppModule { }

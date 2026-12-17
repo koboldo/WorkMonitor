@@ -156,14 +156,14 @@
       <div class="p-grid" style="margin-top: 20px;">
         <div class="p-col-4"><label for="comment">Komentarz</label></div>
         <div class="p-col-8">
-          <textarea disabled="true" pInputTextarea id="comment" [rows]="8"
+          <textarea disabled="true" pTextarea id="comment" [rows]="8"
             [cols]="30">{{getCancelOrHoldComment(editedOrder)}}</textarea>
         </div>
       </div>
       <div class="p-grid" style="margin-top: 20px;">
         <div class="p-col-4"><label for="justification">Uzasadnienie*</label></div>
         <div class="p-col-8">
-          <textarea pInputTextarea id="justification" [(ngModel)]="newComment" [rows]="3" [cols]="30" required></textarea>
+          <textarea pTextarea id="justification" [(ngModel)]="newComment" [rows]="3" [cols]="30" required></textarea>
         </div>
       </div>
     </div>
@@ -204,7 +204,7 @@
       <div class="p-grid" style="margin-top: 20px;">
         <div class="p-col-4"><label for="newComment">Uzasadnienie*</label></div>
         <div class="p-col-8">
-          <textarea pInputTextarea id="newComment" name="newComment" [(ngModel)]="newComment" [rows]="8" [cols]="30"
+          <textarea pTextarea id="newComment" name="newComment" [(ngModel)]="newComment" [rows]="8" [cols]="30"
             placeholder="Powód zmiany wyceny..." required ></textarea>
         </div>
       </div>

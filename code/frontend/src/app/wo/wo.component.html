@@ -284,14 +284,14 @@
         <div *ngIf="comment" class="p-grid" style="margin-top: 10px;">
           <div class="p-col-2"><label for="comment">Poprzednie komentarze</label></div>
           <div class="p-col-10">
-            <textarea readonly="readonly" pInputTextarea id="comment" name="comment" [(ngModel)]="comment" [rows]="2"
+            <textarea readonly="readonly" pTextarea id="comment" name="comment" [(ngModel)]="comment" [rows]="2"
               [cols]="30" placeholder="Dotychczasowe komentarze dotyczące zlecenia..."></textarea>
           </div>
         </div>
         <div class="p-grid" style="margin-top: 10px;">
           <div class="p-col-2"><label for="newComment">Dodaj komentarz</label></div>
           <div class="p-col-10">
-            <textarea [disabled]="!assignedVentureRepresentative" pInputTextarea id="newComment" name="newComment"
+            <textarea [disabled]="!assignedVentureRepresentative" pTextarea id="newComment" name="newComment"
               [(ngModel)]="newComment" [rows]="2" [cols]="30"
               placeholder="Wewnętrzny komentarz dotyczący zlecenia..."></textarea>
           </div>
@@ -306,7 +306,7 @@
         <div class="p-grid" style="margin-top: 10px;">
           <div class="p-col-2"><label for="description">Opis</label></div>
           <div class="p-col-10">
-            <textarea [disabled]="!assignedVentureRepresentative" pInputTextarea id="description" name="description"
+            <textarea [disabled]="!assignedVentureRepresentative" pTextarea id="description" name="description"
               [(ngModel)]="editedOrder.description" placeholder="Opis dotyczący zlecenia..." [rows]="2"
               [cols]="30"></textarea>
           </div>
@@ -366,7 +366,7 @@
         <div class="p-grid" style="margin-top: 10px;">
           <div class="p-col-2"><label for="itemDescription">Opis obiektu</label></div>
           <div class="p-col-10">
-            <textarea pInputTextarea name="itemDescription" id="itemDescription" [(ngModel)]="relatedItem.description"
+            <textarea pTextarea name="itemDescription" id="itemDescription" [(ngModel)]="relatedItem.description"
               [rows]="2" [cols]="30" placeholder="Opis objektu inwestycji..."></textarea>
           </div>
         </div>
