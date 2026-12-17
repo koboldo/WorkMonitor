@@ -197,6 +197,19 @@ body .p-datatable.p-datatable-resizable:not(.p-datatable-scrollable) > .p-datata
     overflow-x: visible;
 }
 
+/* Vertically scrollable tables with sticky headers and guaranteed HTML table column alignment */
+body .p-datatable.payroll-scroll-table > .p-datatable-wrapper {
+    max-height: 600px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+body .p-datatable.payroll-scroll-table .p-datatable-thead {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
 /* FullCalendar v6: prevent global td overflow:hidden from clipping day grid and multi-day events */
 .fc td {
     white-space: normal;

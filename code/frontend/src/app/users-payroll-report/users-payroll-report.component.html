@@ -48,7 +48,7 @@
     </div>
       <div class="p-col-6">
         <p-table #tt dataKey="date" [columns]="cols" [value]="payrollReportData" [resizableColumns]="true"
-        sortField="date" sortOrder="1" scrollable="true" scrollHeight="600px"
+        sortField="date" sortOrder="1" styleClass="payroll-scroll-table"
         loadingIcon="fa fa-spinner" [globalFilterFields]="cols" [responsive]="false" [metaKeySelection]="false"
         rowGroupMode="rowspan" csvSeparator=";"
         exportFilename="Raport" >

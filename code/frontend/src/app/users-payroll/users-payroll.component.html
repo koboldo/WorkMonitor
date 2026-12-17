@@ -42,7 +42,7 @@
                 </div>
             </div>
             <p-table #current dataKey="id" [columns]="cols" [value]="currentPayroll" [resizableColumns]="true"
-                sortField="user.excelId" sortOrder="1" scrollable="true" scrollHeight="600px"
+                sortField="user.excelId" sortOrder="1" styleClass="payroll-scroll-table"
                 loadingIcon="fa fa-spinner" [globalFilterFields]="cols" [responsive]="false" [metaKeySelection]="false"
                 rowGroupMode="rowspan" csvSeparator=";"
                 [exportFilename]="'wynagrodzenie_'+currentPayroll[0]?.formattedPeriodDate">
@@ -62,10 +62,6 @@
                                 <p-sortIcon *ngIf="!col.button && col.sortable" [field]="col.field"></p-sortIcon>
                             </span>
 
-                        </th>
-                        <th header="Historia" [style]="{'width':'26px','text-align':'center'}">
-                            <ng-template let-userRow="rowData" pTemplate="body">
-                            </ng-template>
                         </th>
                     </tr>
                     <tr>
@@ -195,7 +191,7 @@
                         [value]="historicalPayrollsFiltered" [resizableColumns]="true" sortField="formattedPeriodDate"
                         sortOrder="-1" loadingIcon="fa fa-spinner" [globalFilterFields]="colsHistorical"
                         [responsive]="false" [metaKeySelection]="false" csvSeparator=";"
-                        [exportFilename]="'wynagrodzenia_historyczne'" scrollable="true" scrollHeight="600px"
+                        [exportFilename]="'wynagrodzenia_historyczne'" styleClass="payroll-scroll-table"
                         selectionMode="single" [selection]="selectedPeriod">
                         <ng-template pTemplate="header" let-columns let-rowData>
                             <tr>
@@ -207,10 +203,6 @@
                                         </p-sortIcon>
                                     </span>
 
-                                </th>
-                                <th header="Historia" [style]="{'width':'26px','text-align':'center'}">
-                                    <ng-template let-userRow="rowData" pTemplate="body">
-                                    </ng-template>
                                 </th>
                             </tr>
                             <tr>
@@ -332,7 +324,7 @@
             </div>
         </div>
         <p-table #approvedPayrollTable dataKey="id" [columns]="cols" [value]="approvedPayroll" [resizableColumns]="true"
-            sortField="user.excelId" sortOrder="1" scrollable="true" scrollHeight="600px" loadingIcon="fa fa-spinner"
+            sortField="user.excelId" sortOrder="1" styleClass="payroll-scroll-table" loadingIcon="fa fa-spinner"
             [globalFilterFields]="cols" [responsive]="false" [metaKeySelection]="false" rowGroupMode="rowspan"
             csvSeparator=";" [exportFilename]="'wynagrodzenie_'+approvedPayroll[0]?.formattedPeriodDate">
             <ng-template pTemplate="caption">
@@ -351,10 +343,6 @@
                             <p-sortIcon *ngIf="!col.button && col.sortable" [field]="col.field"></p-sortIcon>
                         </span>
 
-                    </th>
-                    <th header="Historia" [style]="{'width':'26px','text-align':'center'}">
-                        <ng-template let-userRow="rowData" pTemplate="body">
-                        </ng-template>
                     </th>
                 </tr>
                 <tr>
