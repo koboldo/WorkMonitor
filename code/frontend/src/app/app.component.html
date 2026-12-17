@@ -23,7 +23,7 @@
 
 
 <div *ngIf="items && clientDeviceService.isMobileDevice">
-    <p-tabMenu [model]="items" ></p-tabMenu>
+    <p-menubar [model]="items"></p-menubar>
 </div>
 
 <div *ngIf="hierarchyItems && !clientDeviceService.isMobileDevice">

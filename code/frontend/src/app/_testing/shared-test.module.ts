@@ -8,13 +8,13 @@ import { RouterTestingModule } from '@angular/router/testing';
 import { AccordionModule } from 'primeng/accordion';
 import { AutoCompleteModule } from 'primeng/autocomplete';
 import { ButtonModule } from 'primeng/button';
-import { CalendarModule } from 'primeng/calendar';
+import { DatePickerModule } from 'primeng/datepicker';
 import { ChartModule } from 'primeng/chart';
 import { CheckboxModule } from 'primeng/checkbox';
 import { ColorPickerModule } from 'primeng/colorpicker';
 import { ContextMenuModule } from 'primeng/contextmenu';
 import { DialogModule } from 'primeng/dialog';
-import { DropdownModule } from 'primeng/dropdown';
+import { SelectModule } from 'primeng/select';
 import { FieldsetModule } from 'primeng/fieldset';
 import { FullCalendarModule } from '@fullcalendar/angular';
 import { InplaceModule } from 'primeng/inplace';
@@ -23,9 +23,7 @@ import { InputTextModule } from 'primeng/inputtext';
 import { TextareaModule } from 'primeng/textarea';
 import { MenubarModule } from 'primeng/menubar';
 import { MessageModule } from 'primeng/message';
-import { MessagesModule } from 'primeng/messages';
 import { MultiSelectModule } from 'primeng/multiselect';
-import { OverlayPanelModule } from 'primeng/overlaypanel';
 import { PanelModule } from 'primeng/panel';
 import { PasswordModule } from 'primeng/password';
 import { ProgressBarModule } from 'primeng/progressbar';
@@ -33,8 +31,6 @@ import { ProgressSpinnerModule } from 'primeng/progressspinner';
 import { RadioButtonModule } from 'primeng/radiobutton';
 import { SelectButtonModule } from 'primeng/selectbutton';
 import { SliderModule } from 'primeng/slider';
-import { TabMenuModule } from 'primeng/tabmenu';
-import { TabViewModule } from 'primeng/tabview';
 import { TableModule } from 'primeng/table';
 import { ToastModule } from 'primeng/toast';
 import { ToolbarModule } from 'primeng/toolbar';
@@ -56,13 +52,13 @@ const SHARED_MODULES = [
   AccordionModule,
   AutoCompleteModule,
   ButtonModule,
-  CalendarModule,
+  DatePickerModule,
   ChartModule,
   CheckboxModule,
   ColorPickerModule,
   ContextMenuModule,
   DialogModule,
-  DropdownModule,
+  SelectModule,
   FieldsetModule,
   FullCalendarModule,
   InplaceModule,
@@ -71,9 +67,7 @@ const SHARED_MODULES = [
   TextareaModule,
   MenubarModule,
   MessageModule,
-  MessagesModule,
   MultiSelectModule,
-  OverlayPanelModule,
   PanelModule,
   PasswordModule,
   ProgressBarModule,
@@ -81,8 +75,6 @@ const SHARED_MODULES = [
   RadioButtonModule,
   SelectButtonModule,
   SliderModule,
-  TabMenuModule,
-  TabViewModule,
   TableModule,
   ToastModule,
   ToolbarModule,

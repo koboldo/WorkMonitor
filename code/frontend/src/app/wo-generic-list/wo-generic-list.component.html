@@ -1,7 +1,7 @@
 <p-table #tt dataKey="id" [columns]="cols" [value]="orders" [rows]="20" [paginator]="true"
 [resizableColumns]="true" sortOrder="-1" [metaKeySelection]="true"
 loadingIcon="fa fa-spinner" csvSeparator=";" [exportFilename]="_exportFileName" [globalFilterFields]="cols"
-[responsive]="false">
+>
 <ng-template pTemplate="caption">
   <div class="p-grid">
     <div class="p-col-4 filter-input"><i class="fa fa-search"></i>
@@ -84,6 +84,6 @@ loadingIcon="fa fa-spinner" csvSeparator=";" [exportFilename]="_exportFileName" 
 </p-table>
 
 <p-dialog [(visible)]="displayDetailsDialog" [header]="'Zamówienie '+selectedOrder?.workNo" [style]="{width: '70vw'}"
-    [responsive]="true" [blockScroll]="false" [contentStyle]="{'height': '800px'}">
+ [blockScroll]="false" [contentStyle]="{'height': '800px'}">
     <app-wo-details [selectedOrder]="selectedOrder"></app-wo-details>
   </p-dialog>

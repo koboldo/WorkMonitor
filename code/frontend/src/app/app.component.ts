@@ -1,7 +1,6 @@
-import {Component, Inject} from '@angular/core';
-import {DOCUMENT} from '@angular/common';
+import {Component, Inject, DOCUMENT} from '@angular/core';
+
 import {Observable, BehaviorSubject} from 'rxjs';
-import {TabMenuModule} from 'primeng/tabmenu';
 import {MenubarModule} from 'primeng/menubar';
 import {MenuItem} from 'primeng/api';
 import {AlertService, AuthenticationService, DictService, AutoLogoutService, WorkTypeService, ClientDeviceService} from './_services/index';

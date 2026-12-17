@@ -12,12 +12,12 @@
               <div class="p-col-1"><label style="float: right" for="afterDate">Od</label></div>
               <div class="p-col-3">
                 <!--<p-calendar id="date" name="reportDate" (onSelect)="search()" [(ngModel)]="reportDate" showIcon="true" dateFormat="dd.mm.yy" utc="true"></p-calendar>-->
-                <p-calendar id="afterDate" name="afterDate" [locale]="pl" [(ngModel)]="afterDate" showIcon="true" dateFormat="dd.mm.yy" utc="true"></p-calendar>
+                <p-datepicker id="afterDate" name="afterDate" [(ngModel)]="afterDate" [showIcon]="true" dateFormat="dd.mm.yy"></p-datepicker>
               </div>
               <div class="p-col-1"><label style="float: right" for="beforeDate">Do</label></div>
               <div class="p-col-3">
                 <!--<p-calendar id="date" name="reportDate" (onSelect)="search()" [(ngModel)]="reportDate" showIcon="true" dateFormat="dd.mm.yy" utc="true"></p-calendar>-->
-                <p-calendar id="beforeDate" name="beforeDate" [locale]="pl" [(ngModel)]="beforeDate" showIcon="true" dateFormat="dd.mm.yy" utc="true"></p-calendar>
+                <p-datepicker id="beforeDate" name="beforeDate" [(ngModel)]="beforeDate" [showIcon]="true" dateFormat="dd.mm.yy"></p-datepicker>
               </div>
               <div class="p-col-4">
                 <button pButton type="button" (click)="search()" icon="fa fa-search" label="Szukaj" style="margin-left: 0px; min-width: 140px; max-width: 200px;" [disabled]="!f?.valid"></button>
@@ -48,7 +48,7 @@
       [value]="usersWithSheets" 
       [resizableColumns]="true"   sortOrder="1" 
       loadingIcon="fa fa-spinner" csvSeparator=";" exportFilename="czas_pracy" [globalFilterFields]="cols"
-      [responsive]="false"
+
       [rows]="20" [paginator]="true"  sortField="lastName" sortOrder="1"
     >
     <ng-template pTemplate="caption">

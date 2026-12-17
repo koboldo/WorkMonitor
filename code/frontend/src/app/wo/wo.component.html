@@ -8,13 +8,13 @@
               <div class="p-col-1"></div>
               <div class="p-col-5">
                 <label for="lastModAfter">zmodyfikowano od</label>
-                <p-calendar name="lastModAfter" [locale]="pl" [(ngModel)]="lastModAfter" [showIcon]="true"
-                  dateFormat="dd.mm.yy" utc="true"></p-calendar>
+                <p-datepicker name="lastModAfter" [(ngModel)]="lastModAfter" [showIcon]="true"
+                  dateFormat="dd.mm.yy"></p-datepicker>
               </div>
               <div class="p-col-5">
                 <label for="lastModBefore">zmodyfikowano do</label>
-                <p-calendar name="lastModBefore" [locale]="pl" [(ngModel)]="lastModBefore" [showIcon]="true"
-                  dateFormat="dd.mm.yy" utc="true"></p-calendar>
+                <p-datepicker name="lastModBefore" [(ngModel)]="lastModBefore" [showIcon]="true"
+                  dateFormat="dd.mm.yy"></p-datepicker>
               </div>
               <div class="p-col-1"></div>
             </div>
@@ -35,12 +35,12 @@
     </div>
   </div>
   <p-dialog [(visible)]="displayChangeStatusDialog" header="Zlecenia do zmany statusu"
-    [style]="{'minWidth': '800', 'margin-left':'10px', 'margin-right':'10px'}" [responsive]="true" [blockScroll]="true">
+    [style]="{'minWidth': '800', 'margin-left':'10px', 'margin-right':'10px'}" [blockScroll]="true">
     <app-group-status-change [parent]="this" [listToDisplay]="orders" [operator]="operator" [operatorMode]="true"
       (closeModalEvent)="onClose($event)"></app-group-status-change>
   </p-dialog>
   <p-dialog [(visible)]="displayAssignmentDialog" header="Przypisywanie zleceń"
-    [style]="{'minWidth': '800', 'margin-left':'30px', 'margin-right':'30px'}" [responsive]="true" [blockScroll]="true">
+    [style]="{'minWidth': '800', 'margin-left':'30px', 'margin-right':'30px'}" [blockScroll]="true">
     <app-group-assignment-wo #assignmentModal [parent]="this" [listToDisplay]="orders" [operator]="operator"
       [operatorMode]="true" (closeModalEvent)="onClose($event)"></app-group-assignment-wo>
   </p-dialog>
@@ -148,11 +148,11 @@
     <p-contextMenu #cm [model]="items"></p-contextMenu>
   </div>
   <p-dialog [(visible)]="displayDetailsDialog" [header]="'Zamówienie '+selectedOrder?.workNo" [style]="{'minWidth': '600'}"
-    [responsive]="true" [blockScroll]="false" [contentStyle]="{'height': '800px'}">
+ [blockScroll]="false" [contentStyle]="{'height': '800px'}">
     <app-wo-details [selectedOrder]="selectedOrder"></app-wo-details>
   </p-dialog>
   <p-dialog [header]="newOrder? 'Nowe zlecenie' : 'Modyfikacja zlecenia'" [(visible)]="displayEditDialog"
-    [responsive]="true" [style]="{'minWidth': '800px', 'width': '900px'}">
+ [style]="{'minWidth': '800px', 'width': '900px'}">
     <div class=" p-fluid" *ngIf="editedOrder">
       <form #f="ngForm">
         <div class="p-grid" style="margin-top: 10px;">
@@ -161,7 +161,7 @@
             <p-autoComplete [forceSelection]="true" [showTransitionOptions]="'0ms'" [hideTransitionOptions]="'0ms'"
               id="ventureRepresentative" name="ventureRepresentative" [(ngModel)]="assignedVentureRepresentative"
               [suggestions]="suggestedVentureRepresentatives" (completeMethod)="suggestVentureRepresentative($event)"
-              [dropdown]="true" field="displayName"
+              [dropdown]="true" optionLabel="displayName"
               pTooltip="Od lokalizacji wybranego zleceniodawcy zależeć będzie logika nadawania numerów zleceń"
               tooltipPosition="top"></p-autoComplete>
           </div>
@@ -211,7 +211,7 @@
             <p-autoComplete [forceSelection]="true" delay="100" [disabled]="!assignedVentureRepresentative"
               [showTransitionOptions]="'0ms'" [hideTransitionOptions]="'0ms'" id="orderType" name="orderType"
               [(ngModel)]="workType" [suggestions]="suggestedTypes" (completeMethod)="suggestType($event)"
-              (onSelect)="fillPrice($event, -1)" [dropdown]="true" field="paramChar" required
+              (onSelect)="fillPrice($event, -1)" [dropdown]="true" optionLabel="paramChar" required
               placeholder="Wybierz typ zlecenia...">
               <ng-template let-orderType pTemplate="item">
                 <div class="p-clearfix">
@@ -227,7 +227,7 @@
           <div class="p-col-3" *ngIf="operator.roleCode.indexOf('PR') != -1 || editedOrder?.typeCode != 'OT'">
             <p-autoComplete [disabled]="!assignedVentureRepresentative" [showTransitionOptions]="'0ms'"
               [hideTransitionOptions]="'0ms'" id="price" name="price" [(ngModel)]="price" [suggestions]="suggestedPrice"
-              (completeMethod)="suggestPrice($event, workType)" [dropdown]="true" field="paramChar"
+              (completeMethod)="suggestPrice($event, workType)" [dropdown]="true" optionLabel="paramChar"
               [forceSelection]="false" pTooltip="Można zmienić cenę (podaj liczbę)" tooltipPosition="top">
             </p-autoComplete>
           </div>
@@ -241,7 +241,7 @@
                   [id]="'additionalWorkTypes'+i" [name]="'additionalWorkTypes'+i"
                   [disabled]="!assignedVentureRepresentative" [(ngModel)]="additionalWorkTypes[i]"
                   [suggestions]="suggestedTypes" (completeMethod)="suggestType($event)"
-                  (onSelect)="fillPrice($event, i)" [dropdown]="true" field="paramChar" required
+                  (onSelect)="fillPrice($event, i)" [dropdown]="true" optionLabel="paramChar" required
                   [placeholder]="'Wybierz '+(i+2)+' dodatkowy typ zlecenia...'">
                   <ng-template let-orderType pTemplate="item">
                     <div class="p-clearfix">
@@ -258,7 +258,7 @@
                 <p-autoComplete [disabled]="!assignedVentureRepresentative" [showTransitionOptions]="'0ms'"
                   [hideTransitionOptions]="'0ms'" [id]="'price'+i" [name]="'price'+i" [(ngModel)]="additionalPrices[i]"
                   [suggestions]="suggestedPrice" (completeMethod)="suggestPrice($event, additionalWorkTypes[i])"
-                  [dropdown]="true" field="paramChar" [forceSelection]="false"
+                  [dropdown]="true" optionLabel="paramChar" [forceSelection]="false"
                   pTooltip="Można zmienić cenę (podaj liczbę)" tooltipPosition="top"></p-autoComplete>
               </div>
             </div>
@@ -271,7 +271,7 @@
             <p-autoComplete [forceSelection]="true" delay="100" [disabled]="!assignedVentureRepresentative"
               [showTransitionOptions]="'0ms'" [hideTransitionOptions]="'0ms'" id="status" name="status"
               [(ngModel)]="status" [suggestions]="suggestedStatuses" (completeMethod)="suggestStatus($event)"
-              [dropdown]="true" field="paramChar">
+              [dropdown]="true" optionLabel="paramChar">
               <ng-template let-orderStatus pTemplate="item">
                 <div class="p-clearfix">
                   <span class=""><i
@@ -317,7 +317,7 @@
           <div class="p-col-2"><label for="assignEngineer">Wykonawca</label></div>
           <div class="p-col-10">
             <p-autoComplete id="assignEngineer" [(ngModel)]="assignedEngineer" [suggestions]="suggestedEngineers"
-              (completeMethod)="suggestEngineer($event)" [dropdown]="true" field="displayName" [forceSelection]="true"
+              (completeMethod)="suggestEngineer($event)" [dropdown]="true" optionLabel="displayName" [forceSelection]="true"
               pTooltip="Opcjonalne wybranie wykonawcy spowoduje jego przypisanie" [ngModelOptions]="{standalone: true}">
             </p-autoComplete>
           </div>
@@ -328,7 +328,7 @@
           <div class="p-col-2"><label for="itemNo">Numer obiektu</label></div>
           <div class="p-col-10">
             <p-autoComplete placeholder="Numer obiektu np. stacji/kandydata" id="itemNo" name="itemNo"
-              [(ngModel)]="relatedItem" field="itemNo" [suggestions]="suggestedRelatedItems"
+              [(ngModel)]="relatedItem" optionLabel="itemNo" [suggestions]="suggestedRelatedItems"
               (onBlur)="updateRelatedItem($event.target.value)" (onKeyUp)="updateRelatedItem($event.target.value)"
               (onFocus)="copyRelatedItem($event.target.value)" (completeMethod)="suggestRelatedItem($event)"
               [dropdown]="true" [forceSelection]="false"
@@ -389,13 +389,13 @@
   </p-dialog>
   <!-- Assign Dialog -->
   <p-dialog [header]="isNewOrderOwner ? 'Przypisywanie/przepisywanie zlecenia': 'Dopisywanie do zlecenia'"
-    [(visible)]="displayAssignDialog" [responsive]="true" [style]="{'minWidth': '400'}">
+    [(visible)]="displayAssignDialog" [style]="{'minWidth': '400'}">
     <div class=" p-fluid" *ngIf="editedOrder">
       <div class="p-grid" style="margin-top: 20px;">
         <div class="p-col-4"><label for="person">Osoba</label></div>
         <div class="p-col-8">
           <p-autoComplete id="person" [(ngModel)]="assignedEngineer" [suggestions]="suggestedEngineers"
-            (completeMethod)="suggestEngineer($event)" [dropdown]="true" field="displayName" [forceSelection]="true">
+            (completeMethod)="suggestEngineer($event)" [dropdown]="true" optionLabel="displayName" [forceSelection]="true">
           </p-autoComplete>
         </div>
       </div>

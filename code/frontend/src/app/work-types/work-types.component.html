@@ -3,7 +3,7 @@
    <p-table #tt dataKey="id" [columns]="cols" [value]="workTypes" [rows]="20" [paginator]="true" [resizableColumns]="true" 
    sortField="lastModDate" sortOrder="-1"  [(selection)]="selectedWorkType" selectionMode="single"
    loadingIcon="fa fa-spinner" [globalFilterFields]="cols"
-   [responsive]="false"
+
    (onRowSelect)="onRowSelect($event)" 
    [metaKeySelection]="true"
    [contextMenu]="cm"  [(contextMenuSelection)]="selectedWorkType"
@@ -102,7 +102,7 @@
  </p-table>
  <p-contextMenu #cm [model]="items"></p-contextMenu>
 </div>
-<p-dialog [header]="newWorkType? 'Nowy typ zlecenia' : 'Modyfikacja typu zlecenia'" [(visible)]="displayEditDialog" [responsive]="true" [style]="{'minWidth': '800'}">
+<p-dialog [header]="newWorkType? 'Nowy typ zlecenia' : 'Modyfikacja typu zlecenia'" [(visible)]="displayEditDialog" [style]="{'minWidth': '800'}">
     <form name="f" (ngSubmit)="f.form?.valid && save()" #f="ngForm">
         <div class=" p-fluid" *ngIf="editedWorkType">
 
@@ -124,7 +124,7 @@
             <div *ngIf="showOffices" class="p-grid" style="margin-top: 10px;">
               <div class="p-col-4"><label for="officeCode">Region*</label></div>
               <div class="p-col-8">
-                  <p-dropdown placeholder="Wybierz biuro obsługujące..." [style]="{'width': '100%'}" [disabled]="!newWorkType" id="officeCode" name="officeCode" [options]="offices" [(ngModel)]="editedWorkType.officeCode" required autoWidth="false" ></p-dropdown>
+                  <p-select placeholder="Wybierz biuro obsługujące..." [style]="{'width': '100%'}" [disabled]="!newWorkType" id="officeCode" name="officeCode" [options]="offices" [(ngModel)]="editedWorkType.officeCode" required></p-select>
               </div>
             </div>
               <div *ngIf="addMode">
@@ -153,7 +153,7 @@
               <div *ngIf="showComplexities" class="p-grid" style="margin-top: 10px;">
                 <div class="p-col-4"><label for="complexityCode">Złożoność*</label></div>
                 <div class="p-col-8">
-                    <p-dropdown placeholder="Wybierz złożoność..." [style]="{'width': '100%'}" [disabled]="!newWorkType" id="complexityCode" name="complexityCode" [options]="complexities" [(ngModel)]="editedWorkType.complexityCode" required autoWidth="false" ></p-dropdown>
+                    <p-select placeholder="Wybierz złożoność..." [style]="{'width': '100%'}" [disabled]="!newWorkType" id="complexityCode" name="complexityCode" [options]="complexities" [(ngModel)]="editedWorkType.complexityCode" required></p-select>
                 </div>
               </div>
               <div class="p-grid" style="margin-top: 10px;">

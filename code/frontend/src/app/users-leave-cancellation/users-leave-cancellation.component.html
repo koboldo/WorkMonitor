@@ -7,7 +7,7 @@
   </div>
 </div>
 
-<p-dialog  [(visible)]="displayIsLeaveTable" [style]="{width: '90vw', heigh: '60vw'}" [responsive]="true">
+<p-dialog  [(visible)]="displayIsLeaveTable" [style]="{width: '90vw', heigh: '60vw'}">
   <div class="p-grid">
     <div class="p-col">
       <p-panel header="Anulowanie urlopu">
@@ -19,11 +19,11 @@
           <div class="p-grid"  style="margin-top: 20px;">
             <div class="p-col-1"><label style="float: right" for="afterDate">Od</label></div>
             <div class="p-col-3">
-              <p-calendar id="afterDate" name="afterDate" [minDate]="minDateValue" [locale]="pl" [(ngModel)]="afterDate" showIcon="true" dateFormat="dd.mm.yy" ></p-calendar>
+              <p-datepicker id="afterDate" name="afterDate" [minDate]="minDateValue" [(ngModel)]="afterDate" [showIcon]="true" dateFormat="dd.mm.yy" ></p-datepicker>
             </div>
             <div class="p-col-1"><label style="float: right" for="beforeDate">Do</label></div>
             <div class="p-col-3">
-              <p-calendar id="beforeDate" name="beforeDate" [minDate]="minDateValue" [locale]="pl" [(ngModel)]="beforeDate" showIcon="true" dateFormat="dd.mm.yy" ></p-calendar>
+              <p-datepicker id="beforeDate" name="beforeDate" [minDate]="minDateValue" [(ngModel)]="beforeDate" [showIcon]="true" dateFormat="dd.mm.yy" ></p-datepicker>
             </div>
             <div class="p-col-4">
               <button pButton type="button" (click)="search()" icon="fa fa-search" label="Szukaj" style="margin-left: 0px; min-width: 140px; max-width: 200px;"></button>
@@ -41,7 +41,7 @@
         [value]="usersWithSheets" 
         [resizableColumns]="true"   sortOrder="1" 
         loadingIcon="fa fa-spinner"  [globalFilterFields]="cols"
-        [responsive]="true"
+
         [(selection)]="selectedLeaveToCancel"
         [rows]="15" [paginator]="true"  sortField="lastName" sortOrder="1"
       >

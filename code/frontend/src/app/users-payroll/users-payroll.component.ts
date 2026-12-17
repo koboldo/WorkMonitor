@@ -351,7 +351,7 @@ export class UsersPayrollComponent implements OnInit {
         if (diffMs > 5*this.AVG_MONTH_MS) {
             return 'p-button-danger';
         } else if (diffMs > 3*this.AVG_MONTH_MS) {
-            return 'p-button-warning';
+            return 'p-button-warn';
         }
         return 'p-button-success';
     }

@@ -1,5 +1,5 @@
-import { definePreset } from '@primeng/themes';
-import Lara from '@primeng/themes/lara';
+import { definePreset } from '@primeuix/themes';
+import Lara from '@primeuix/themes/lara';
 import { providePrimeNG } from 'primeng/config';
 import { Calendar } from './_models/calendar';
 
@@ -17,6 +17,14 @@ export const WorkMonitorPreset = definePreset(Lara, {
             800: '{blue.800}',
             900: '{blue.900}',
             950: '{blue.950}'
+        }
+    },
+    components: {
+        dialog: {
+            root: {
+                borderColor: '{surface.400}',
+                shadow: '0 12px 32px rgba(0, 0, 0, 0.28), 0 2px 8px rgba(0, 0, 0, 0.14)'
+            }
         }
     }
 });

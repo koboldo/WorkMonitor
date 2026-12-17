@@ -10,7 +10,7 @@
         <p>3. Aby wyświetlić zlecenia nie gotowe do protokołu należy klinkąć przycisk "Zlecenia nie gotowe"</p>
         <button type="button" pButton (click)="showNotReadyWoDetails()" label="Zlecenia nie gotowe"></button>
         <p-dialog [(visible)]="displayNotReadyForProtocolDetailsDialog" header="Zlecenia nie gotowe do protokołu" [style]="{'minWidth': '600'}"
-          [responsive]="true" [blockScroll]="false" [contentStyle]="{'height': '800px'}">
+ [blockScroll]="false" [contentStyle]="{'height': '800px'}">
           <app-wo-list [listToDisplay]="ordersNotReady" [exportFileName]="'Zlecenia nie gotowe do protokołu'"></app-wo-list>
         </p-dialog>
       </p-fieldset>
@@ -23,7 +23,7 @@
                 <label for="protocolNo">Wybierz protokół:</label>
               </div>
               <div class="p-col-3">
-                <p-autoComplete [(ngModel)]="filter" [suggestions]="filteredProtocols" (completeMethod)="filterProtocols($event)" (onSelect)="protocolSelected($event)" field="protocolNo" [size]="30"
+                <p-autoComplete [(ngModel)]="filter" [suggestions]="filteredProtocols" (completeMethod)="filterProtocols($event)" (onSelect)="protocolSelected($event)" optionLabel="protocolNo" [size]="30"
                                 placeholder="Protokoły" [minLength]="1" [dropdown]="true"></p-autoComplete>
               </div>
               <div class="p-col-3">
@@ -44,7 +44,7 @@
     <div class="p-col-6">
       <p-table #summaryOrdersReady dataKey="id" [columns]="colsForProtocolSummary" [value]="summaryForOrdersReadyForProtocol" [rows]="20" 
         [resizableColumns]="true" sortOrder="-1" [metaKeySelection]="true"
-        loadingIcon="fa fa-spinner" [responsive]="false">
+        loadingIcon="fa fa-spinner">
       <ng-template pTemplate="caption">
         <div class="p-grid">
           <span>Zlecenia gotowe do protokołu</span>
@@ -79,7 +79,7 @@
     <div class="p-col-6">
       <p-table #summaryOrdersNotReady dataKey="id" [columns]="colsForProtocolSummary" [value]="summaryForOrdersNotReadyForProtocol" [rows]="20"
         [resizableColumns]="true" sortOrder="-1" [metaKeySelection]="true"
-        loadingIcon="fa fa-spinner" [responsive]="false">
+        loadingIcon="fa fa-spinner">
       <ng-template pTemplate="caption">
         <div class="p-grid">
           <span>Zlecenia nie gotowe do protokołu</span>
@@ -117,16 +117,16 @@
     <p-table #tt dataKey="id" [columns]="cols" [value]="ordersReadyForProtocol" [rows]="20" [paginator]="true"
       [resizableColumns]="true" sortOrder="-1" [(selection)]="selectedOrders" (onRowSelect)="onRowSelect($event)" (onRowUnselect)="onRowSelect($event)" (onHeaderCheckboxToggle)="onRowSelect($event)" [metaKeySelection]="true"
       loadingIcon="fa fa-spinner" csvSeparator=";" exportFilename="Zlecenia" [globalFilterFields]="cols"
-      [responsive]="false">
+>
       <ng-template pTemplate="caption">
         <div class="p-grid">
 
           <div class="p-col-4 filter-input">
               <div class="p-col-12" style="text-align: left;"><label class="label-for-office-code" for="officeCode">Wybierz biuro obsługujące:</label>
 
-                <p-dropdown class="office-drop-down" id="officeCode"
+                <p-select class="office-drop-down" id="officeCode"
                             name="officeCode" [options]="offices" [(ngModel)]="selectedOfficeCode" styleClass="office-drop-down"
-                            (onChange)="officeSelected()"></p-dropdown>
+                            (onChange)="officeSelected()"></p-select>
               </div>
           </div>
 
@@ -218,10 +218,10 @@
     </p-table>
   </div>
   <p-dialog [(visible)]="displayDetailsDialog" [header]="'Zamówienie '+selectedOrder?.workNo" [style]="{'minWidth': '600'}"
-  [responsive]="true" [blockScroll]="false" [contentStyle]="{'height': '800px'}" [positionTop]="20">
+ [blockScroll]="false" [contentStyle]="{'height': '800px'}">
   <app-wo-details [selectedOrder]="selectedOrder"></app-wo-details>
 </p-dialog>
-  <p-dialog header="Protokół dla zleceń" [(visible)]="displayClearingDialog" [responsive]="true" [style]="{'minWidth': '500', 'width': '800'}">
+  <p-dialog header="Protokół dla zleceń" [(visible)]="displayClearingDialog" [style]="{'minWidth': '500', 'width': '800'}">
     <div class=" p-fluid">
       <div class="p-grid" style="margin-top: 10px;">
         <span>Ilość zleceń: {{selectedOrders?.length}}</span>
@@ -235,7 +235,7 @@
           <p-table #tableForProtocol dataKey="id" [columns]="colsForProtocol" [value]="selectedOrders" [rows]="20"
             [paginator]="true" [resizableColumns]="true" sortOrder="-1" [metaKeySelection]="true"
             loadingIcon="fa fa-spinner" csvSeparator=";" exportFilename="Zlecenia"
-            [globalFilterFields]="colsForProtocol" [responsive]="true">
+            [globalFilterFields]="colsForProtocol">
             <ng-template pTemplate="caption">
               <div>
                 <i class="fa fa-search"></i>
@@ -303,7 +303,7 @@
   </p-dialog>
 </p-panel>
 <p-dialog [(visible)]="displayOrderFromProtocolVisibility" [header]="'Zlecenia z protokołu ' + protocolNo "  
-[responsive]="true" [blockScroll]="false" [resizable]= "true" [positionTop]= "10">
+ [blockScroll]="false" [resizable]= "true">
 <app-wo-generic-list 
   [exportFileName]="ordersFromProtocolExportFileName" 
   [list]="ordersFromProtocol" 

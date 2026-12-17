@@ -5,7 +5,7 @@
         <div class="p-grid"  style="margin-top: 20px;">
           <div class="p-col-1"></div>
           <div class="p-col-5">
-            <p-dropdown placeholder="Ilość miesięcy..." [style]="{'width': '100%'}" id="NO_MONTHS" name="NO_MONTHS" [options]="possibleNoMonths" [(ngModel)]="NO_MONTHS" required autoWidth="false" ></p-dropdown>
+            <p-select placeholder="Ilość miesięcy..." [style]="{'width': '100%'}" id="NO_MONTHS" name="NO_MONTHS" [options]="possibleNoMonths" [(ngModel)]="NO_MONTHS" required></p-select>
           </div>
           <div class="p-col-2">
             <button pButton type="button" (click)="search()" icon="fa fa-search" label="Szukaj" style="margin-left: 0px; min-width: 140px; max-width: 200px;" [disabled]="!f?.valid"></button>
@@ -21,7 +21,7 @@
     [resizableColumns]="true"  sortField="timeUtilizationPercentage" sortOrder="-1"  
     [(selection)]="selectedReports" 
     loadingIcon="fa fa-spinner" [globalFilterFields]="cols"
-    [responsive]="false"
+
     (onRowSelect)="filterReports($event)" (onHeaderCheckboxToggle)="filterReports($event)" (onRowUnselect)="filterReports($event)"
     [metaKeySelection]="false"
     csvSeparator=";" exportFilename="Raport_Miesieczny" 

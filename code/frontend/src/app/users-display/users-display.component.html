@@ -11,7 +11,7 @@
   </div>
   <p-table #tt dataKey="id" [columns]="cols" [value]="users" [rows]="20" [paginator]="true" [resizableColumns]="true"
     sortField="excelId" sortOrder="1" [(selection)]="selectedUser" selectionMode="single" loadingIcon="fa fa-spinner"
-    [globalFilterFields]="cols" [responsive]="false" [metaKeySelection]="false"
+    [globalFilterFields]="cols" [metaKeySelection]="false"
     [contextMenu]="cm" [(contextMenuSelection)]="selectedUser" csvSeparator=";" exportFilename="pracownicy" >
     <ng-template pTemplate="caption">
       <div>
@@ -122,7 +122,7 @@
     </ng-template>
   </p-table>
   <p-contextMenu  #cm [model]="items"></p-contextMenu>
-  <p-dialog *ngIf="operator.roleCode.indexOf('PR') >= 0" [(visible)]="displayUserHistoryDialog" [header]="'Historia '+selectedUser?.email" [style]="{'minWidth': '900'}" [responsive]="true" [blockScroll]="true" [contentStyle]="{'height': '900px'}">
+  <p-dialog *ngIf="operator.roleCode.indexOf('PR') >= 0" [(visible)]="displayUserHistoryDialog" [header]="'Historia '+selectedUser?.email" [style]="{'minWidth': '900'}" [blockScroll]="true" [contentStyle]="{'height': '900px'}">
       <app-user-history [selectedUser]="selectedUser" [staff]="users"></app-user-history>
     </p-dialog>
 </div>

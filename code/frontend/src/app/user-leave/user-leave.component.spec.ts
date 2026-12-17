@@ -66,4 +66,19 @@ describe('UserLeaveComponent', () => {
     expect(alertServiceSpy.info).toHaveBeenCalled();
     expect(component.refreshtTimesheetTable.emit).toHaveBeenCalledWith(true);
   });
+
+  it('should render displayName instead of [object Object] in the user autocomplete dropdown', () => {
+    component.showEdit();
+    fixture.detectChanges();
+
+    const dropdownBtn: HTMLButtonElement = fixture.nativeElement.querySelector('p-autoComplete button');
+    expect(dropdownBtn).toBeTruthy();
+    dropdownBtn.click();
+    fixture.detectChanges();
+
+    const option: HTMLElement = document.querySelector('.p-autocomplete-option');
+    expect(option).toBeTruthy();
+    expect(option.textContent).toContain('Jan Nowak');
+    expect(option.textContent).not.toContain('[object Object]');
+  });
 });

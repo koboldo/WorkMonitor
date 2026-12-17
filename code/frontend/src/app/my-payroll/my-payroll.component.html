@@ -1,5 +1,7 @@
-<p-accordion>
-  <p-accordionTab header="Bieżace" [selected]="currentPayroll" *ngIf="currentPayroll">
+<p-accordion [value]="currentPayroll ? 0 : undefined">
+  <p-accordion-panel [value]="0" *ngIf="currentPayroll">
+    <p-accordion-header>Bieżace</p-accordion-header>
+    <p-accordion-content>
 
     <div class="p-grid" style="margin-top: 10px;">
       <div class="p-col-12">
@@ -35,7 +37,7 @@
     <p-table *ngIf="currentPayroll[0]" #current dataKey="id" [columns]="cols" [value]="currentPayroll"
       sortField="periodDate" [rows]="20" [paginator]="true" [resizableColumns]="true" sortOrder="-1"
       loadingIcon="fa fa-spinner" csvSeparator=";" [exportFilename]="'wynagrodzenie_'+currentPayroll[0].periodDate"
-      [globalFilterFields]="cols" [responsive]="true">
+      [globalFilterFields]="cols">
       <ng-template pTemplate="header" let-columns>
         <tr>
           <th *ngFor="let col of columns" [hidden]="col.hidden" [ngClass]="col.class" pResizableColumn
@@ -83,15 +85,18 @@
         Brak danych...
       </ng-template>
     </p-table>
-  </p-accordionTab>
-  <p-accordionTab header="Historyczne" [selected]="false" *ngIf="historicalPayrolls">
+    </p-accordion-content>
+  </p-accordion-panel>
+  <p-accordion-panel [value]="1" *ngIf="historicalPayrolls">
+    <p-accordion-header>Historyczne</p-accordion-header>
+    <p-accordion-content>
     <!--<p-table [columns]="cols" [value]="historicalPayrolls" sortField="periodDate" sortOrder="-1" rowGroupMode="subheader"
       groupField="periodDate" expandableRowGroups="true" [style]="{'margin-top':'20px'}"
       scrollable="true" scrollHeight="600px">-->
     <p-table *ngIf="historicalPayrolls" #historical dataKey="periodDate" [columns]="cols" [value]="historicalPayrolls"
                  sortField="periodDate" [rows]="20" [paginator]="true" [resizableColumns]="true" sortOrder="-1"
                  loadingIcon="fa fa-spinner" csvSeparator=";" [exportFilename]="'wynagrodzenie_'+currentPayroll[0].periodDate"
-                 [globalFilterFields]="cols" [responsive]="true">
+                 [globalFilterFields]="cols">
 
         <ng-template pTemplate="header" let-columns>
             <tr>
@@ -163,10 +168,11 @@
             Brak danych...
         </ng-template>
     </p-table>
-  </p-accordionTab>
+    </p-accordion-content>
+  </p-accordion-panel>
 </p-accordion>
 <p-dialog [(visible)]="completedOrderService.displayCompletedOrdersDialog"
   [header]="'Zlecenia zrealizowane ('+completedOrderService.completedOrders.length+')'"
-  [responsive]="true" [blockScroll]="true" [contentStyle]="{'height': '800px', 'minWidth': '800'}">
+ [blockScroll]="true" [contentStyle]="{'height': '800px', 'minWidth': '800'}">
   <app-wo-list [listToDisplay]="completedOrderService.completedOrders" [exportFileName]="'Moje zlecenia'"></app-wo-list>
 </p-dialog>

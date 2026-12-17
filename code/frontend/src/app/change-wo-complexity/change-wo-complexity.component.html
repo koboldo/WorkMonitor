@@ -8,13 +8,13 @@
               <div class="p-col-1"></div>
               <div class="p-col-5">
                 <label for="lastModAfter">zmodyfikowano od</label>
-                <p-calendar name="lastModAfter" [locale]="pl" [(ngModel)]="lastModAfter" showIcon="true"
-                  dateFormat="dd.mm.yy" utc="true"></p-calendar>
+                <p-datepicker name="lastModAfter" [(ngModel)]="lastModAfter" [showIcon]="true"
+                  dateFormat="dd.mm.yy"></p-datepicker>
               </div>
               <div class="p-col-5">
                 <label for="lastModBefore">zmodyfikowano do</label>
-                <p-calendar name="lastModBefore" [locale]="pl" [(ngModel)]="lastModBefore" showIcon="true"
-                  dateFormat="dd.mm.yy" utc="true"></p-calendar>
+                <p-datepicker name="lastModBefore" [(ngModel)]="lastModBefore" [showIcon]="true"
+                  dateFormat="dd.mm.yy"></p-datepicker>
               </div>
               <div class="p-col-1"></div>
             </div>
@@ -129,11 +129,11 @@
   </div>
 
   <p-dialog [(visible)]="displayDetailsDialog" [header]="'Zamówienie '+selectedOrder?.workNo"
-    [responsive]="true" [blockScroll]="true" [contentStyle]="{'height': '800px', 'minWidth': '600'}">
+ [blockScroll]="true" [contentStyle]="{'height': '800px', 'minWidth': '600'}">
     <app-wo-details [selectedOrder]="selectedOrder"></app-wo-details>
   </p-dialog>
 
-  <p-dialog [header]="'Poprawa zlecenia '+editedOrder?.workNo" [(visible)]="displayReassignDialog" [responsive]="true"
+  <p-dialog [header]="'Poprawa zlecenia '+editedOrder?.workNo" [(visible)]="displayReassignDialog"
     [style]="{'minWidth': '500'}">
     <div class=" p-fluid" *ngIf="editedOrder">
       <div class="p-grid" style="margin-top: 20px;">
@@ -175,7 +175,7 @@
   </p-dialog>
 
   <p-dialog [header]="complexityIncrease? 'Zwiększenie trudności' : 'Zmniejszenie trudności'"
-    [(visible)]="displayChangeComplexityDialog" [responsive]="true" [style]="{'minWidth': '700'}">
+    [(visible)]="displayChangeComplexityDialog" [style]="{'minWidth': '700'}">
     <div class=" p-fluid" *ngIf="editedOrder">
       <div class="p-grid" style="margin-top: 20px;">
         <div class="p-col-4"><label for="workNo">Numer zlecenia</label></div>

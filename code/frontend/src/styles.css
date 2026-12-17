@@ -219,6 +219,23 @@ body .p-datatable.payroll-scroll-table .p-datatable-thead {
 }
 
 /* FullCalendar v6: prevent global td overflow:hidden from clipping day grid and multi-day events */
+.fc {
+    --fc-button-text-color: var(--p-primary-contrast-color, #ffffff);
+    --fc-button-bg-color: var(--p-primary-color, #3b82f6);
+    --fc-button-border-color: var(--p-primary-color, #3b82f6);
+    --fc-button-hover-bg-color: var(--p-primary-hover-color, #2563eb);
+    --fc-button-hover-border-color: var(--p-primary-hover-color, #2563eb);
+    --fc-button-active-bg-color: var(--p-primary-active-color, #1d4ed8);
+    --fc-button-active-border-color: var(--p-primary-active-color, #1d4ed8);
+    --fc-event-bg-color: var(--p-primary-color, #3b82f6);
+    --fc-event-border-color: var(--p-primary-color, #3b82f6);
+}
+
+.fc .fc-button {
+    font-weight: 500;
+    padding: 0.45em 0.75em;
+}
+
 .fc td {
     white-space: normal;
     overflow: visible;
@@ -255,4 +272,37 @@ label.p-check-label {
     display: flex;
     justify-content: flex-end;
     gap: 0.75rem;
+}
+
+/* PrimeNG 18+: give dialog modals a distinct header bar, border, and footer separator */
+.p-dialog .p-dialog-header {
+    background: var(--p-surface-100, #f1f5f9);
+    border-bottom: 1px solid var(--p-surface-300, #cbd5e1);
+    border-top-left-radius: var(--p-dialog-border-radius, 6px);
+    border-top-right-radius: var(--p-dialog-border-radius, 6px);
+    padding: 0.75rem 1.25rem;
+}
+
+.p-dialog .p-dialog-content {
+    padding-top: 1rem;
+}
+
+.p-dialog .p-dialog-footer {
+    border-top: 1px solid var(--p-surface-200, #e2e8f0);
+    padding-top: 0.75rem;
+}
+
+/* PrimeNG 20: place accordion chevron icon on the left next to the title ('>' collapsed, 'v' expanded) */
+.p-accordionheader {
+    justify-content: flex-end;
+    flex-direction: row-reverse;
+    gap: 0.5rem;
+}
+
+.p-accordionpanel:not(.p-accordionpanel-active) > .p-accordionheader .p-accordionheader-toggle-icon {
+    transform: rotate(-90deg);
+}
+
+.p-accordionpanel.p-accordionpanel-active > .p-accordionheader .p-accordionheader-toggle-icon {
+    transform: rotate(180deg);
 }

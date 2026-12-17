@@ -4,7 +4,7 @@
         <div class=" p-fluid ">
           <div class="p-col-2"><label for="status">Wykonawca</label></div>
           <div class="p-col-6">
-              <p-autoComplete id="person" [(ngModel)]="assignedEngineer" [suggestions]="suggestedEngineers" (completeMethod)="suggestEngineer($event)" [dropdown]="true" field="displayName" [forceSelection]="true"></p-autoComplete>
+              <p-autoComplete id="person" [(ngModel)]="assignedEngineer" [suggestions]="suggestedEngineers" (completeMethod)="suggestEngineer($event)" [dropdown]="true" optionLabel="displayName" [forceSelection]="true"></p-autoComplete>
           </div>          
           </div>
           <div class="p-grid" style="margin-top: 10px;">
@@ -31,7 +31,7 @@
 <div class="p-grid">
   <div style="margin-top: 5px" class="p-grid">
       <p-table #tt dataKey="id" [columns]="cols" [value]="copyOrdersToAssign" [rows]="20" [paginator]="true" [resizableColumns]="true" columnResizeMode="expand" sortOrder="-1"  [(selection)]="selectedOrders" 
-        [metaKeySelection]="true" loadingIcon="fa fa-spinner" [responsive]="false">
+        [metaKeySelection]="true" loadingIcon="fa fa-spinner">
         <ng-template pTemplate="caption">
             <div>
                 <i class="fa fa-search"></i>

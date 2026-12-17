@@ -17,7 +17,7 @@
   <p-table #tt dataKey="id" [columns]="colsTime" [value]="users" [rows]="50" [paginator]="true"
       [resizableColumns]="true"  sortField="excelId" sortOrder="1" [(selection)]="selectedUsers" [metaKeySelection]="true"
       loadingIcon="fa fa-spinner" csvSeparator=";" exportFilename="pracownicy" [globalFilterFields]="colsTime"
-      [responsive]="false">
+>
       <ng-template pTemplate="caption">
         <div class="text-center">
           <i class="fa fa-search"></i>
@@ -107,9 +107,8 @@
             <div style="margin-bottom: 10px;">
           <p-checkbox [binary]="true" inputId="manualWeekMode" [(ngModel)]="isManualWeekMode"></p-checkbox><label class="p-check-label" for="manualWeekMode">Wybór ręczny tygodni</label>
         </div>
-        <p-dropdown *ngIf="!isManualWeekMode" placeholder="Wybierz miesiąc..." [style]="{'width': '100%'}"
-          id="reportDate" name="reportDate" [options]="possibleDates" [(ngModel)]="selectedDate" required
-          autoWidth="false"></p-dropdown>
+        <p-select *ngIf="!isManualWeekMode" placeholder="Wybierz miesiąc..." [style]="{'width': '100%'}"
+          id="reportDate" name="reportDate" [options]="possibleDates" [(ngModel)]="selectedDate" required></p-select>
         <p-multiSelect *ngIf="isManualWeekMode" [options]="possibleWeeks" [(ngModel)]="selectedWeeks" [style]="{'width': '100%'}" defaultLabel="Wybierz tygodnie..." selectedItemsLabel="{0} wybranych">
         </p-multiSelect>
           </div>
@@ -142,7 +141,7 @@
   [resizableColumns]="true"  
   loadingIcon="fa fa-spinner" csvSeparator=";" [exportFilename]="'podsumowanie_czasow_'+(isManualWeekMode ? getSelectedWeekNumbers() : selectedDate)" 
   [globalFilterFields]="['user.excelId','user.firstName','user.lastName','user.officeCode', 'isFromPool', 'periodBeginning','periodEnd','workTime','poolWorkTime','nonpoolWorkTime','trainingTime','leaveTime','overTime']"
-  [responsive]="false" >
+ >
   <ng-template pTemplate="caption">
     <div>
       <i class="fa fa-search"></i>

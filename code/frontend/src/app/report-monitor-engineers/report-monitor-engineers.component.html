@@ -7,12 +7,12 @@
                             <div class="p-col-1"></div>
                             <div class="p-col-5">
                                 <label for="afterDate">od</label>
-                                <p-calendar name="afterDate" [locale]="pl" [(ngModel)]="afterDate" showIcon="true" dateFormat="dd.mm.yy" utc="true"></p-calendar>
+                                <p-datepicker name="afterDate" [(ngModel)]="afterDate" [showIcon]="true" dateFormat="dd.mm.yy"></p-datepicker>
                             </div>
                             <!--<div class="p-col-1"></div>-->
                             <div class="p-col-5">
                                 <label for="beforeDate">do</label>
-                                <p-calendar name="beforeDate" [locale]="pl" [(ngModel)]="beforeDate" showIcon="true" dateFormat="dd.mm.yy" utc="true"></p-calendar>
+                                <p-datepicker name="beforeDate" [(ngModel)]="beforeDate" [showIcon]="true" dateFormat="dd.mm.yy"></p-datepicker>
                             </div>
                             <div class="p-col-1"></div>
                         </div>
@@ -32,7 +32,7 @@
     <p-table #tt dataKey="id" [columns]="cols" [value]="reports" [rows]="20" [paginator]="true"
       [resizableColumns]="true"  sortField="timeUtilizationPercentage" sortOrder="-1" selectionMode="multiple" [(selection)]="selectedReports"
       loadingIcon="fa fa-spinner" [globalFilterFields]="cols"
-      [responsive]="false"
+
      (onRowSelect)="filterReports($event)" (onHeaderCheckboxToggle)="filterReports($event)"
       [metaKeySelection]="true"
       csvSeparator=";" exportFilename="Wydajność zespołu">
@@ -221,7 +221,7 @@
             [resizableColumns]="true" sortField="workNo" sortOrder="-1" 
             loadingIcon="fa fa-spinner" csvSeparator=";" [exportFilename] = "selectedReport?.lastName+'_zl_wykonywane_'+toolsService.formatDate(this.afterDate, 'yyyy-MM-dd')+'_'+toolsService.formatDate(this.beforeDate, 'yyyy-MM-dd')"
              [globalFilterFields]="colsForOrdersTable"
-            [responsive]="false"
+
            (onRowSelect)="filterReports($event)" 
             [metaKeySelection]="true"
             >

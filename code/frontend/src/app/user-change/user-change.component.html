@@ -7,7 +7,7 @@
               (completeMethod)="suggestUser($event)"
               (onSelect)="onSelectUser($event)"
               [forceSelection]="true"
-              [dropdown]="true" field="displayName" [delay]="200" [minLength]="2" [required]="true"></p-autoComplete>
+              [dropdown]="true" optionLabel="displayName" [delay]="200" [minLength]="2" [required]="true"></p-autoComplete>
     </div>
   </div>
 
@@ -17,11 +17,13 @@
     <h2>Modyfikacja {{selectedUser?.user?.firstName}} {{selectedUser?.user?.lastName}}</h2>
 
     <div *ngIf="operator?.roleCode?.indexOf('PR') != -1">
-      <button type="button" pButton (click)="displayUserHistoryDialog=true" icon="fa fa-search" label="Historia"></button>
-      <p-dialog [(visible)]="displayUserHistoryDialog" [header]="'Historia '+selectedUser?.user?.email" [responsive]="true" [blockScroll]="true" [contentStyle]="{'height': '900px', 'minWidth': '900'}">
+      <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.75rem;">
+        <button type="button" pButton (click)="displayUserHistoryDialog=true" icon="fa fa-search" label="Historia"></button>
+        <button *ngIf="selectedUser?.user?.roleCode?.indexOf('VE') == -1 && selectedUser?.user?.isEmployed == 'Y'" type="button" pButton (click)="showDismissDialog()" icon="fa fa-window-close" label="Zakończ współprace" severity="warn"></button>
+      </div>
+      <p-dialog [(visible)]="displayUserHistoryDialog" [header]="'Historia '+selectedUser?.user?.email" [blockScroll]="true" [contentStyle]="{'height': '900px', 'minWidth': '900px'}">
         <app-user-history [selectedUser]="selectedUser?.user" [staff]="users"></app-user-history>
       </p-dialog>
-      <button *ngIf="selectedUser?.user?.roleCode?.indexOf('VE') == -1 && selectedUser?.user?.isEmployed == 'Y'" type="button" pButton (click)="showDismissDialog()" icon="fa fa-window-close" label="Zakończ współprace" class="p-button-warning"></button>
       <!-- <p *ngIf="selectedUser?.user?.roleCode?.indexOf('VE') == -1 && selectedUser?.user?.isEmployed == 'N'" style="color: #761c19">Zakończono współpracę {{selectedUser?.user?.lastModDate}}!!! Zastanów się jaki jest cel modyfikacji byłego pracownika?</p> -->
       <p *ngIf="show && selectedUser?.user?.isEmployed == 'N'" style="color: #761c19">Zakończono współpracę {{selectedUser?.user?.lastModDate}}!!! Zastanów się jaki jest cel modyfikacji byłego pracownika?</p>
     </div>
@@ -274,16 +276,16 @@
        Jeżeli wprowadzone modyfikacje mają mieć wpływ na przeszłe rozliczenia należy wybrać miesiąc, od którego będą obowiązywać.
         <ng-template pTemplate="footer">
           <label class="labelFor" for="effectiveDate" >Data obowiązywania</label>
-          <p-dropdown id="effectiveDate" name="effectiveDate" #effectiveDate="ngModel"
+          <p-select id="effectiveDate" name="effectiveDate" #effectiveDate="ngModel"
           [options]="dateForComboBox" 
           [(ngModel)]="selectedUser.effectiveDate" optionLabel="label"
-          [showClear]= "false"></p-dropdown>
+          [showClear]="false"></p-select>
       </ng-template>
     </p-panel>
     </div>
 
       <div class="form-group">
-        <button [disabled]="loading" class="btn btn-primary">Modyfikuj</button>
+        <button type="submit" pButton [disabled]="loading" label="Modyfikuj"></button>
         <img *ngIf="loading" src="data:image/gif;base64,R0lGODlhEAAQAPIAAP///wAAAMLCwkJCQgAAAGJiYoKCgpKSkiH/C05FVFNDQVBFMi4wAwEAAAAh/hpDcmVhdGVkIHdpdGggYWpheGxvYWQuaW5mbwAh+QQJCgAAACwAAAAAEAAQAAADMwi63P4wyklrE2MIOggZnAdOmGYJRbExwroUmcG2LmDEwnHQLVsYOd2mBzkYDAdKa+dIAAAh+QQJCgAAACwAAAAAEAAQAAADNAi63P5OjCEgG4QMu7DmikRxQlFUYDEZIGBMRVsaqHwctXXf7WEYB4Ag1xjihkMZsiUkKhIAIfkECQoAAAAsAAAAABAAEAAAAzYIujIjK8pByJDMlFYvBoVjHA70GU7xSUJhmKtwHPAKzLO9HMaoKwJZ7Rf8AYPDDzKpZBqfvwQAIfkECQoAAAAsAAAAABAAEAAAAzMIumIlK8oyhpHsnFZfhYumCYUhDAQxRIdhHBGqRoKw0R8DYlJd8z0fMDgsGo/IpHI5TAAAIfkECQoAAAAsAAAAABAAEAAAAzIIunInK0rnZBTwGPNMgQwmdsNgXGJUlIWEuR5oWUIpz8pAEAMe6TwfwyYsGo/IpFKSAAAh+QQJCgAAACwAAAAAEAAQAAADMwi6IMKQORfjdOe82p4wGccc4CEuQradylesojEMBgsUc2G7sDX3lQGBMLAJibufbSlKAAAh+QQJCgAAACwAAAAAEAAQAAADMgi63P7wCRHZnFVdmgHu2nFwlWCI3WGc3TSWhUFGxTAUkGCbtgENBMJAEJsxgMLWzpEAACH5BAkKAAAALAAAAAAQABAAAAMyCLrc/jDKSatlQtScKdceCAjDII7HcQ4EMTCpyrCuUBjCYRgHVtqlAiB1YhiCnlsRkAAAOwAAAAAAAAAAAA==" />
         <a [routerLink]="['']" class="btn btn-link">Anuluj</a>
       </div>

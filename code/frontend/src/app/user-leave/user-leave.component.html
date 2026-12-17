@@ -13,7 +13,7 @@
   </div>
 
 
-<p-dialog header="Wpisz urlop" [(visible)]="displayEditDialog" [responsive]="true" [style]="{'minWidth': '800', 'minHeight': '600'}">
+<p-dialog header="Wpisz urlop" [(visible)]="displayEditDialog" [style]="{'minWidth': '800px', 'minHeight': '600px'}">
 
     <div class=" p-fluid ">
 
@@ -21,16 +21,16 @@
 
           <div class="p-col-4">
             <p-autoComplete
-                  id="person" [(ngModel)]="selectedUser" [suggestions]="suggestedUsers" (completeMethod)="suggestUser($event)" [dropdown]="true" field="displayName"></p-autoComplete>
+                  id="person" [(ngModel)]="selectedUser" [suggestions]="suggestedUsers" (completeMethod)="suggestUser($event)" [dropdown]="true" optionLabel="displayName"></p-autoComplete>
           </div>
 
           <div class="p-col-1"><label style="float: right" for="afterDate">Od</label></div>
           <div class="p-col-2">
-            <p-calendar [locale]="pl" [disabled]="selectedUser==undefined" id="afterDate" name="afterDate" [(ngModel)]="afterDate" showIcon="true" dateFormat="dd.mm.yy" utc="true"></p-calendar>
+            <p-datepicker [disabled]="selectedUser==undefined" id="afterDate" name="afterDate" [(ngModel)]="afterDate" [showIcon]="true" dateFormat="dd.mm.yy"></p-datepicker>
           </div>
           <div class="p-col-1"><label style="float: right" for="beforeDate">Do</label></div>
           <div class="p-col-2">
-            <p-calendar [locale]="pl" [disabled]="selectedUser==undefined || afterDate==undefined" id="beforeDate" [minDate]="afterDate" name="beforeDate" [(ngModel)]="beforeDate" showIcon="true" dateFormat="dd.mm.yy" utc="true"></p-calendar>
+            <p-datepicker [disabled]="selectedUser==undefined || afterDate==undefined" id="beforeDate" [minDate]="afterDate" name="beforeDate" [(ngModel)]="beforeDate" [showIcon]="true" dateFormat="dd.mm.yy"></p-datepicker>
           </div>
           <div class="p-col-2">
             <button pButton type="button" (click)="confirmLeave()" icon="fa fa-user" label="Zapisz" style="margin-left: 0px; min-width: 140px; max-width: 200px;" [disabled]="!isFormValid()"></button>

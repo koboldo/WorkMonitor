@@ -1,5 +1,7 @@
 <p-accordion (onOpen)="onTabOpen($event)">
-    <p-accordionTab header="Bieżace" [selected]="false">
+    <p-accordion-panel [value]="0">
+        <p-accordion-header>Bieżace</p-accordion-header>
+        <p-accordion-content>
         <div *ngIf="currentPayroll">
             <div class="p-grid" style="margin-top: 10px;">
                 <div class="p-col-12">
@@ -43,7 +45,7 @@
             </div>
             <p-table #current dataKey="id" [columns]="cols" [value]="currentPayroll" [resizableColumns]="true"
                 sortField="user.excelId" sortOrder="1" styleClass="payroll-scroll-table"
-                loadingIcon="fa fa-spinner" [globalFilterFields]="cols" [responsive]="false" [metaKeySelection]="false"
+                loadingIcon="fa fa-spinner" [globalFilterFields]="cols" [metaKeySelection]="false"
                 rowGroupMode="rowspan" csvSeparator=";"
                 [exportFilename]="'wynagrodzenie_'+currentPayroll[0]?.formattedPeriodDate">
                 <ng-template pTemplate="caption">
@@ -108,8 +110,11 @@
                 </ng-template>
             </p-table>
         </div>
-    </p-accordionTab>
-    <p-accordionTab header="Historyczne" [selected]="false">
+        </p-accordion-content>
+    </p-accordion-panel>
+    <p-accordion-panel [value]="1">
+        <p-accordion-header>Historyczne</p-accordion-header>
+        <p-accordion-content>
         <div *ngIf="historicalPayrolls">
             <div class="p-grid" style="margin-top: 10px;">
                 <div class="p-col-12">
@@ -126,8 +131,8 @@
                                 <span>Aby wyświetlić historyczne wypłaty proszę wybrać miesiąc</span>
                             </div>
                             <div class="p-col-3">
-                                <p-dropdown [options]="periodForDropDown" [(ngModel)]="selectedPeriod"
-                                    (onChange)="setHistroicalPayrolls()" placeholder="-- Wybierz --"></p-dropdown>
+                                <p-select [options]="periodForDropDown" [(ngModel)]="selectedPeriod"
+                                    (onChange)="setHistroicalPayrolls()" placeholder="-- Wybierz --"></p-select>
                             </div>
                             <div class="p-col-7">
                                 <div *ngIf="firsHistoricalPayroll != null">
@@ -190,7 +195,7 @@
                     <p-table #historical dataKey="formattedPeriodDate" [columns]="colsHistorical"
                         [value]="historicalPayrollsFiltered" [resizableColumns]="true" sortField="formattedPeriodDate"
                         sortOrder="-1" loadingIcon="fa fa-spinner" [globalFilterFields]="colsHistorical"
-                        [responsive]="false" [metaKeySelection]="false" csvSeparator=";"
+ [metaKeySelection]="false" csvSeparator=";"
                         [exportFilename]="'wynagrodzenia_historyczne'" styleClass="payroll-scroll-table"
                         selectionMode="single" [selection]="selectedPeriod">
                         <ng-template pTemplate="header" let-columns let-rowData>
@@ -259,16 +264,20 @@
         <p-table #allHistorical dataKey="formattedPeriodDate" [columns]="colsHistorical" [value]="historicalPayrolls"
             csvSeparator=";" [exportFilename]="'Historyczne wynagrodzenia'">
         </p-table>
-    </p-accordionTab>
-    <p-accordionTab header="Raporty" [selected]="false" >
+        </p-accordion-content>
+    </p-accordion-panel>
+    <p-accordion-panel [value]="2">
+        <p-accordion-header>Raporty</p-accordion-header>
+        <p-accordion-content>
         <app-users-payroll-report> </app-users-payroll-report>
         <!-- <p-toast [style]="{marginTop: '80px'}"></p-toast> -->
 
         <!-- <p-chart type="line" [data]="data" (onDataSelect)="selectData($event)"></p-chart> -->
-    </p-accordionTab>
+        </p-accordion-content>
+    </p-accordion-panel>
 </p-accordion>
 <p-dialog *ngIf="aSelectedPayroll?.periodDate" [header]="'Akceptacja płac za okres '+aSelectedPayroll.periodDate"
-    [(visible)]="displayApproveDialog" [responsive]="true" [style]="{'minWidth': '500', 'width': '800'}">
+    [(visible)]="displayApproveDialog" [style]="{'minWidth': '500', 'width': '800'}">
     <form name="f" (ngSubmit)="f.form?.valid && approve()" #f="ngForm">
         <div class=" p-fluid">
             <div class="form-group" [ngClass]="{ 'has-error': f.submitted && !overTimeFactor?.valid }">
@@ -299,7 +308,7 @@
     </ng-template>
 </p-dialog>
 <p-dialog *ngIf="approvedPayroll" [(visible)]="displayApproveResultDialog"
-    [header]="'Zatwierdzone płace za okres '+approvedPayroll[0].periodDate" [responsive]="true" [style]="{'minWidth': '1400', 'width': '1400'}">
+    [header]="'Zatwierdzone płace za okres '+approvedPayroll[0].periodDate" [style]="{'minWidth': '1400', 'width': '1400'}">
     <p-panel header="Zatwierdzone" *ngIf="approvedPayroll">
         <div class="p-grid" style="margin-top: 10px;">
             <div class="p-col-11">
@@ -325,7 +334,7 @@
         </div>
         <p-table #approvedPayrollTable dataKey="id" [columns]="cols" [value]="approvedPayroll" [resizableColumns]="true"
             sortField="user.excelId" sortOrder="1" styleClass="payroll-scroll-table" loadingIcon="fa fa-spinner"
-            [globalFilterFields]="cols" [responsive]="false" [metaKeySelection]="false" rowGroupMode="rowspan"
+            [globalFilterFields]="cols" [metaKeySelection]="false" rowGroupMode="rowspan"
             csvSeparator=";" [exportFilename]="'wynagrodzenie_'+approvedPayroll[0]?.formattedPeriodDate">
             <ng-template pTemplate="caption">
                 <div>
@@ -392,6 +401,6 @@
 </p-dialog>
 <p-dialog [(visible)]="completedOrderService.displayCompletedOrdersDialog"
     [header]="'Zlecenia zrealizowane ('+completedOrderService.completedOrders.length+')'" [style]="{'minWidth': '800'}"
-    [responsive]="true" [blockScroll]="false" [resizable]= "true">
+ [blockScroll]="false" [resizable]= "true">
     <app-wo-list [listToDisplay]="completedOrderService.completedOrders" [exportFileName]="'Zlecenia zrealizowane'"></app-wo-list>
 </p-dialog>

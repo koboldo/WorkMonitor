@@ -13,7 +13,7 @@
     csvSeparator=";"  
     [exportFilename]="_exportFileName"
     [globalFilterFields]="cols" 
-    [responsive]="false">
+>
     <ng-template pTemplate="caption">
         <div class="text-center">
             <i class="fa fa-search"></i>
@@ -40,9 +40,9 @@
             <input class="width-100" [attr.placeholder]="col.header === 'Pula' ? 'Y/N' : 'Filtruj'" 
             pInputText type="text" (input)="tt.filter($event.target.value, col.field, col.filterMatchMode)" *ngIf="col.filter"> 
             <div>
-              <p-dropdown *ngIf="col.offices" [options]="offices" [style]="{'width':'100%'}"
+              <p-select *ngIf="col.offices" [options]="offices" [style]="{'width':'100%'}"
               placeholder="Biuro"
-               (onChange)="tt.filter($event.value, col.field, col.filterMatchMode)"></p-dropdown>       
+               (onChange)="tt.filter($event.value, col.field, col.filterMatchMode)"></p-select>       
             </div>
           </th>
         </tr>
@@ -101,6 +101,6 @@
       </div> 
 </div>
 
-<p-dialog [(visible)]="displayDetailsDialog" [header]="'Zamówienie '+selectedOrder?.workNo" [responsive]="true" [blockScroll]="true" [contentStyle]="{'height': '800px', 'minWidth': '600'}">
+<p-dialog [(visible)]="displayDetailsDialog" [header]="'Zamówienie '+selectedOrder?.workNo" [blockScroll]="true" [contentStyle]="{'height': '800px', 'minWidth': '600'}">
   <app-wo-details [selectedOrder]="selectedOrder"></app-wo-details>
 </p-dialog>

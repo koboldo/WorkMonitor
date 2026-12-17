@@ -6,7 +6,7 @@
         <div class="p-col-6">
           <p-autoComplete id="status" name="status" [(ngModel)]="status" [forceSelection]="true"
             [suggestions]="suggestedStatuses" (completeMethod)="suggestStatus($event)" [dropdown]="true"
-            field="paramChar" (onSelect)="filter($event)"></p-autoComplete>
+            optionLabel="paramChar" (onSelect)="filter($event)"></p-autoComplete>
         </div>
       </div>
       <div class="p-grid" style="margin-top: 15px; margin-bottom: 45px;">
@@ -64,7 +64,7 @@
   <div style="margin-top: 5px" class="p-grid">
     <p-table #tt dataKey="id" [columns]="cols" [value]="ordersToChange" [rows]="20" [paginator]="true"
       [resizableColumns]="true" columnResizeMode="expand" sortOrder="-1" [(selection)]="selectedOrders"
-      [metaKeySelection]="true" loadingIcon="fa fa-spinner" [responsive]="false">
+      [metaKeySelection]="true" loadingIcon="fa fa-spinner">
       <ng-template pTemplate="caption">
         <div>
           <i class="fa fa-search"></i>

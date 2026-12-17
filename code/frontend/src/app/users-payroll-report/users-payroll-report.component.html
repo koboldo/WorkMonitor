@@ -1,21 +1,23 @@
 <div class="p-grid">
     <div class="p-col-12">
         <p-accordion>
-            <p-accordionTab header="Zakres dat" [selected]="false">
+            <p-accordion-panel [value]="0">
+                <p-accordion-header>Zakres dat</p-accordion-header>
+                <p-accordion-content>
                 <p-panel [style]="{'margin-bottom':'20px'}">
                     <div class=" p-fluid ">
                         <div class="p-grid" style="margin-top: 20px;">
                             <div class="p-col-1"></div>
                             <div class="p-col-5">
                                 <label for="lastModAfter">Od</label>
-                                <p-calendar [(ngModel)]="dateFrom" view="month" dateFormat="mm/yy"
-                                    [yearNavigator]="true" [(yearRange)]="yearRangeForDatePicker" [showIcon]="true" [locale]="pl">
-                                </p-calendar>
+                                <p-datepicker [(ngModel)]="dateFrom" view="month" dateFormat="mm/yy"
+                                    [showIcon]="true">
+                                </p-datepicker>
                             </div>
                             <div class="p-col-5">
                                 <label for="lastModBefore">do</label>
-                                <p-calendar [(ngModel)]="dateTo" view="month" dateFormat="mm/yy" [yearNavigator]="true"
-                                    [(yearRange)]="yearRangeForDatePicker" [showIcon]="true" [locale]="pl"></p-calendar>
+                                <p-datepicker [(ngModel)]="dateTo" view="month" dateFormat="mm/yy"
+                                    [showIcon]="true"></p-datepicker>
                             </div>
                             <div class="p-col-1"></div>
                         </div>
@@ -29,8 +31,8 @@
                         </div>
                     </div>
                 </p-panel>
-
-            </p-accordionTab>
+                </p-accordion-content>
+            </p-accordion-panel>
         </p-accordion>
     </div>
 </div>
@@ -49,7 +51,7 @@
       <div class="p-col-6">
         <p-table #tt dataKey="date" [columns]="cols" [value]="payrollReportData" [resizableColumns]="true"
         sortField="date" sortOrder="1" styleClass="payroll-scroll-table"
-        loadingIcon="fa fa-spinner" [globalFilterFields]="cols" [responsive]="false" [metaKeySelection]="false"
+        loadingIcon="fa fa-spinner" [globalFilterFields]="cols" [metaKeySelection]="false"
         rowGroupMode="rowspan" csvSeparator=";"
         exportFilename="Raport" >
         <ng-template pTemplate="caption">

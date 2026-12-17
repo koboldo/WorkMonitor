@@ -6,7 +6,7 @@
     sortOrder="-1" selectionMode="single" [(selection)]="selectedOrder" (onRowSelect)="onRowSelect($event)"
     [metaKeySelection]="true" loadingIcon="fa fa-spinner" [contextMenu]="cm"
     contextMenuSelectionMode="joint" csvSeparator=";" exportFilename="Zlecenia" [globalFilterFields]="cols"
-    [responsive]="false">
+>
     <ng-template pTemplate="caption">
       <div class="p-grid">
           <div class="p-col-2">
@@ -68,11 +68,11 @@
   <p-contextMenu #cm [model]="items"></p-contextMenu>
   </div>
 
-    <p-dialog [(visible)]="displayDetailsDialog" [header]="'Zamówienie '+selectedOrder?.workNo" [responsive]="true" [blockScroll]="true" [contentStyle]="{'height': '800px', 'minWidth': '600'}">
+    <p-dialog [(visible)]="displayDetailsDialog" [header]="'Zamówienie '+selectedOrder?.workNo" [blockScroll]="true" [contentStyle]="{'height': '800px', 'minWidth': '600'}">
         <app-wo-details [selectedOrder]="selectedOrder"></app-wo-details>
     </p-dialog>
 
-  <p-dialog header="Potwierdzenie wykonania zlecenia" [(visible)]="displayFinishDialog" [responsive]="true" [style]="{'minWidth': '500'}">
+  <p-dialog header="Potwierdzenie wykonania zlecenia" [(visible)]="displayFinishDialog" [style]="{'minWidth': '500'}">
     <div class=" p-fluid" *ngIf="editedOrder">
       <div class="p-grid" style="margin-top: 10px;">
         <div class="p-col-4"><label for="workNo">Numer Zl.</label></div>
@@ -99,7 +99,7 @@
     </ng-template>
   </p-dialog>
   <!-- add comment -->
-  <p-dialog [header]="'Dodawanie komentarza do zlecenia nr '+selectedOrder?.workNo" [(visible)]="displayAddComment" [responsive]="true" [style]="{'minWidth': '900'}">
+  <p-dialog [header]="'Dodawanie komentarza do zlecenia nr '+selectedOrder?.workNo" [(visible)]="displayAddComment" [style]="{'minWidth': '900'}">
       <div class="p-grid" style="max-width: 900px;">  
       <div class="p-col-6" style="margin-top: 10px;">
           <p-fieldset legend="Detale zlecenia" *ngIf="selectedOrder?.creationDate || selectedOrder?.lastModDate || selectedOrder?.assigneeFull?.length > 0 || selectedOrder?.comment"> 
@@ -225,6 +225,6 @@
   <!--end add comment-->
 </p-panel>
 
-<p-dialog [(visible)]="displayChangeStatusDialog" header="Zlecenia do zakończenia" [style]="{'minWidth': '800'}" [responsive]="true" [blockScroll]="true">
+<p-dialog [(visible)]="displayChangeStatusDialog" header="Zlecenia do zakończenia" [style]="{'minWidth': '800'}" [blockScroll]="true">
     <app-group-status-change [listToDisplay]="orders" [operator]="engineer" [operatorMode]="false" (closeModalEvent)="onClose($event)"></app-group-status-change>
 </p-dialog>

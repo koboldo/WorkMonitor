@@ -150,7 +150,8 @@ export class UserChangeComponent implements OnInit {
             });
     }
 
-    public onSelectUser(value : SearchUser): void {
+    public onSelectUser(event: any): void {
+        const value: SearchUser = event?.value !== undefined ? event.value : event;
         //console.log("changing company "+JSON.stringify(value, this.toolsService.censorUser));
         console.log("changing company "+JSON.stringify(value));
         if (value && value.user && value.user.company) {

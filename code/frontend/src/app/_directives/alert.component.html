@@ -1,3 +1,3 @@
 ﻿<p-toast position="top-right"></p-toast>
 
-<p-messages [(value)]="lastMessage"></p-messages>
+<p-message *ngFor="let msg of lastMessage" [severity]="msg.severity">{{msg.summary ? msg.summary + ' ' : ''}}{{msg.detail}}</p-message>

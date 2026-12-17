@@ -25,12 +25,12 @@ import { WoComponent } from './wo/wo.component';
 import {AccordionModule} from 'primeng/accordion'
 import {AutoCompleteModule} from 'primeng/autocomplete'
 import {ButtonModule} from 'primeng/button'
-import {CalendarModule} from 'primeng/calendar'
+import {DatePickerModule} from 'primeng/datepicker'
 import {ChartModule} from 'primeng/chart'
 import {ColorPickerModule} from 'primeng/colorpicker';
 import {ContextMenuModule} from 'primeng/contextmenu'
 import {DialogModule} from 'primeng/dialog'
-import {DropdownModule} from 'primeng/dropdown'
+import {SelectModule} from 'primeng/select'
 import {FieldsetModule} from 'primeng/fieldset'
 import {ToastModule} from 'primeng/toast';
 import {InplaceModule} from 'primeng/inplace'
@@ -39,10 +39,8 @@ import {TextareaModule} from 'primeng/textarea'
 import {InputTextModule} from 'primeng/inputtext'
 import {MenubarModule} from 'primeng/menubar'
 import {MenuItem} from 'primeng/api'
-import {MessagesModule} from 'primeng/messages';
 import {MessageModule} from 'primeng/message';
 import {MessageService} from 'primeng/api';
-import {OverlayPanelModule} from 'primeng/overlaypanel'
 import {PanelModule} from 'primeng/panel'
 import {PasswordModule} from 'primeng/password'
 import {ProgressBarModule} from 'primeng/progressbar'
@@ -50,8 +48,6 @@ import {ProgressSpinnerModule} from 'primeng/progressspinner'
 import {RadioButtonModule} from 'primeng/radiobutton'
 import {FullCalendarModule} from '@fullcalendar/angular';
 import {SelectButtonModule} from 'primeng/selectbutton'
-import {TabMenuModule} from 'primeng/tabmenu'
-import {TabViewModule} from 'primeng/tabview'
 import {TooltipModule} from 'primeng/tooltip'
 import {TreeModule} from 'primeng/tree'
 import {TableModule} from 'primeng/table';
@@ -146,7 +142,7 @@ import { provideWorkMonitorPrimeNG } from './primeng-theme';
     bootstrap: [AppComponent], imports: [BrowserModule,
         FormsModule,
         ReactiveFormsModule,
-        AccordionModule, ProgressSpinnerModule, InplaceModule, ProgressBarModule, OverlayPanelModule, ChartModule, TooltipModule, FullCalendarModule, ToastModule, MessagesModule, MessageModule, InputTextModule, TextareaModule, InputMaskModule, PasswordModule, TabViewModule, TabMenuModule, PanelModule, DropdownModule, SelectButtonModule, FieldsetModule, ButtonModule, CalendarModule, RadioButtonModule, DialogModule, ContextMenuModule, AutoCompleteModule, MenubarModule, ColorPickerModule, ToolbarModule,
+        AccordionModule, ProgressSpinnerModule, InplaceModule, ProgressBarModule, ChartModule, TooltipModule, FullCalendarModule, ToastModule, MessageModule, InputTextModule, TextareaModule, InputMaskModule, PasswordModule, PanelModule, SelectModule, SelectButtonModule, FieldsetModule, ButtonModule, DatePickerModule, RadioButtonModule, DialogModule, ContextMenuModule, AutoCompleteModule, MenubarModule, ColorPickerModule, ToolbarModule,
         BrowserAnimationsModule,
         TableModule,
         SliderModule,

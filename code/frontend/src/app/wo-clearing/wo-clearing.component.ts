@@ -185,8 +185,9 @@ export class WoClearingComponent implements OnInit {
     }
 
     public protocolSelected (event) {
+        const selected = event?.value !== undefined ? event.value : event;
         this.protocolIsSelected = false;
-        this.protocolNo = event.protocolNo;
+        this.protocolNo = selected?.protocolNo;
     }
 
     public getStatusIcon(statusCode: string): string {

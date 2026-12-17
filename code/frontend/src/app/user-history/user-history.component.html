@@ -3,7 +3,7 @@
   <div style="margin-top: 5px" *ngIf="userHistory" class="p-grid">
     <p-table #tt dataKey="histCreationDate" [columns]="cols" [value]="userHistory" [rows]="20" [paginator]="true"
       [resizableColumns]="true" sortField="histCreationDate" sortOrder="1" loadingIcon="fa fa-spinner"
-      [globalFilterFields]="cols" [responsive]="false" expandableRows="true">
+      [globalFilterFields]="cols" expandableRows="true">
       <ng-template pTemplate="caption">
         <div>
           <i class="fa fa-search"></i>
