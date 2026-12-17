@@ -74,7 +74,7 @@
         <div *ngIf="selectedOrder?.ventureDisplay || selectedOrder?.ventureCompany" class="p-grid"
             style="margin-top: 0px;">
             <p-fieldset legend="Inwestor">
-                {{selectedOrder?.ventureDisplay}} @ {{selectedOrder?.ventureCompany}}
+                {{selectedOrder?.ventureDisplay}} &#64; {{selectedOrder?.ventureCompany}}
             </p-fieldset>
         </div>
         <div *ngIf="selectedOrder?.assigneeFull && selectedOrder?.assigneeFull?.length > 0" class="p-grid"
@@ -90,7 +90,7 @@
                         <span *ngIf="a.isFromPool!=='Y'" style="padding-left: 10px;" [style.color]="'grey'"
                             class=""><i [class]="'fa fa-street-view'"></i></span>
                     </div>
-                    <div class="p-col-12">{{a.role}} @ {{a.office}}</div>
+                    <div class="p-col-12">{{a.role}} &#64; {{a.office}}</div>
 
                 </div>
             </p-fieldset>

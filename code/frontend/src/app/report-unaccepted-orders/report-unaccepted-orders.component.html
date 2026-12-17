@@ -26,7 +26,7 @@
         <div class="p-grid" *ngFor="let a of selectedOrder.assigneeFull">
           <div class="p-col-12"><u>{{a.email}}</u></div>
           <div class="p-col-12">{{a.firstName}} {{a.lastName}}</div>
-          <div class="p-col-12">{{a.role}} @ {{a.office}}</div>
+          <div class="p-col-12">{{a.role}} &#64; {{a.office}}</div>
         </div>
         <hr *ngIf="selectedOrder?.assigneeFull && selectedOrder?.assigneeFull?.length > 0">
 

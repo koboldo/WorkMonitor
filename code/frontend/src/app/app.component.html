@@ -8,7 +8,7 @@
         <img [src]="bannerPath" style="position:relative;" width="100%" height="184px">
         <div *ngIf="user?.firstName" style="position: absolute; top:40px; right: 50px; z-index: 3; font-weight: bold; color: #f0f3f5">
             <a style="float: right" href="logout">Wyloguj</a><br>
-            {{user?.firstName}} ({{roles | async}}) @ {{office | async}}<br>
+            {{user?.firstName}} ({{roles | async}}) &#64; {{office | async}}<br>
             <div style="float: right">Sesja {{getMinutesBeforeLogout() | async}} minut.</div>
 
         </div>
