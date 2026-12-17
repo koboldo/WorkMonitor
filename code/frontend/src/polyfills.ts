@@ -41,8 +41,7 @@
 
 
 /** Evergreen browsers require these. **/
-import 'core-js/es6/reflect';
-import 'core-js/es7/reflect';
+// Reflect polyfills are not required in Angular 8+ Ivy/AOT builds.
 
 
 /** ALL Firefox browsers require the following to support `@angular/animation`. **/

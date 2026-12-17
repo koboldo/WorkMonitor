@@ -1,19 +1,10 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { UsersTimeStatsComponent } from './users-time-stats.component';
 import { Router } from '@angular/router';
 import { UserService, AlertService, DictService, AuthenticationService, ToolsService, UserTimeStatsService } from '../_services/index';
 import { ExportService } from 'app/_services/export.service';
 import { of } from 'rxjs';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { DropdownModule } from 'primeng/dropdown';
-import { MultiSelectModule } from 'primeng/multiselect';
-import { TableModule } from 'primeng/table';
-import { DialogModule } from 'primeng/dialog';
-import { CheckboxModule } from 'primeng/checkbox';
-import { RadioButtonModule } from 'primeng/radiobutton';
-import { ButtonModule } from 'primeng/button';
-import { InputTextModule } from 'primeng/inputtext';
+import { SharedTestModule } from '../_testing/shared-test.module';
 
 describe('UsersTimeStatsComponent', () => {
   let component: UsersTimeStatsComponent;
@@ -28,7 +19,7 @@ describe('UsersTimeStatsComponent', () => {
   let userTimeStatsServiceSpy: jasmine.SpyObj<UserTimeStatsService>;
   let exportServiceSpy: jasmine.SpyObj<ExportService>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     routerSpy = jasmine.createSpyObj('Router', ['navigate']);
     userServiceSpy = jasmine.createSpyObj('UserService', ['getAllStaff', 'getManagedUsers']);
     alertServiceSpy = jasmine.createSpyObj('AlertService', ['success', 'error', 'info', 'warn']);
@@ -44,17 +35,7 @@ describe('UsersTimeStatsComponent', () => {
     userServiceSpy.getManagedUsers.and.returnValue(of([])); 
 
     TestBed.configureTestingModule({
-      imports: [ 
-        FormsModule,
-        DropdownModule,
-        MultiSelectModule,
-        TableModule,
-        DialogModule,
-        CheckboxModule,
-        RadioButtonModule,
-        ButtonModule,
-        InputTextModule
-      ],
+      imports: [ SharedTestModule ],
       declarations: [ UsersTimeStatsComponent ],
       providers: [
         { provide: Router, useValue: routerSpy },
@@ -65,8 +46,7 @@ describe('UsersTimeStatsComponent', () => {
         { provide: ToolsService, useValue: toolsServiceSpy },
         { provide: UserTimeStatsService, useValue: userTimeStatsServiceSpy },
         { provide: ExportService, useValue: exportServiceSpy }
-      ],
-      schemas: [NO_ERRORS_SCHEMA]
+      ]
     })
     .compileComponents();
   }));

@@ -1,22 +1,11 @@
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { ReportMonitorEngineersComponent } from './report-monitor-engineers.component';
 import { WOService, UserService, WorkTypeService, DictService, AlertService, ToolsService, TimesheetService } from '../_services/index';
 import { ExportService } from 'app/_services/export.service';
 import { ReportService } from 'app/_services/report.service';
 import { of } from 'rxjs';
-import { NO_ERRORS_SCHEMA } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { PanelModule } from 'primeng/panel';
-import { CalendarModule } from 'primeng/calendar';
-import { ButtonModule } from 'primeng/button';
-import { TableModule } from 'primeng/table';
-import { InputTextModule } from 'primeng/inputtext';
-import { DropdownModule } from 'primeng/dropdown';
-import { ChartModule } from 'primeng/chart';
-import { DialogModule } from 'primeng/dialog';
-import { FieldsetModule } from 'primeng/fieldset';
-import { FullCalendarModule } from 'primeng/fullcalendar';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
+import { SharedTestModule } from '../_testing/shared-test.module';
+import { WoDetailsStubComponent } from '../_testing/child-stubs';
 
 describe('ReportMonitorEngineersComponent', () => {
   let component: ReportMonitorEngineersComponent;
@@ -32,7 +21,7 @@ describe('ReportMonitorEngineersComponent', () => {
   let exportServiceSpy: jasmine.SpyObj<ExportService>;
   let reportServiceSpy: jasmine.SpyObj<ReportService>;
 
-  beforeEach(async(() => {
+  beforeEach(waitForAsync(() => {
     woServiceSpy = jasmine.createSpyObj('WOService', ['getOrderById', 'getOrdersByWorkNo']);
     userServiceSpy = jasmine.createSpyObj('UserService', ['getAllStaff', 'getUtilizationReportData']);
     workTypeServiceSpy = jasmine.createSpyObj('WorkTypeService', ['init', 'getAllWorkTypes', 'getWorkTypeColor']);
@@ -51,21 +40,8 @@ describe('ReportMonitorEngineersComponent', () => {
     toolsServiceSpy.getCurrentDateDayOperation.and.returnValue(new Date());
 
     TestBed.configureTestingModule({
-      imports: [ 
-        FormsModule,
-        PanelModule,
-        CalendarModule,
-        ButtonModule,
-        TableModule,
-        InputTextModule,
-        DropdownModule,
-        ChartModule,
-        DialogModule,
-        FieldsetModule,
-        FullCalendarModule,
-        NoopAnimationsModule
-      ],
-      declarations: [ ReportMonitorEngineersComponent ],
+      imports: [ SharedTestModule ],
+      declarations: [ ReportMonitorEngineersComponent, WoDetailsStubComponent ],
       providers: [
         { provide: WOService, useValue: woServiceSpy },
         { provide: UserService, useValue: userServiceSpy },
@@ -76,8 +52,7 @@ describe('ReportMonitorEngineersComponent', () => {
         { provide: TimesheetService, useValue: timesheetServiceSpy },
         { provide: ExportService, useValue: exportServiceSpy },
         { provide: ReportService, useValue: reportServiceSpy }
-      ],
-      schemas: [NO_ERRORS_SCHEMA]
+      ]
     })
     .compileComponents();
   }));

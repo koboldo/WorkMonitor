@@ -54,13 +54,10 @@
               "node_modules/@fullcalendar/daygrid/main.min.css",
               "node_modules/primeicons/primeicons.css",
               "node_modules/primeflex/primeflex.min.css",
-              "src/styles.css",
-              "src/environments/background.css"
+              "src/styles.css"
             ],
             "scripts": [
-              "node_modules/chart.js/dist/Chart.js",
-              "node_modules/jquery/dist/jquery.min.js",
-              "node_modules/moment/min/moment.min.js"
+              "node_modules/chart.js/dist/Chart.js"
             ]
           },
           "configurations": {
@@ -75,18 +72,6 @@
                 {
                   "replace": "src/environments/environment.ts",
                   "with": "src/environments/environment.prod.ts"
-                },
-                {
-                  "replace": "src/environments/background.css",
-                  "with": "src/environments/background.prod.css"
-                },
-                {
-                  "replace": "src/assets/bot.jpg",
-                  "with": "src/assets/bot.prod.jpg"
-                },
-                {
-                  "replace": "src/assets/projects-banner-m2.png",
-                  "with": "src/assets/projects-banner-m2.prod.png"
                 }
               ],
               "optimization": true,
@@ -128,7 +113,9 @@
             "styles": [
               "src/styles.css"
             ],
-            "scripts": [],
+            "scripts": [
+              "node_modules/chart.js/dist/Chart.js"
+            ],
             "assets": [
               "src/favicon.ico",
               "src/assets"

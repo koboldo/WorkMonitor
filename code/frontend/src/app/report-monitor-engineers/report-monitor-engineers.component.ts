@@ -12,9 +12,6 @@ import { TableModule, Table } from 'primeng/table';
 import { ExportService } from 'app/_services/export.service';
 import { ReportService } from 'app/_services/report.service';
 
-declare var jquery:any;
-declare var $ :any;
-
 import dayGridPlugin from '@fullcalendar/daygrid';
 import interactionPlugin from '@fullcalendar/interaction';
 import plLocale from '@fullcalendar/core/locales/pl';

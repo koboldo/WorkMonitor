@@ -12,9 +12,6 @@ import { SelectItem } from 'primeng/api';
 import { TableModule, Table } from 'primeng/table';
 import { ExportService } from 'app/_services/export.service';
 
-declare var jquery:any;
-declare var $ :any;
-
 
 @Component({
   selector: 'app-report-monthly-engineers',
