@@ -20,7 +20,8 @@ import { ExportService } from 'app/_services/export.service';
 @Component({
     selector: 'app-users-payroll',
     templateUrl: './users-payroll.component.html',
-    styleUrls: ['./users-payroll.component.css']
+    styleUrls: ['./users-payroll.component.css'],
+    standalone: false
 })
 export class UsersPayrollComponent implements OnInit {
 
@@ -348,11 +349,11 @@ export class UsersPayrollComponent implements OnInit {
 
         //console.log('diffMs: '+diffMs+', theDate:'+this.toolsService.formatDate(theDate, 'yyyy-MM-dd'));
         if (diffMs > 5*this.AVG_MONTH_MS) {
-            return 'ui-button-danger';
+            return 'p-button-danger';
         } else if (diffMs > 3*this.AVG_MONTH_MS) {
-            return 'ui-button-warning';
+            return 'p-button-warn';
         }
-        return 'ui-button-success';
+        return 'p-button-success';
     }
 
     public setHistroicalPayrolls() {

@@ -10,9 +10,10 @@ import { ExportService } from 'app/_services/export.service';
 
 
 @Component({
-  selector: 'app-users-time-stats',
-  templateUrl: './users-time-stats.component.html',
-  styleUrls: ['./users-time-stats.component.css']
+    selector: 'app-users-time-stats',
+    templateUrl: './users-time-stats.component.html',
+    styleUrls: ['./users-time-stats.component.css'],
+    standalone: false
 })
 export class UsersTimeStatsComponent extends UsersDisplayComponent{
 
@@ -38,14 +39,14 @@ export class UsersTimeStatsComponent extends UsersDisplayComponent{
               protected authService:AuthenticationService,
               private toolsService: ToolsService,
               private userTimeStatsService: UserTimeStatsService,
-              private exportService: ExportService) {
+              protected exportService: ExportService) {
 
-    super(router, userService, alertService, dictService, authService);
+    super(router, userService, alertService, dictService, authService, exportService);
 
     this.initMonths();
     this.initWeeks();
     this.colsTime = [
-      { field: 'none', excludeGlobalFilter: true,  sortable: false, filter:false,class:"width-10 col-icon", check:true,exportable:false },            
+      { field: 'none', excludeGlobalFilter: true,  sortable: false, filter:false,class:"width-10 col-icon text-center", check:true,exportable:false },            
       { field: 'excelId', header: 'Id excel', sortable: true, filter:true, class:"width-35"},
       { field: 'officeCode', header: 'Biuro' , filter:true, sortable:true, class:"width-35 text-center"},
       { field: 'lastName', header: 'Osoba', sortable:true, filter:true, class:"width-50 text-center", person:true, icon:true},
@@ -79,7 +80,11 @@ export class UsersTimeStatsComponent extends UsersDisplayComponent{
   public customExportCsv (table:Table) {
     let columnsToPipeFormat = ['workTime','poolWorkTime','nonpoolWorkTime','trainingTime','leaveTime','overTime'];
     this.exportService.exportCsvWithPipe(table,columnsToPipeFormat);
-} 
+  }
+
+  public exportStaffCsv(table: Table): void {
+    this.exportService.exportCsvWithPipe(table, []);
+  }
 
   private initMonths() {
     let now = new Date();
@@ -107,6 +112,15 @@ export class UsersTimeStatsComponent extends UsersDisplayComponent{
 
       d.setDate(d.getDate() - 7);
     }
+  }
+
+  public getSelectedWeekNumbers(): string {
+    let weekNumbers: number[] = [];
+    for (let selectedWeek of this.selectedWeeks) {
+      let date = this.toolsService.parseDate(selectedWeek);
+      weekNumbers.push(this.getWeekNumber(date));
+    }
+    return weekNumbers.join('_');
   }
 
   // Helper to get ISO week number

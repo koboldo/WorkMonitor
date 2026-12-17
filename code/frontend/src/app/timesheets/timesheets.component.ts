@@ -11,11 +11,14 @@ import { WOService, RelatedItemService, UserService, DictService, AlertService, 
 import { Calendar } from '../_models/calendar';
 import { UserWithSheet } from 'app/_models/userWithSheet';
 import { UserTableSummary } from 'app/_models/userTableSummary';
+import { Table } from 'primeng/table';
+import { ExportService } from 'app/_services/export.service';
 
 @Component({
     selector: 'app-timesheets',
     templateUrl: './timesheets.component.html',
-    styleUrls: ['./timesheets.component.css']
+    styleUrls: ['./timesheets.component.css'],
+    standalone: false
 })
 export class TimesheetsComponent implements OnInit {
 
@@ -46,7 +49,8 @@ export class TimesheetsComponent implements OnInit {
                 private workTypeService: WorkTypeService,
                 private alertService:AlertService,
                 private toolsService:ToolsService,
-                private authSerice:AuthenticationService) {
+                private authSerice:AuthenticationService,
+                private exportService: ExportService) {
 
         this.afterDate = toolsService.getCurrentDateDayOperation(0);
         this.beforeDate = toolsService.getCurrentDateDayOperation(0);
@@ -65,8 +69,8 @@ export class TimesheetsComponent implements OnInit {
             { field: 'firstName', header: 'Imie', sortable:true, filter:true, class:"width-50"},
             { field: 'lastName', header: 'Nazwisko',sortable:true, filter:true,class:"width-35" },
             { field: 'isManagerOrOperator', header: '',hidden:true, sortable:true, filter:false,class:"width-35 text-right"}, 
-            { field: 'copy.fromMobileDevice', nested: 'fromMobileDevice', header: 'Wejście', sortable:true, filter:true, class:"width-35", inOut: true },
-            { field: 'copy.toMobileDevice', nested: 'toMobileDevice', header: 'Wyjście', sortable:true , filter:true, class:"width-35", inOut:true },
+            { field: 'copy.fromMobileDevice', nested: 'fromMobileDevice', header: 'Wejście', sortable:true, filter:true, class:"width-35 text-center", inOut: true },
+            { field: 'copy.toMobileDevice', nested: 'toMobileDevice', header: 'Wyjście', sortable:true , filter:true, class:"width-35 text-center", inOut:true },
             { field: 'timesheetWorkDate', header: 'Dnia' , sortable:true, filter:true, class:"width-50 text-center"},
             { field: 'isLeave', header: 'Urlop',sortable:true , filter:true, class:"width-35 text-center", edit: true, isLeave:true},
             { field: 'timesheetFrom', header: 'Obecny od', sortable:true , filter:true, class:"width-35 text-center", edit: true }, 
@@ -74,7 +78,7 @@ export class TimesheetsComponent implements OnInit {
             { field: 'timesheetBreakInMinutes', header: 'Przerwa [min]' ,sortable:true, filter:true,class:"width-50 text-center", edit: true, break:true},      
             { field: 'timesheetTrainingInGMM', header: 'Szkolenie [g:mm]', sortable:true, filter:true, class:"width-50 text-center", edit: true, training:true },
             { field: 'timesheetUsedTime', header: 'Obecność', sortable:true, filter:true, class:"width-50 text-center"},           
-            { field: 'status', header: 'Zapisano', sortable: true, filter:true, class:"width-35 col-icon", status:true},             
+            { field: 'status', header: 'Zapisano', sortable: true, filter:true, class:"width-35 col-icon text-center", status:true},             
         ]
     }
 
@@ -84,6 +88,10 @@ export class TimesheetsComponent implements OnInit {
             this.search();
         }
 
+    }
+
+    public customExportCsv(table: Table): void {
+        this.exportService.exportCsvWithPipe(table, []);
     }
 
     onEditInit(event) {

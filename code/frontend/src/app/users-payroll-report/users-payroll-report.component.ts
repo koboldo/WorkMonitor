@@ -9,9 +9,10 @@ import { Table, TableModule } from 'primeng/table';
 
 
 @Component({
-  selector: 'app-users-payroll-report',
-  templateUrl: './users-payroll-report.component.html',
-  styleUrls: ['./users-payroll-report.component.css']
+    selector: 'app-users-payroll-report',
+    templateUrl: './users-payroll-report.component.html',
+    styleUrls: ['./users-payroll-report.component.css'],
+    standalone: false
 })
 export class UsersPayrollReportComponent extends UsersPayrollComponent implements OnInit {
 
@@ -57,13 +58,15 @@ export class UsersPayrollReportComponent extends UsersPayrollComponent implement
     ];
     this.pl=new Calendar();
     this.optionsForChart = {
-      tooltips: {
-        callbacks: {
-            label: function(tooltipItem) {
-                return " Wartość: " + Number(tooltipItem.yLabel).toFixed(2) + " zł";
+      plugins: {
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              return " Wartość: " + Number(context.parsed.y).toFixed(2) + " zł";
             }
+          }
         }
-    },
+      }
     };
   }
 

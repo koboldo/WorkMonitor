@@ -12,7 +12,8 @@ import { Table } from 'primeng/table';
 @Component({
     selector: 'app-wo-list',
     templateUrl: './wo-list.component.html',
-    styleUrls: ['./wo-list.component.css']
+    styleUrls: ['./wo-list.component.css'],
+    standalone: false
 })
 export class WoListComponent implements OnInit {
 
@@ -43,8 +44,8 @@ export class WoListComponent implements OnInit {
         this.cols = [          
             { field: 'workNo', header: 'Zlecenie', sortable: true, filter:true, class:"width-35" },
             { field: 'mdCapex', header: 'CAPEX',hidden:false, sortable:true, filter:true, class:"width-35" },
-            { field: 'status', header: 'Status' , filter:true,statusCode:true, class:"width-35", icon:true },
-            { field: 'type', header: 'Typ', sortable:true, filter:false, type:true, class:"width-100" },
+            { field: 'status', header: 'Status' , filter:true,statusCode:true, class:"width-35 text-center", icon:true },
+            { field: 'type', header: 'Typ', sortable:true, filter:false, type:true, class:"width-100 text-center" },
             { field: 'officeCode', header: 'Biuro' ,hidden:false, sortable: true, filter:false, class:"width-50 text-center", offices:true },
             { field: 'isFromPool', header: 'Pula' ,hidden:false, sortable:true, filter:true, isFromPool:true, icon:true, class:"text-center" },
             { field: 'magicIsFromPool', header: 'Pula',sortable:true, filter:true, class:"width-20 text-center", isMagicFromPool:true, icon:true },

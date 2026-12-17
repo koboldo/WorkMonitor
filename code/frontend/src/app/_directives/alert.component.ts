@@ -1,22 +1,25 @@
-import { Component, OnDestroy } from '@angular/core';
+import { Component, OnDestroy, Injectable } from '@angular/core';
 import { Subscription } from 'rxjs';
-import { Message } from 'primeng/api';
+import { ToastMessageOptions } from 'primeng/api';
+import { MessageService } from 'primeng/api';
 
 import { AlertService, AuthenticationService } from '../_services/index';
 import { User } from '../_models/user';
 
 @Component({
     selector: 'alert',
-    templateUrl: 'alert.component.html'
+    templateUrl: 'alert.component.html',
+    standalone: false
 })
-
+@Injectable({
+  providedIn: 'root'
+})
 export class AlertComponent implements OnDestroy {
     private subscription: Subscription;
     private subLogin: Subscription;
 
-    growlMsgs: Message[] = [];
-    lastMessage: Message[] = [];
-    constructor(private alertService: AlertService, private authService: AuthenticationService) {
+    lastMessage: ToastMessageOptions[] = [];
+    constructor(private alertService: AlertService, private authService: AuthenticationService, private messageService: MessageService) {
         // subscribe to alert messages
         this.subscription = alertService.getMessage().subscribe(message => this.handleMessage(message));
         this.subLogin = this.authService.userAsObs.subscribe(user => this.clean(user));
@@ -34,18 +37,13 @@ export class AlertComponent implements OnDestroy {
         this.lastMessage = [];
     }
 
-    private handleMessage(message: Message):void {
+    private handleMessage(message: ToastMessageOptions):void {
         if (message !== undefined) {
 
-            console.log("growl: "+JSON.stringify(message)  );
-            this.growlMsgs.push(message);           
+            console.log("toast: " + JSON.stringify(message));
             this.lastMessage.push(message);
-
-            setTimeout(() =>
-                {
-                    this.removeGrowl(message);
-                },
-                10000);
+            message.life = 10000;
+            this.messageService.add(message);
         }
         else {
             this.lastMessage = [];
@@ -53,13 +51,4 @@ export class AlertComponent implements OnDestroy {
  
     }
 
-    private removeGrowl(message:Message):void {
-        let newMessages: Message[] = [];
-        for (let m of this.growlMsgs) {
-            if (m.detail !== message.detail) {
-                newMessages.push(m);
-            }
-        }
-        this.growlMsgs = newMessages;
-    }
 }

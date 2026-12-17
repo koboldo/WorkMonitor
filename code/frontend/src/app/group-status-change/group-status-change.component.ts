@@ -6,7 +6,8 @@ import { WoComponent } from '../wo/wo.component';
 @Component({
     selector: 'app-group-status-change',
     templateUrl: './group-status-change.component.html',
-    styleUrls: ['./group-status-change.component.css']
+    styleUrls: ['./group-status-change.component.css'],
+    standalone: false
 })
 export class GroupStatusChangeComponent implements OnInit {
 
@@ -34,11 +35,11 @@ export class GroupStatusChangeComponent implements OnInit {
     ngOnInit() {
         this.statuses = this.dictService.getWorkStatuses();
         this.cols = [
-            { field: 'none', excludeGlobalFilter: true,  sortable: false, filter:false,class:"width-35", check: true},
+            { field: 'none', excludeGlobalFilter: true,  sortable: false, filter:false,class:"width-35 text-center", check: true},
             { field: 'officeCode', header: 'Biuro' , sortable: true, filter:true,class:"width-50 text-center"}, 
             { field: 'workNo', header: 'Zlecenie', sortable: true, filter:true, class:"width-100"},
-            { field: 'status', header: 'Status' , filter:true,statusCode:true, class:"width-100"},
-            { field: 'type', header: 'Typ', sortable:true, filter:true, type:true, class:"width-135"},
+            { field: 'status', header: 'Status' , filter:true,statusCode:true, class:"width-100 text-center"},
+            { field: 'type', header: 'Typ', sortable:true, filter:true, type:true, class:"width-135 text-center"},
             { field: 'complexity', header: 'Wycena' , sortable:true, filter:false,class:"width-50 text-center"},
             { field: 'mdCapex', header: 'CAPEX', sortable:true, filter:true,class:"width-100" },
             { field: 'price', header: 'Cena', sortable:true, filter:true,class:"width-70 text-right", price:true },     

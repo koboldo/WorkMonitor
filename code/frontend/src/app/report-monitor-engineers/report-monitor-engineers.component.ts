@@ -1,10 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 
 import { Observable }    from 'rxjs';
 import { catchError, map, tap, delay, mergeMap } from 'rxjs/operators';
-
-
 
 import { User, UserReport, RelatedItem, Order, WorkType, CodeValue, Timesheet } from '../_models/index';
 import { WOService, RelatedItemService, UserService, DictService, AlertService, WorkTypeService, AuthenticationService, ToolsService, TimesheetService } from '../_services/index';
@@ -14,13 +12,17 @@ import { TableModule, Table } from 'primeng/table';
 import { ExportService } from 'app/_services/export.service';
 import { ReportService } from 'app/_services/report.service';
 
-declare var jquery:any;
-declare var $ :any;
+import { FullCalendarComponent } from '@fullcalendar/angular';
+import { CalendarOptions, EventInput } from '@fullcalendar/core';
+import dayGridPlugin from '@fullcalendar/daygrid';
+import interactionPlugin from '@fullcalendar/interaction';
+import plLocale from '@fullcalendar/core/locales/pl';
 
 @Component({
     selector: 'app-report-monitor-engineers',
     templateUrl: './report-monitor-engineers.component.html',
-    styleUrls: ['./report-monitor-engineers.component.css']
+    styleUrls: ['./report-monitor-engineers.component.css'],
+    standalone: false
 })
 export class ReportMonitorEngineersComponent implements OnInit {
 
@@ -35,9 +37,10 @@ export class ReportMonitorEngineersComponent implements OnInit {
     doneOrdersDialogDisplay: boolean;
 
     //scheduler
+    @ViewChild('calendar') calendarComponent: FullCalendarComponent;
     schedulerDisplay:boolean;
-    schedulerEvents: any[];
-    schedulerHeader: any;
+    schedulerEvents: EventInput[];
+    options: CalendarOptions;
 
     selectedOrder: Order;
     orderDialogDisplay:boolean;
@@ -85,16 +88,31 @@ export class ReportMonitorEngineersComponent implements OnInit {
     ngOnInit() {
         this.userService.getAllStaff().subscribe(users => this.users = users);
         this.workTypeService.getAllWorkTypes().subscribe(workTypes => this.workTypes = workTypes);
-        this.schedulerHeader = {
-            left: 'prev,next today',
-            center: 'title',
-            right: 'month,agendaWeek,agendaDay'
+        
+        this.options = {
+            plugins: [ dayGridPlugin, interactionPlugin ],
+            initialView: 'dayGridMonth',
+            initialDate: new Date(),
+            locales: [ plLocale ],
+            locale: 'pl',
+            headerToolbar: {
+                left: 'prev,next today',
+                center: 'title',
+                right: 'dayGridMonth,dayGridWeek,dayGridDay'
+            },
+            editable: false,
+            height: 'auto',
+            dayMaxEvents: 8,
+            eventClick: (e) => {
+                this.handleOrderClick(e);
+            }
         };
+
         this.search();
         this.cols = [
             { field: 'none', excludeGlobalFilter: true,  sortable: false, filter:false,class:"width-10 col-icon", check:true,exportable:false},            
             { field: 'id', header: 'Id',hidden:true, sortable: true, filter:true,exportable:false},
-            { field: 'none', header: 'Ocena' ,excludeGlobalFilter: true,  class:"text-center-30", icon: true,exportable:false, rating: true},
+            { field: 'none', header: 'Ocena' ,excludeGlobalFilter: true,  class:"text-center-30 text-center", icon: true,exportable:false, rating: true},
             { field: 'timeUtilizationPercentage', header: 'Wydajność', sortable:true, filter:true, class:"width-50 text-center", utilization:true, icon:true},
             { field: 'firstName', header: 'Imię',sortable:true, filter:true,class:"width-35 text-center"},
             { field: 'lastName', header: 'Nazwisko', sortable:true, filter:true, class:"width-35 text-center" },
@@ -109,8 +127,8 @@ export class ReportMonitorEngineersComponent implements OnInit {
           ]
         this.colsForOrdersTable = [                    
             { field: 'workNo', header: 'Zlecenie' ,filter:true, sortable:true, class:"width-35"},
-            { field: 'typeCode', header: 'Typ', sortable:true, filter:true, class:"width-50 text-left-30", typeCode:true, icon:true},
-            { field: 'status', header: 'Status',sortable:true, filter:true,class:"text-left-30", status:true, icon:true},
+            { field: 'typeCode', header: 'Typ', sortable:true, filter:true, class:"width-50 text-center", typeCode:true, icon:true},
+            { field: 'status', header: 'Status',sortable:true, filter:true,class:"text-center", status:true, icon:true},
             { field: 'complexityCode', header: 'Zł.', sortable:true, class:"width-20 text-center", complexity:true, icon:true },
             { field: 'complexity', header: 'Wycena [H]', sortable:true , class:"width-35 text-center"},
             { field: 'price', header: 'Cena' , sortable:true, filter:true, class:"width-35 text-center"},
@@ -176,14 +194,20 @@ export class ReportMonitorEngineersComponent implements OnInit {
         this.selectedReport = report;
         this.schedulerEvents = [];
         if (this.selectedReport.workOrders && this.selectedReport.workOrders.length > 0) {
+            let events: EventInput[] = [];
             for(let order of this.selectedReport.workOrders) {
-                let event: any = {};
-                event.start = order.assignedDate;
-                event.orderId = order.id;
-                event.color = this.workTypeService.getWorkTypeColor(order); //this.toolsService.getOrderColor(order.typeCode);
+                let event: EventInput = {};
+                event.allDay = true;
+                event.start = this.toolsService.formatDate(this.toolsService.parseDate(order.assignedDate), 'yyyy-MM-dd');
+                event.id = String(order.id);
+                event.extendedProps = { orderId: order.id };
+                const workTypeColor = this.workTypeService.getWorkTypeColor(order);
+                event.backgroundColor = workTypeColor;
+                event.color = workTypeColor; //this.toolsService.getOrderColor(order.typeCode);
                 if (order.doneDate) {
                     event.title = order.workNo;
-                    event.end = order.doneDate;
+                    let doneDate = this.toolsService.parseDate(order.doneDate);
+                    event.end = this.toolsService.formatDate(doneDate, 'yyyy-MM-dd');
                     event.borderColor = "green";
                     event.textColor = "black";
                 } else {
@@ -192,13 +216,23 @@ export class ReportMonitorEngineersComponent implements OnInit {
                     event.borderColor = "orange";
                     event.textColor = "#29293d";
                 }
-                console.log(event.title + "doneDate = "+order.doneDate + " => event.end = "+event.end +", event.start="+event.start);
-                this.schedulerEvents.push(event);
-            }
+                console.log(event.title + " doneDate = "+order.doneDate+" => event.end = "+event.end+", event.start="+event.start);
+                events.push(event);
+            } 
+            this.schedulerEvents = events;
             this.schedulerDisplay = true;
+            this.updateCalendarSize();
         } else {
             this.alertService.info("Nie ma żadnych prac do pokazania dla "+this.selectedReport.firstName+ " "+this.selectedReport.lastName);
         }
+    }
+
+    public updateCalendarSize(): void {
+        setTimeout(() => {
+            if (this.calendarComponent && this.calendarComponent.getApi()) {
+                this.calendarComponent.getApi().updateSize();
+            }
+        }, 0);
     }
     
     public showDoneOrders(event, report: UserReport) {
@@ -207,10 +241,13 @@ export class ReportMonitorEngineersComponent implements OnInit {
     }
 
     public handleOrderClick(e: any) {
-        console.log("order clicked title:"+e.calEvent.title);
-        console.log("order clicked orderId:"+e.calEvent.orderId);
+        console.log("order clicked title:"+e.event.title);
+        // In FC6, custom properties (like orderId) are in extendedProps, but we also set 'id' to order.id in prepareAndShowCalendar
+        let orderId = e.event.id;
+        console.log("order clicked orderId:"+orderId);
+        
         loop: for(let order of this.selectedReport.workOrders) {
-            if (order.id === e.calEvent.orderId) {
+            if (order.id == orderId) {
                 //ambigous since 12.2017 this.woService.getOrdersByWorkNo(order.workNo).subscribe(order => this.showOrder(order));
                 this.woService.getOrderById(order.id).subscribe(order => this.showOrder(order));
                 break loop;
@@ -251,7 +288,7 @@ export class ReportMonitorEngineersComponent implements OnInit {
 
     private calculateLineCharts(): void {
         this.clearChartSettings();
-        this.calculateUtilizationForAll(this.reports);
+        this.calculateUtilizationForAll(this.reports, false);
     }
     
     private mapEngineersCallTimesheets(reportData: UserReport[], after:string, before:string):Observable<Timesheet[]> {
@@ -288,9 +325,23 @@ export class ReportMonitorEngineersComponent implements OnInit {
         }
     }
 
-    private calculateUtilizationForAll(reports: UserReport[]) {
+    private calculateUtilizationForAll(reports: UserReport[], showWarnings: boolean = true) {
+        let warnings: string[] = [];
         for (let report of reports) {
             this.calculateUtilization(report);
+            if (showWarnings && report.declaredTime === 0) {
+                let user: User = this.toolsService.getUserById(this.users, report.id);
+                if (user.isEmployed) {
+                    let warning: string = user.firstName + " " + user.lastName;
+                    if(warnings.indexOf(warning) === -1) {
+                        warnings.push(warning);
+                    }
+                }
+            }
+        }
+        if (warnings.length > 0) {
+            this.alertService.warn("Nie wypełnione deklaracje czasu pracy dla: " + warnings.join(", "));
+            
         }
         this.chartsReady = true;
     }
@@ -309,10 +360,6 @@ export class ReportMonitorEngineersComponent implements OnInit {
                 }
             }           
             if (userData.declaredTime === 0) {
-                let user: User = this.toolsService.getUserById(this.users, userData.id);
-                if (user.isEmployed) {
-                  this.alertService.warn("Nie wypełnione deklaracje czasu pracy dla " + userData.firstName + " " + userData.lastName);
-                }
                 this.setMarkAndAddDataToChart(userData, this.noTimesheets);
                 userData.timeUtilizationPercentage = this.noTimesheets;
             } else {

@@ -1,70 +1,76 @@
-<div *ngIf="operatorMode" class="ui-grid-row">
-  <div class="ui-grid-col-6">
-    <p-fieldset legend="Nowy Status">
-      <div class="ui-grid ui-grid-responsive ui-fluid ui-grid-pad">
-        <div class="ui-grid-col-2"><label for="status">Status</label></div>
-        <div class="ui-grid-col-6">
-          <p-autoComplete id="status" name="status" [(ngModel)]="status" [forceSelection]="true"
-            [suggestions]="suggestedStatuses" (completeMethod)="suggestStatus($event)" [dropdown]="true"
-            field="paramChar" (onSelect)="filter($event)"></p-autoComplete>
-        </div>
-      </div>
-      <div class="ui-grid-row" style="margin-top: 15px; margin-bottom: 45px;">
-        <div *ngIf="(status?.code === 'SU' || status?.code === 'CA' || status?.code === 'TR')" class="ui-grid-row" style="margin-top: 0px;">
-          <div class="ui-grid-row">
-            <div class="ui-grid-col-2"></div>
-            <div class="ui-grid-col-10">
-              <p-message severity="warn" text="Dodaj powód anulowania/wstrzymania zlecenia!"></p-message>
-            </div>
-          </div>
-          <br />
-          <div class="ui-grid-row">
-            <div class="ui-grid-col-2"></div>
-            <div class="ui-grid-col-10">
-              <textarea pInputTextarea id="newComment" name="newComment" [(ngModel)]="newComment" [rows]="2" [cols]="30"
-                autoResize="autoResize" placeholder="Wewnętrzny komentarz dotyczący zlecenia..."></textarea>
-            </div>
+@if (operatorMode) {
+  <div class="p-grid">
+    <div class="p-col-6">
+      <p-fieldset legend="Nowy Status">
+        <div class=" p-fluid ">
+          <div class="p-col-2"><label for="status">Status</label></div>
+          <div class="p-col-6">
+            <p-autoComplete id="status" name="status" [(ngModel)]="status" [forceSelection]="true"
+              [suggestions]="suggestedStatuses" (completeMethod)="suggestStatus($event)" [dropdown]="true"
+            optionLabel="paramChar" (onSelect)="filter($event)"></p-autoComplete>
           </div>
         </div>
-      </div>
-      <div class="ui-grid-row" style="margin-top: 10px;">
-        <div class="ui-grid-col-4">
-          <button type="button" pButton [disabled]="!status?.code || selectedOrders?.length < 1" icon="fa fa-file-o"
+        <div class="p-grid" style="margin-top: 15px; margin-bottom: 45px;">
+          @if ((status?.code === 'SU' || status?.code === 'CA' || status?.code === 'TR')) {
+            <div class="p-grid" style="margin-top: 0px;">
+              <div class="p-grid">
+                <div class="p-col-2"></div>
+                <div class="p-col-10">
+                  <p-message severity="warn" text="Dodaj powód anulowania/wstrzymania zlecenia!"></p-message>
+                </div>
+              </div>
+              <br />
+              <div class="p-grid">
+                <div class="p-col-2"></div>
+                <div class="p-col-10">
+                  <textarea pTextarea id="newComment" name="newComment" [(ngModel)]="newComment" [rows]="2" [cols]="30"
+                  autoResize="autoResize" placeholder="Wewnętrzny komentarz dotyczący zlecenia..."></textarea>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+        <div class="p-grid" style="margin-top: 10px;">
+          <div class="p-col-4">
+            <button type="button" pButton [disabled]="!status?.code || selectedOrders?.length < 1" icon="fa fa-file-o"
             iconPos="left" label="Zmień statusy" (click)="changeOrdersStatus(true)"></button>
+          </div>
         </div>
-      </div>
-    </p-fieldset>
-  </div>
-  <div class="ui-grid-col-6">
-    <p-fieldset legend="Instrukcja zmiany statusów">
-      <div class="ui-grid ui-grid-responsive ui-fluid ui-grid-pad">
-        <p>1. W celu zmiany statusu zleceń należy wybrać status </p>
-        <p>2. Następnie należy wybrać zlecenia w których chcemy zmienić status, zaznaczając checkBox w pierwszej
+      </p-fieldset>
+    </div>
+    <div class="p-col-6">
+      <p-fieldset legend="Instrukcja zmiany statusów">
+        <div class=" p-fluid ">
+          <p>1. W celu zmiany statusu zleceń należy wybrać status </p>
+          <p>2. Następnie należy wybrać zlecenia w których chcemy zmienić status, zaznaczając checkBox w pierwszej
           kolumnie </p>
-        <p>3. Nstępnie należy klinkąć przycisk "Zmień statusy"</p>
-      </div>
-    </p-fieldset>
+          <p>3. Nstępnie należy klinkąć przycisk "Zmień statusy"</p>
+        </div>
+      </p-fieldset>
+    </div>
   </div>
-</div>
+}
 
-<div *ngIf="!operatorMode" class="ui-grid-row">
-  <div class="ui-grid-col-6">
-    <p-fieldset legend="Zakończ zlecenia">
-      <p>W celu zakończenia zleceń należy wybrać zlecenia poprzez zazanczenie checkBox w pierwszej kolumnie </p>
-      <p>Następnie kliknać przycisk "Zakończ zlecenia"</p>
-      <div class="ui-grid-col-4">
-        <button type="button" pButton [disabled]="selectedOrders?.length < 1" icon="fa fa-file-o" iconPos="left"
+@if (!operatorMode) {
+  <div class="p-grid">
+    <div class="p-col-6">
+      <p-fieldset legend="Zakończ zlecenia">
+        <p>W celu zakończenia zleceń należy wybrać zlecenia poprzez zazanczenie checkBox w pierwszej kolumnie </p>
+        <p>Następnie kliknać przycisk "Zakończ zlecenia"</p>
+        <div class="p-col-4">
+          <button type="button" pButton [disabled]="selectedOrders?.length < 1" icon="fa fa-file-o" iconPos="left"
           label="Zakończ zlecenia" (click)="closeOrders()"></button>
-      </div>
-    </p-fieldset>
+        </div>
+      </p-fieldset>
+    </div>
   </div>
-</div>
+}
 
-<div class="ui-grid-row">
-  <div style="margin-top: 5px" class="ui-g">
+<div class="p-grid">
+  <div style="margin-top: 5px" class="p-grid">
     <p-table #tt dataKey="id" [columns]="cols" [value]="ordersToChange" [rows]="20" [paginator]="true"
       [resizableColumns]="true" columnResizeMode="expand" sortOrder="-1" [(selection)]="selectedOrders"
-      [metaKeySelection]="true" loadingIcon="fa fa-spinner" [responsive]="false">
+      [metaKeySelection]="true" loadingIcon="fa fa-spinner">
       <ng-template pTemplate="caption">
         <div>
           <i class="fa fa-search"></i>
@@ -74,52 +80,82 @@
       </ng-template>
       <ng-template pTemplate="header" let-columns>
         <tr>
-          <th *ngFor="let col of columns" [hidden]="col.hidden" [pSortableColumn]="col.field" [ngClass]="col.class"
-            pResizableColumn excludeGlobalFilter=col.exclude>
-            <span *ngIf="col.check">
-              <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
-            </span>
-            <span class="ui-column-title header">
-              {{col.header}}
-              <p-sortIcon *ngIf="!col.button" [field]="col.field"></p-sortIcon>
-            </span>
-          </th>
+          @for (col of columns; track col) {
+            <th [hidden]="col.hidden" [pSortableColumn]="col.field" [ngClass]="col.class"
+              pResizableColumn excludeGlobalFilter=col.exclude>
+              @if (col.check) {
+                <span>
+                  <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                </span>
+              }
+              <span class="p-column-title header">
+                {{col.header}}
+                @if (!col.button) {
+                  <p-sortIcon [field]="col.field"></p-sortIcon>
+                }
+              </span>
+            </th>
+          }
         </tr>
         <tr>
-          <th *ngFor="let col of columns" [hidden]="col.hidden">
-            <input [attr.placeholder]="col.header === 'Pula' ? 'Y/N' : 'Filtruj'" pInputText type="text"
-              (input)="tt.filter($event.target.value, col.field, col.filterMatchMode)" *ngIf="col.filter">
-          </th>
+          @for (col of columns; track col) {
+            <th [hidden]="col.hidden">
+              @if (col.filter) {
+                <input [attr.placeholder]="col.header === 'Pula' ? 'Y/N' : 'Filtruj'" pInputText type="text"
+                  (input)="tt.filter($event.target.value, col.field, col.filterMatchMode)">
+              }
+            </th>
+          }
         </tr>
       </ng-template>
       <ng-template pTemplate="body" let-rowData let-columns="columns">
         <tr [pSelectableRow]="rowData" [pSelectableRowDblClick]="rowData">
-          <td *ngFor="let col of columns" [hidden]="col.hidden" filterMatchMode="rowData.contains"
-            [ngClass]="col.class">
-            <p-tableCheckbox [value]="rowData" *ngIf="col.check"></p-tableCheckbox>
-            <i *ngIf="col.statusCode" [class]="toolsService.getStatusIcon(rowData.statusCode)"></i>
-            <span *ngIf="col.type" [style.color]="workTypeService.getWorkTypeColor(rowData)"
-              class="ui-inputgroup-addon"><i [class]="'fa fa-square'"></i> </span>
-            <span *ngIf="col.complexity" class="ui-inputgroup-addon"><i
-                [class]="rowData[col.field]=='STD' ? 'fa fa-thumbs-o-up': 'fa fa-life-bouy'"></i></span>
-            <span *ngIf="col.isFromPool">
-              <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'" class="ui-inputgroup-addon"><i
-                  [class]="'fa fa-users'"></i></span>
-              <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'" class="ui-inputgroup-addon"><i
-                  [class]="'fa fa-street-view'"></i></span>
-            </span>
-            <span *ngIf="!col.icon && !col.price">
-              {{rowData[col.field]}}
-            </span>
-            <span *ngIf="col.price">
-              {{rowData[col.field] | currency:'PLN'}}
-            </span>
-          </td>
-        </tr>
-      </ng-template>
-      <ng-template pTemplate="emptymessage">
-        Brak zleceń...
-      </ng-template>
-    </p-table>
+          @for (col of columns; track col) {
+            <td [hidden]="col.hidden" filterMatchMode="rowData.contains"
+              [ngClass]="col.class">
+              @if (col.check) {
+                <p-tableCheckbox [value]="rowData"></p-tableCheckbox>
+              }
+              @if (col.statusCode) {
+                <i [class]="toolsService.getStatusIcon(rowData.statusCode)"></i>
+              }
+              @if (col.type) {
+                <span [style.color]="workTypeService.getWorkTypeColor(rowData)"
+                  class=""><i [class]="'fa fa-square'"></i> </span>
+                }
+                @if (col.complexity) {
+                  <span class=""><i
+                  [class]="rowData[col.field]=='STD' ? 'fa fa-thumbs-o-up': 'fa fa-life-bouy'"></i></span>
+                }
+                @if (col.isFromPool) {
+                  <span>
+                    @if (rowData[col.field]=='Y') {
+                      <span [style.color]="'green'" class=""><i
+                      [class]="'fa fa-users'"></i></span>
+                    }
+                    @if (rowData[col.field]!='Y') {
+                      <span [style.color]="'grey'" class=""><i
+                      [class]="'fa fa-street-view'"></i></span>
+                    }
+                  </span>
+                }
+                @if (!col.icon && !col.price) {
+                  <span>
+                    {{rowData[col.field]}}
+                  </span>
+                }
+                @if (col.price) {
+                  <span>
+                    {{rowData[col.field] | currency:'PLN'}}
+                  </span>
+                }
+              </td>
+            }
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          Brak zleceń...
+        </ng-template>
+      </p-table>
+    </div>
   </div>
-</div>

@@ -5,7 +5,8 @@ import { TimesheetService, ToolsService, AlertService } from '../_services/index
 @Component({
     selector: 'user-attendance-register',
     templateUrl: './user-attendance-register.component.html',
-    styleUrls: ['./user-attendance-register.component.css']
+    styleUrls: ['./user-attendance-register.component.css'],
+    standalone: false
 })
 export class UserAttendanceRegisterComponent implements OnInit {
 

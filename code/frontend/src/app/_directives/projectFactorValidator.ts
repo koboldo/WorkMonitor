@@ -2,10 +2,11 @@ import { Directive } from '@angular/core';
 import { AbstractControl, NG_VALIDATORS, Validator, ValidationErrors } from '@angular/forms';
 
 @Directive({
-  selector: '[projectFactorValidator]',
-  providers: [
-    {provide: NG_VALIDATORS, useExisting: ProjectFactorValidatorDirective, multi: true}
-  ]
+    selector: '[projectFactorValidator]',
+    providers: [
+        { provide: NG_VALIDATORS, useExisting: ProjectFactorValidatorDirective, multi: true }
+    ],
+    standalone: false
 })
 export class ProjectFactorValidatorDirective implements Validator {
 

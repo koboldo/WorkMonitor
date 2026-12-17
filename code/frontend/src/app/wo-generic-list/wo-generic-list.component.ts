@@ -6,9 +6,10 @@ import { ExportService } from 'app/_services/export.service';
 import { Table } from 'primeng/table';
 
 @Component({
-  selector: 'app-wo-generic-list',
-  templateUrl: './wo-generic-list.component.html',
-  styleUrls: ['./wo-generic-list.component.css']
+    selector: 'app-wo-generic-list',
+    templateUrl: './wo-generic-list.component.html',
+    styleUrls: ['./wo-generic-list.component.css'],
+    standalone: false
 })
 export class WoGenericListComponent implements OnInit {
 

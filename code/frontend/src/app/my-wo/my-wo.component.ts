@@ -4,16 +4,17 @@ import { Observable, Subscriber } from 'rxjs';
 
 import { User, RelatedItem, Order, WorkType, CodeValue } from '../_models/index';
 import { WOService, RelatedItemService, UserService, DictService, AlertService, WorkTypeService, AuthenticationService, ToolsService } from '../_services/index';
-import { MenuItem } from 'primeng/primeng';
+import { MenuItem } from 'primeng/api';
 //add comment
 import { Comments, commentAsSimpleString, commentAsString, commentAdd,DisplayTextCommentAsString } from '../_models/comment';
-import {forkJoin} from "rxjs/index";
+import { forkJoin } from 'rxjs';
 //end add comment
 
 @Component({
     selector: 'app-my-wo',
     templateUrl: './my-wo.component.html',
-    styleUrls: ['./my-wo.component.css']
+    styleUrls: ['./my-wo.component.css'],
+    standalone: false
 })
 export class MyWoComponent implements OnInit {
 

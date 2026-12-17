@@ -17,7 +17,8 @@ import { ExportService } from 'app/_services/export.service';
 @Component({
     selector: 'app-wo',
     templateUrl: './wo.component.html',
-    styleUrls: ['./wo.component.css']
+    styleUrls: ['./wo.component.css'],
+    standalone: false
 })
 export class WoComponent implements OnInit {
 
@@ -300,12 +301,13 @@ export class WoComponent implements OnInit {
     }
 
     fillPrice(event: any, index: number): void {
-        console.log("fillPrice "+JSON.stringify(event));
+        const selected = event?.value !== undefined ? event.value : event;
+        console.log("fillPrice "+JSON.stringify(selected));
 
         if (this.workTypesDetails && this.workTypesDetails.length > 0) {
             for (let workTypeDetails of this.workTypesDetails) {
                 let sPrice:string = <string> '' + workTypeDetails.price;
-                if ((workTypeDetails.typeCode === event.code || event.code === undefined) && workTypeDetails.officeCode === this.assignedVentureRepresentative.user.officeCode && workTypeDetails.complexityCode === 'STD') {
+                if ((workTypeDetails.typeCode === selected?.code || selected?.code === undefined) && workTypeDetails.officeCode === this.assignedVentureRepresentative.user.officeCode && workTypeDetails.complexityCode === 'STD') {
                     if (index < 0) {
                         this.price = new CodeValue(sPrice, sPrice + ' PLN');
                     } else {

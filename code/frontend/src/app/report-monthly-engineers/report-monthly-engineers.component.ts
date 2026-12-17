@@ -12,14 +12,12 @@ import { SelectItem } from 'primeng/api';
 import { TableModule, Table } from 'primeng/table';
 import { ExportService } from 'app/_services/export.service';
 
-declare var jquery:any;
-declare var $ :any;
-
 
 @Component({
-  selector: 'app-report-monthly-engineers',
-  templateUrl: './report-monthly-engineers.component.html',
-  styleUrls: ['./report-monthly-engineers.component.css']
+    selector: 'app-report-monthly-engineers',
+    templateUrl: './report-monthly-engineers.component.html',
+    styleUrls: ['./report-monthly-engineers.component.css'],
+    standalone: false
 })
 export class ReportMonthlyEngineersComponent implements OnInit {
 
@@ -67,46 +65,54 @@ export class ReportMonthlyEngineersComponent implements OnInit {
     this.initMounths();
 
     this.lineUtilizationOptions = {
-      title: {
-        display: true,
-        text: 'Wydajność [%]',
-        fontSize: 16
-      },
-      legend: {
-        position: 'top'
+      plugins: {
+        title: {
+          display: true,
+          text: 'Wydajność [%]',
+          font: { size: 16 }
+        },
+        legend: {
+          position: 'top'
+        }
       }
     };
 
     this.personalEarnedOptions = {
-      title: {
-        display: true,
-        text: 'Indywidualny obrót [PLN]',
-        fontSize: 16
-      },
-      legend: {
-        position: 'top'
+      plugins: {
+        title: {
+          display: true,
+          text: 'Indywidualny obrót [PLN]',
+          font: { size: 16 }
+        },
+        legend: {
+          position: 'top'
+        }
       }
     };
 
     this.totalEarnedOptions = {
-      title: {
-        display: true,
-        text: 'Sumaryczny obrót [PLN]',
-        fontSize: 16
-      },
-      legend: {
-        position: 'top'
+      plugins: {
+        title: {
+          display: true,
+          text: 'Sumaryczny obrót [PLN]',
+          font: { size: 16 }
+        },
+        legend: {
+          position: 'top'
+        }
       }
     };
 
     this.perCapitaEarnedOptions = {
-      title: {
-        display: true,
-        text: 'Obrót per capita w [PLN]',
-        fontSize: 16
-      },
-      legend: {
-        position: 'top'
+      plugins: {
+        title: {
+          display: true,
+          text: 'Obrót per capita w [PLN]',
+          font: { size: 16 }
+        },
+        legend: {
+          position: 'top'
+        }
       }
     };
 
@@ -260,9 +266,23 @@ export class ReportMonthlyEngineersComponent implements OnInit {
         }
       }
 
+      let warnings: string[] = [];
       for (let report of reportData) {
         this.calculateUtilization(report);
+        if (report.declaredTime === 0) {
+          let user: User = this.toolsService.getUserById(this.users, report.id);
+          if (user.isEmployed) {
+            warnings.push(report.firstName + " " + report.lastName);
+          }
+        }
       }
+
+      if (warnings.length > 0) {
+        this.alertService.warn("Nie wypełnione deklaracje czasu pracy w okresie [" 
+          + this.toolsService.formatDate(reportData[0].dateRange.beginDate, 'yyyy-MM') 
+          + "] - " + warnings.join(", "));
+      }
+
     } else {
       this.alertService.warn("Nie znaleziono timesheetów w tym zakresie dat!");
     }
@@ -403,10 +423,6 @@ export class ReportMonthlyEngineersComponent implements OnInit {
 
 
       if (userData.declaredTime === 0) {
-        let user: User = this.toolsService.getUserById(this.users, userData.id);
-        if (user.isEmployed) {
-          this.alertService.warn("Nie wypełnione deklaracje czasu pracy dla " + userData.firstName + " " + userData.lastName);
-        }
         userData.timeUtilizationPercentage = this.noTimesheets;
         this.setMark(userData);
       } else {

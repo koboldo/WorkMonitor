@@ -8,7 +8,7 @@ registerLocaleData(localePl, 'pl');
 
 import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule, ReactiveFormsModule }     from '@angular/forms';
-import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 import { AppComponent }  from './app.component';
 import { routing }        from './app.routing';
@@ -25,34 +25,29 @@ import { WoComponent } from './wo/wo.component';
 import {AccordionModule} from 'primeng/accordion'
 import {AutoCompleteModule} from 'primeng/autocomplete'
 import {ButtonModule} from 'primeng/button'
-import {CalendarModule} from 'primeng/calendar'
+import {DatePickerModule} from 'primeng/datepicker'
 import {ChartModule} from 'primeng/chart'
 import {ColorPickerModule} from 'primeng/colorpicker';
 import {ContextMenuModule} from 'primeng/contextmenu'
-import {DataGridModule} from 'primeng/datagrid'
 import {DialogModule} from 'primeng/dialog'
-import {DropdownModule} from 'primeng/dropdown'
+import {SelectModule} from 'primeng/select'
 import {FieldsetModule} from 'primeng/fieldset'
-import {GrowlModule} from 'primeng/growl'
+import {ToastModule} from 'primeng/toast';
 import {InplaceModule} from 'primeng/inplace'
 import {InputMaskModule} from 'primeng/inputmask'
-import {InputTextareaModule} from 'primeng/inputtextarea'
+import {TextareaModule} from 'primeng/textarea'
 import {InputTextModule} from 'primeng/inputtext'
 import {MenubarModule} from 'primeng/menubar'
 import {MenuItem} from 'primeng/api'
-import {MessagesModule} from 'primeng/messages';
 import {MessageModule} from 'primeng/message';
-import {OverlayPanelModule} from 'primeng/overlaypanel'
+import {MessageService} from 'primeng/api';
 import {PanelModule} from 'primeng/panel'
 import {PasswordModule} from 'primeng/password'
 import {ProgressBarModule} from 'primeng/progressbar'
 import {ProgressSpinnerModule} from 'primeng/progressspinner'
 import {RadioButtonModule} from 'primeng/radiobutton'
-import {ScheduleModule} from 'primeng/schedule'
+import {FullCalendarModule} from '@fullcalendar/angular';
 import {SelectButtonModule} from 'primeng/selectbutton'
-import {SharedModule} from 'primeng/shared'
-import {TabMenuModule} from 'primeng/tabmenu'
-import {TabViewModule} from 'primeng/tabview'
 import {TooltipModule} from 'primeng/tooltip'
 import {TreeModule} from 'primeng/tree'
 import {TableModule} from 'primeng/table';
@@ -69,7 +64,6 @@ import { ReportUnacceptedOrdersComponent } from './report-unaccepted-orders/repo
 import { ReportMonitorEngineersComponent } from './report-monitor-engineers/report-monitor-engineers.component';
 import { WoClearingComponent } from './wo-clearing/wo-clearing.component';
 
-import 'chart.js/dist/Chart.min.js';
 import { ProgressComponent } from './progress/progress.component';
 import { UserResetPasswordComponent } from './user-reset-password/user-reset-password.component';
 import { WoDetailsComponent } from './wo-details/wo-details.component';
@@ -99,24 +93,11 @@ import { ProjectFactorValidatorDirective } from './_directives/projectFactorVali
 import { ExportService } from './_services/export.service';
 import { WoGenericListComponent } from './wo-generic-list/wo-generic-list.component';
 import { ReportService } from './_services/report.service';
+import { provideWorkMonitorPrimeNG } from './primeng-theme';
 
 
 
-@NgModule({
-    imports: [
-        HttpClientModule,
-        BrowserModule,
-        FormsModule,
-        ReactiveFormsModule,
-        AccordionModule, ProgressSpinnerModule, InplaceModule, ProgressBarModule, OverlayPanelModule, ChartModule, TooltipModule, ScheduleModule, GrowlModule, MessagesModule, MessageModule, InputTextModule, InputTextareaModule, InputMaskModule, PasswordModule, TabViewModule,TabMenuModule,PanelModule,DropdownModule,SelectButtonModule,FieldsetModule,ButtonModule,CalendarModule,RadioButtonModule,DialogModule,ContextMenuModule,AutoCompleteModule,MenubarModule,ColorPickerModule,ToolbarModule,
-        BrowserAnimationsModule,
-        TableModule,
-        SliderModule,
-        MultiSelectModule,
-        routing,
-        CheckboxModule
-    ],
-    declarations: [	
+@NgModule({ declarations: [
         AppComponent,
         AlertComponent,
         HomeComponent,
@@ -156,10 +137,19 @@ import { ReportService } from './_services/report.service';
         UsersLeaveCancellationComponent,
         RateValidatorDirective,
         ProjectFactorValidatorDirective,
-      WoGenericListComponent
-   ],
-
-    providers: [
+        WoGenericListComponent
+    ],
+    bootstrap: [AppComponent], imports: [BrowserModule,
+        FormsModule,
+        ReactiveFormsModule,
+        AccordionModule, ProgressSpinnerModule, InplaceModule, ProgressBarModule, ChartModule, TooltipModule, FullCalendarModule, ToastModule, MessageModule, InputTextModule, TextareaModule, InputMaskModule, PasswordModule, PanelModule, SelectModule, SelectButtonModule, FieldsetModule, ButtonModule, DatePickerModule, RadioButtonModule, DialogModule, ContextMenuModule, AutoCompleteModule, MenubarModule, ColorPickerModule, ToolbarModule,
+        BrowserAnimationsModule,
+        TableModule,
+        SliderModule,
+        MultiSelectModule,
+        routing,
+        CheckboxModule], providers: [
+        MessageService,
         AlertService,
         AuthGuard,
         AuthenticationService,
@@ -175,7 +165,7 @@ import { ReportService } from './_services/report.service';
         HttpBotWrapper,
         UserTimeStatsService,
         ClientDeviceService,
-        {provide: LOCALE_ID, useValue: 'pl-PL'},
+        { provide: LOCALE_ID, useValue: 'pl-PL' },
         {
             provide: HTTP_INTERCEPTORS,
             useClass: HttpHeadersInterceptor,
@@ -193,9 +183,9 @@ import { ReportService } from './_services/report.service';
             multi: true,
         },
         ExportService,
-        ReportService
-    ],
-    bootstrap: [AppComponent]
-})
+        ReportService,
+        provideHttpClient(withInterceptorsFromDi()),
+        provideWorkMonitorPrimeNG()
+    ] })
 
 export class AppModule { }

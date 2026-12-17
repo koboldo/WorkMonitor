@@ -1,6 +1,6 @@
 ﻿import { Component, OnInit } from '@angular/core';
 
-import { TabMenuModule,MenuItem }  from 'primeng/primeng';
+import { MenuItem } from 'primeng/api';
 
 import { AlertService, AuthenticationService } from '../_services/index';
 
@@ -8,7 +8,8 @@ import { User } from '../_models/index';
 import { Router } from '@angular/router';
 
 @Component({
-    templateUrl: 'home.component.html'
+    templateUrl: 'home.component.html',
+    standalone: false
 })
 
 export class HomeComponent implements OnInit {

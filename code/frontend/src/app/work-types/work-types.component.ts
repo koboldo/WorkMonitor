@@ -10,7 +10,8 @@ import { MenuItem, SelectItem } from 'primeng/api'
 @Component({
     selector: 'app-work-types',
     templateUrl: './work-types.component.html',
-    styleUrls: ['./work-types.component.css']
+    styleUrls: ['./work-types.component.css'],
+    standalone: false
 })
 export class WorkTypesComponent implements OnInit {
 
@@ -53,7 +54,7 @@ export class WorkTypesComponent implements OnInit {
             { field: 'color', header: 'Kolor' ,sortable:true,filter:true,  class:"width-20 text-center", icon: true, color:true},
             { field: 'typeCode', header: 'Typ', sortable:true, filter:true, class:"width-50 text-center"},
             { field: 'isFromPool', header: 'Pula',sortable:true , filter:true, class:"width-10 text-center", isFromPool:true, icon:true},
-            { field: 'description', header: 'Opis typu' ,filter: true,sortable:true,  class:"width-50", description:true, icon:true},
+            { field: 'description', header: 'Opis typu' ,filter: true,sortable:true,  class:"width-50 text-center", description:true, icon:true},
             { field: 'officeCode', header: 'Biuro',sortable:true, filter:true,class:"width-35 text-center", office:true, icon:true},
             { field: 'complexityCode', header: 'Złożoność', sortable:true, filter:true, class:"width-35 text-center", icon:true, complexityCode:true},
             { field: 'complexity', header: 'Pracochłonność [H]', sortable:true , filter:true, class:"width-35 text-center", complexity:true, icon:true},

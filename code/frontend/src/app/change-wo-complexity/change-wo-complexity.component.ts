@@ -13,7 +13,8 @@ import { TableSummary } from 'app/_models/tableSummary';
 @Component({
     selector: 'app-change-wo-complexity',
     templateUrl: './change-wo-complexity.component.html',
-    styleUrls: ['./change-wo-complexity.component.css']
+    styleUrls: ['./change-wo-complexity.component.css'],
+    standalone: false
 })
 export class ChangeWoComplexityComponent implements OnInit {
     leader:User;
@@ -68,8 +69,8 @@ export class ChangeWoComplexityComponent implements OnInit {
             { field: 'officeCode', header: 'Biuro' , sortable: true, filter:true,class:"text-center-30"},
             { field: 'id', header: 'id', hidden: true, sortable: true, filter:true},
             { field: 'workNo', header: 'Zlecenie', sortable: true, filter:true, class:"width-35"},
-            { field: 'status', header: 'Status' ,sortable: true, filter:true,statusCode:true, class:"width-35", icon:true},
-            { field: 'type', header: 'Typ', sortable:true, filter:true, type:true, class:"width-50"},
+            { field: 'status', header: 'Status' ,sortable: true, filter:true,statusCode:true, class:"width-35 text-center", icon:true},
+            { field: 'type', header: 'Typ', sortable:true, filter:true, type:true, class:"width-50 text-center"},
             { field: 'complexityCode', header: 'Zł.', hidden:false, sortable:true, filter:false,complexity:true, icon:true,class:"width-35 text-center" },
             { field: 'complexity', header: 'Wycena [H]' , hidden:false, sortable:true, filter:false,class:"width-50 text-center"},
             { field: 'mdCapex', header: 'CAPEX',hidden:false, sortable:true, filter:true,class:"width-35" },

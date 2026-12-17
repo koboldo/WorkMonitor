@@ -19,6 +19,20 @@ export class VersionService {
 
     constructor() {
         this._history = [
+            new CodeValue('1.21.1', 'Eksport CSV dopasowany do ustawień regionalnych przeglądarki'),
+            new CodeValue('1.21.0', 'NG v21 LTS, PrimeNG v21'),
+            new CodeValue('1.19.0', 'NG v20, PrimeNG v20'),
+            new CodeValue('1.18.0', 'NG v19, PrimeNG v19'),
+            new CodeValue('1.17.0', 'NG v18, PrimeNG v18'),
+            new CodeValue('1.16.0', 'NG v17, PrimeNG v17'),
+            new CodeValue('1.15.0', 'NG v16, PrimeNG v16'),
+            new CodeValue('1.14.0', 'NG v15, PrimeNG v15'),
+            new CodeValue('1.13.0', 'NG v14, PrimeNG v14'),
+            new CodeValue('1.12.0', 'NG v13, PrimeNG v13'),
+            new CodeValue('1.11.0', 'NG v12, PrimeNG v12, FullCalendar v6'),
+            new CodeValue('1.10.0', 'NG v11, mniej ostrzezen o niewypelnionych deklaracjach czasu pracy'),
+            new CodeValue('1.9.0',  'NG v10'),
+            new CodeValue('1.8.0',  'NG v9'),
             new CodeValue('1.7.0',  'Manualne raporty tygodniowe'),
             new CodeValue('1.6.0',  'Raporty tygodniowe + NG v8'),
             new CodeValue('1.5.97', 'Dodanie tygodniowych obecności'),

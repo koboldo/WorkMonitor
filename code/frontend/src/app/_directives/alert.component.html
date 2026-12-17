@@ -1,6 +1,5 @@
-﻿<p-growl [(value)]="growlMsgs"></p-growl>
+﻿<p-toast position="top-right"></p-toast>
 
-<p-messages [(value)]="lastMessage"></p-messages>
-<!--
-
-<div *ngIf="message" [ngClass]="{ 'alert': message, 'alert-success': message.type === 'success', 'alert-danger': message.type === 'error' }">{{message.text}}</div>-->
+@for (msg of lastMessage; track msg) {
+  <p-message [severity]="msg.severity">{{msg.summary ? msg.summary + ' ' : ''}}{{msg.detail}}</p-message>
+}

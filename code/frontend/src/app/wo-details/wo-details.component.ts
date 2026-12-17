@@ -8,7 +8,8 @@ import { WOService, RelatedItemService, UserService, DictService, AlertService, 
 @Component({
     selector: 'app-wo-details',
     templateUrl: './wo-details.component.html',
-    styleUrls: ['./wo-details.component.css']
+    styleUrls: ['./wo-details.component.css'],
+    standalone: false
 })
 export class WoDetailsComponent implements OnInit {
 

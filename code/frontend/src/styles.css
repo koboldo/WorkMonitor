@@ -1,21 +1,30 @@
 /* You can add global styles to this file, and also import other style files */
 
 /* button icon was too narrow */
-body .ui-button-icon-only { width: 25px; }
+body .p-button-icon-only { width: 25px; }
 
 td.text-right {
     text-align: right;
 }
 
-div.text-center {
+.text-center {
     text-align: center;
 }
 
-.ui-fieldset, .ui-fieldset .ui-fieldset-legend {
+body .p-datatable .p-datatable-tbody > tr > td.text-center {
+    text-align: center;
+}
+
+body .p-datatable .p-datatable-tbody > tr > td.text-center p-tableCheckbox {
+    display: inline-block;
+}
+
+.p-fieldset, .p-fieldset .p-fieldset-legend {
     padding: 0.2em 0.5em;
 }
 
-ul.ui-menu-child {
+ul.p-submenu-list,
+ul.p-menubar-submenu {
     white-space: nowrap;
     width: auto !important;
     margin-right: 5px;
@@ -23,8 +32,18 @@ ul.ui-menu-child {
 }
 
 /* primeng 8 override nova-light theme */
-body .ui-table .ui-table-tbody > tr > td {
+body .p-datatable .p-datatable-tbody > tr > td {
   padding: 0.271em 0.457em;
+  border: 1px solid #c8c8c8;
+}
+
+body .p-datatable .p-datatable-tbody > tr > td.width-35 {
+  padding-left: 2px;
+  padding-right: 2px;
+}
+
+body .p-datatable .p-datatable-thead > tr > th {
+    border: 1px solid #c8c8c8;
 }
 
 /*Style for turbo table*/
@@ -141,4 +160,149 @@ td {
 /*Style for icons*/
 .turbo-table-filtr-icon {
     margin-right: 10px;
+}
+
+/* User Request: Slightly bigger */
+body, .p-component, .p-component * {
+    font-size: 15px; 
+}
+
+/* Darken default text color without overriding specific status colors or buttons */
+body, .p-component:not(.p-button) {
+    color: #2a2a2a;
+}
+
+/* Center all p-table captions / global filter */
+body .p-datatable .p-datatable-header,
+body .ui-table .ui-table-caption {
+    text-align: center;
+}
+
+body .p-datatable .p-datatable-thead > tr > th > span.header {
+    display: block;
+    margin-bottom: 5px;
+}
+
+body .p-datatable .p-datatable-thead > tr > th {
+    text-align: center;
+}
+
+/* PrimeNG 12 compatibility: restore full-width fixed-layout tables without horizontal scroll */
+p-table {
+    display: block;
+    width: 100%;
+}
+
+body .p-datatable:not(.p-datatable-scrollable) table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+}
+
+body .p-datatable:not(.p-datatable-scrollable):not(.payroll-scroll-table) > .p-datatable-wrapper,
+body .p-datatable:not(.p-datatable-scrollable):not(.payroll-scroll-table) > .p-datatable-table-container {
+    overflow: visible;
+}
+
+/* Vertically scrollable tables with sticky headers and guaranteed HTML table column alignment */
+body .p-datatable.payroll-scroll-table > .p-datatable-wrapper,
+body .p-datatable.payroll-scroll-table > .p-datatable-table-container {
+    max-height: 600px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+body .p-datatable.payroll-scroll-table .p-datatable-thead {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+/* FullCalendar v6: prevent global td overflow:hidden from clipping day grid and multi-day events */
+.fc {
+    --fc-button-text-color: var(--p-primary-contrast-color, #ffffff);
+    --fc-button-bg-color: var(--p-primary-color, #3b82f6);
+    --fc-button-border-color: var(--p-primary-color, #3b82f6);
+    --fc-button-hover-bg-color: var(--p-primary-hover-color, #2563eb);
+    --fc-button-hover-border-color: var(--p-primary-hover-color, #2563eb);
+    --fc-button-active-bg-color: var(--p-primary-active-color, #1d4ed8);
+    --fc-button-active-border-color: var(--p-primary-active-color, #1d4ed8);
+    --fc-event-bg-color: var(--p-primary-color, #3b82f6);
+    --fc-event-border-color: var(--p-primary-color, #3b82f6);
+}
+
+.fc .fc-button {
+    font-weight: 500;
+    padding: 0.45em 0.75em;
+}
+
+.fc td {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+}
+
+/* PrimeNG 18 compatibility: restore .p-fluid full-width behavior for forms and modals */
+.p-fluid .p-inputtext,
+.p-fluid .p-textarea,
+.p-fluid .p-dropdown,
+.p-fluid .p-select,
+.p-fluid .p-multiselect,
+.p-fluid .p-calendar,
+.p-fluid .p-datepicker,
+.p-fluid .p-autocomplete,
+.p-fluid .p-autocomplete-input,
+.p-fluid .p-password,
+.p-fluid .p-password-input,
+.p-fluid .p-button:not(.p-button-icon-only) {
+    width: 100%;
+}
+
+/* PrimeNG 18+: explicit labels for p-checkbox and p-radioButton */
+label.p-check-label {
+    margin-left: 6px;
+    margin-bottom: 0;
+    font-weight: normal;
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+/* PrimeNG 18+: restore spacing between buttons wrapped in legacy .ui-dialog-buttonpane inside dialog footers */
+.p-dialog-footer .ui-dialog-buttonpane {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+/* PrimeNG 18+: give dialog modals a distinct header bar, border, and footer separator */
+.p-dialog .p-dialog-header {
+    background: var(--p-surface-100, #f1f5f9);
+    border-bottom: 1px solid var(--p-surface-300, #cbd5e1);
+    border-top-left-radius: var(--p-dialog-border-radius, 6px);
+    border-top-right-radius: var(--p-dialog-border-radius, 6px);
+    padding: 0.75rem 1.25rem;
+}
+
+.p-dialog .p-dialog-content {
+    padding-top: 1rem;
+}
+
+.p-dialog .p-dialog-footer {
+    border-top: 1px solid var(--p-surface-200, #e2e8f0);
+    padding-top: 0.75rem;
+}
+
+/* PrimeNG 20: place accordion chevron icon on the left next to the title ('>' collapsed, 'v' expanded) */
+.p-accordionheader {
+    justify-content: flex-end;
+    flex-direction: row-reverse;
+    gap: 0.5rem;
+}
+
+.p-accordionpanel:not(.p-accordionpanel-active) > .p-accordionheader .p-accordionheader-toggle-icon {
+    transform: rotate(-90deg);
+}
+
+.p-accordionpanel.p-accordionpanel-active > .p-accordionheader .p-accordionheader-toggle-icon {
+    transform: rotate(180deg);
 }
