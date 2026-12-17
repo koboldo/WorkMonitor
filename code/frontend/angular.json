@@ -140,7 +140,6 @@
       }
     }
   },
-  "defaultProject": "ngapp",
   "cli": {
     "analytics": false
   }

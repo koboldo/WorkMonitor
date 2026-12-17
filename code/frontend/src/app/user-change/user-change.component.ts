@@ -5,7 +5,7 @@ import { AlertService, UserService, DictService, WorkTypeService, Authentication
 import { User, CodeValue, SearchUser } from '../_models/index';
 import {SelectItem} from 'primeng/api'
 
-import {  FormControl, Validators, FormGroup, }     from '@angular/forms';
+import {  UntypedFormControl, Validators, UntypedFormGroup, }     from '@angular/forms';
 
 @Component({
     selector: 'app-user-change',
@@ -46,8 +46,8 @@ export class UserChangeComponent implements OnInit {
     show:boolean=true;
     showExcelId = false;
 
-    form: FormGroup;
-    rateControl = new FormControl("", [Validators.min(0)]);
+    form: UntypedFormGroup;
+    rateControl = new UntypedFormControl("", [Validators.min(0)]);
 
    
 
@@ -70,10 +70,10 @@ export class UserChangeComponent implements OnInit {
 
     ngOnInit():void {
         
-        this.form = new FormGroup({
-            projectFactor : new FormControl("", [Validators.max(1.5), Validators.min(0), Validators.required]),
-            leaveRate : new FormControl("", Validators.max(200)),
-            salaryRate : new FormControl("", Validators.max(200)),
+        this.form = new UntypedFormGroup({
+            projectFactor : new UntypedFormControl("", [Validators.max(1.5), Validators.min(0), Validators.required]),
+            leaveRate : new UntypedFormControl("", Validators.max(200)),
+            salaryRate : new UntypedFormControl("", Validators.max(200)),
         });
         let id: string = this.route.snapshot.paramMap.get('id'); //can be null
 

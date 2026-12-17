@@ -152,7 +152,7 @@
     <app-wo-details [selectedOrder]="selectedOrder"></app-wo-details>
   </p-dialog>
   <p-dialog [header]="newOrder? 'Nowe zlecenie' : 'Modyfikacja zlecenia'" [(visible)]="displayEditDialog"
-    [responsive]="true" [style]="{'minWidth': '800'}">
+    [responsive]="true" [style]="{'minWidth': '800px', 'width': '900px'}">
     <div class=" p-fluid" *ngIf="editedOrder">
       <form #f="ngForm">
         <div class="p-grid" style="margin-top: 10px;">
@@ -222,7 +222,7 @@
             </p-autoComplete>
           </div>
           <div class="p-col-2" *ngIf="operator.roleCode.indexOf('PR') != -1 || editedOrder?.typeCode != 'OT'"
-            style="margin-left: 15px;"><label for="price">Wartość zlecenia</label></div>
+            style="padding-left: 15px;"><label for="price">Wartość zlecenia</label></div>
           <div class="p-col-3" *ngIf="operator.roleCode.indexOf('PR') != -1 || editedOrder?.typeCode != 'OT'">
             <p-autoComplete [disabled]="!assignedVentureRepresentative" [showTransitionOptions]="'0ms'"
               [hideTransitionOptions]="'0ms'" id="price" name="price" [(ngModel)]="price" [suggestions]="suggestedPrice"
@@ -252,7 +252,7 @@
                 </p-autoComplete>
               </div>
               <div class="p-col-2" *ngIf="operator.roleCode.indexOf('PR') != -1 || editedOrder?.typeCode != 'OT'"
-                style="margin-left: 15px;"><label for="additionalPrices">Wartość zlecenia</label></div>
+                style="padding-left: 15px;"><label for="additionalPrices">Wartość zlecenia</label></div>
               <div class="p-col-3" *ngIf="operator.roleCode.indexOf('PR') != -1 || editedOrder?.typeCode != 'OT'">
                 <p-autoComplete [disabled]="!assignedVentureRepresentative" [showTransitionOptions]="'0ms'"
                   [hideTransitionOptions]="'0ms'" [id]="'price'+i" [name]="'price'+i" [(ngModel)]="additionalPrices[i]"
