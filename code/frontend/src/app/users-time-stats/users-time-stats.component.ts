@@ -39,9 +39,9 @@ export class UsersTimeStatsComponent extends UsersDisplayComponent{
               protected authService:AuthenticationService,
               private toolsService: ToolsService,
               private userTimeStatsService: UserTimeStatsService,
-              private exportService: ExportService) {
+              protected exportService: ExportService) {
 
-    super(router, userService, alertService, dictService, authService);
+    super(router, userService, alertService, dictService, authService, exportService);
 
     this.initMonths();
     this.initWeeks();
@@ -80,7 +80,11 @@ export class UsersTimeStatsComponent extends UsersDisplayComponent{
   public customExportCsv (table:Table) {
     let columnsToPipeFormat = ['workTime','poolWorkTime','nonpoolWorkTime','trainingTime','leaveTime','overTime'];
     this.exportService.exportCsvWithPipe(table,columnsToPipeFormat);
-} 
+  }
+
+  public exportStaffCsv(table: Table): void {
+    this.exportService.exportCsvWithPipe(table, []);
+  }
 
   private initMonths() {
     let now = new Date();

@@ -4,6 +4,8 @@ import { Order, CodeValue, commentAdd, Comments, User } from '../_models';
 import { WoComponent } from '../wo/wo.component';
 import { Router } from '@angular/router';
 import { MenuItem } from 'primeng/api';
+import { Table } from 'primeng/table';
+import { ExportService } from 'app/_services/export.service';
 
 @Component({
     selector: 'app-contractors',
@@ -31,7 +33,8 @@ export class ContractorsComponent implements OnInit {
               private userService:UserService,
               private alertService:AlertService,
               private dictService:DictService,
-              private authService:AuthenticationService) {
+              private authService:AuthenticationService,
+              private exportService: ExportService) {
 
       this.items = [
           {label: 'Zmień dane kontrahenta', icon: 'fa fa-pencil-square-o', disabled: false, command: (event) => this.change()}
@@ -72,6 +75,10 @@ export class ContractorsComponent implements OnInit {
 
   public add():void {
       this.router.navigate(['/addPerson']);
+  }
+
+  public customExportCsv(table: Table): void {
+      this.exportService.exportCsvWithPipe(table, []);
   }
 
   onRowDblclick(selected: User) {

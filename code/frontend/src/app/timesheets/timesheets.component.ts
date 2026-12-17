@@ -11,6 +11,8 @@ import { WOService, RelatedItemService, UserService, DictService, AlertService, 
 import { Calendar } from '../_models/calendar';
 import { UserWithSheet } from 'app/_models/userWithSheet';
 import { UserTableSummary } from 'app/_models/userTableSummary';
+import { Table } from 'primeng/table';
+import { ExportService } from 'app/_services/export.service';
 
 @Component({
     selector: 'app-timesheets',
@@ -47,7 +49,8 @@ export class TimesheetsComponent implements OnInit {
                 private workTypeService: WorkTypeService,
                 private alertService:AlertService,
                 private toolsService:ToolsService,
-                private authSerice:AuthenticationService) {
+                private authSerice:AuthenticationService,
+                private exportService: ExportService) {
 
         this.afterDate = toolsService.getCurrentDateDayOperation(0);
         this.beforeDate = toolsService.getCurrentDateDayOperation(0);
@@ -85,6 +88,10 @@ export class TimesheetsComponent implements OnInit {
             this.search();
         }
 
+    }
+
+    public customExportCsv(table: Table): void {
+        this.exportService.exportCsvWithPipe(table, []);
     }
 
     onEditInit(event) {

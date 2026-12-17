@@ -19,6 +19,7 @@ export class VersionService {
 
     constructor() {
         this._history = [
+            new CodeValue('1.21.1', 'Eksport CSV dopasowany do ustawień regionalnych przeglądarki'),
             new CodeValue('1.21.0', 'NG v21 LTS, PrimeNG v21'),
             new CodeValue('1.19.0', 'NG v20, PrimeNG v20'),
             new CodeValue('1.18.0', 'NG v19, PrimeNG v19'),

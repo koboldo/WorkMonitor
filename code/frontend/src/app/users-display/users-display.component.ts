@@ -9,7 +9,9 @@ import { catchError, map, tap, delay, mergeMap } from 'rxjs/operators';
 import { Observable }    from 'rxjs';
 import { FormsModule, FormBuilder, FormGroup, EmailValidator, NG_VALIDATORS, Validator }     from '@angular/forms';
 import { MenuItem } from 'primeng/api';
+import { Table } from 'primeng/table';
 import { UserTableSummary } from 'app/_models/userTableSummary';
+import { ExportService } from 'app/_services/export.service';
 
 @Component({
     selector: 'app-users-display',
@@ -36,7 +38,8 @@ export class UsersDisplayComponent implements OnInit {
                 protected userService:UserService,
                 protected alertService:AlertService,
                 protected dictService:DictService,
-                protected authService:AuthenticationService) {
+                protected authService:AuthenticationService,
+                protected exportService:ExportService) {
 
         this.items = [
             {label: 'Zmień dane pracownika', icon: 'fa fa-pencil-square-o', disabled: false, command: (event) => this.change()}
@@ -83,6 +86,10 @@ export class UsersDisplayComponent implements OnInit {
 
     public add():void {
         this.router.navigate(['/addPerson']);
+    }
+
+    public exportUsersCsv(table: Table): void {
+        this.exportService.exportCsvWithPipe(table, ['projectFactor', 'salary', 'salaryRate', 'leaveRate']);
     }
 
     onRowDblclick(selected: User) {

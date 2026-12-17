@@ -6,6 +6,8 @@ import { Observable } from 'rxjs';
 import { User, RelatedItem, Order, WorkType, CodeValue } from '../_models/index';
 import { WOService, RelatedItemService, UserService, DictService, AlertService, WorkTypeService, AuthenticationService, ToolsService } from '../_services/index';
 import { MenuItem } from 'primeng/api';
+import { Table } from 'primeng/table';
+import { ExportService } from 'app/_services/export.service';
 
 @Component({
     selector: 'app-report-unaccepted-orders',
@@ -26,7 +28,12 @@ export class ReportUnacceptedOrdersComponent implements OnInit {
                 private userService:UserService,
                 private dictService:DictService,
                 private workTypeService: WorkTypeService,
-                private toolsService:ToolsService) {
+                private toolsService:ToolsService,
+                private exportService: ExportService) {
+    }
+
+    public customExportCsv(table: Table): void {
+        this.exportService.exportCsvWithPipe(table, ['price']);
     }
 
     ngOnInit() {
