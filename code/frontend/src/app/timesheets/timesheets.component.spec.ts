@@ -94,4 +94,23 @@ describe('TimesheetsComponent', () => {
     expect(rowData.timesheetFrom).toBe('');
     expect(rowData.timesheetBreakInMinutes).toBe(15);
   });
+
+  it('should expand row details when clicking the row toggler', () => {
+    const active = createMockUser({ id: 2, isActive: 'Y', roleCode: ['EN'], email: 'expand@example.com' });
+    const ts = new Timesheet(2, '2026-12-17 08:00:00', '2026-12-17 16:00:00');
+    ts.createdBy = 'Admin';
+    userServiceSpy.getStaff.and.returnValue(of([active]));
+    timesheetServiceSpy.getByDates.and.returnValue(of([ts]));
+
+    component.refreshTable(true);
+    fixture.detectChanges();
+
+    const toggler: HTMLAnchorElement = fixture.nativeElement.querySelector('tbody a');
+    expect(toggler).toBeTruthy();
+    toggler.click();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('Utworzony dla:');
+    expect(fixture.nativeElement.textContent).toContain('expand@example.com');
+  });
 });

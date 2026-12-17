@@ -1,71 +1,102 @@
-<div style="margin-top: 5px" *ngIf="users" class="p-grid">
-  <p-table #tt dataKey="id" [columns]="cols" [value]="users" [rows]="20" [paginator]="true" [resizableColumns]="true"
-    sortField="excelId" sortOrder="1" [(selection)]="selectedUser" selectionMode="single" loadingIcon="fa fa-spinner"
-    [globalFilterFields]="cols"  [metaKeySelection]="false"
-    [contextMenu]="cm" [(contextMenuSelection)]="selectedUser" csvSeparator=";" exportFilename="pracownicy">
-    <ng-template pTemplate="caption">
-      <div>
-        <i class="fa fa-search"></i>
-        <input type="text" pInputText size="50" placeholder="Filtruj"
-          (input)="tt.filterGlobal($event.target.value, 'contains')" style="width:auto">
-      </div>
-    </ng-template>
-    <ng-template pTemplate="header" let-columns let-rowData>
-      <tr>
-        <th *ngFor="let col of columns" [hidden]="col.hidden" [pSortableColumn]="col.field" [ngClass]="col.class"
-          pResizableColumn excludeGlobalFilter=col.exclude>
-          <span class="header" >
-            {{col.header}}
-            <p-sortIcon *ngIf="!col.button && col.sortable" [field]="col.field"></p-sortIcon>
-          </span>
-        </th>
-        <!-- <th *ngIf="operator.roleCode.indexOf('PR') >= 0"  header="Historia" [style]="{'width':'26px','text-align':'center'}">
+@if (users) {
+  <div style="margin-top: 5px" class="p-grid">
+    <p-table #tt dataKey="id" [columns]="cols" [value]="users" [rows]="20" [paginator]="true" [resizableColumns]="true"
+      sortField="excelId" sortOrder="1" [(selection)]="selectedUser" selectionMode="single" loadingIcon="fa fa-spinner"
+      [globalFilterFields]="cols"  [metaKeySelection]="false"
+      [contextMenu]="cm" [(contextMenuSelection)]="selectedUser" csvSeparator=";" exportFilename="pracownicy">
+      <ng-template pTemplate="caption">
+        <div>
+          <i class="fa fa-search"></i>
+          <input type="text" pInputText size="50" placeholder="Filtruj"
+            (input)="tt.filterGlobal($event.target.value, 'contains')" style="width:auto">
+        </div>
+      </ng-template>
+      <ng-template pTemplate="header" let-columns let-rowData>
+        <tr>
+          @for (col of columns; track col) {
+            <th [hidden]="col.hidden" [pSortableColumn]="col.field" [ngClass]="col.class"
+              pResizableColumn excludeGlobalFilter=col.exclude>
+              <span class="header" >
+                {{col.header}}
+                @if (!col.button && col.sortable) {
+                  <p-sortIcon [field]="col.field"></p-sortIcon>
+                }
+              </span>
+            </th>
+          }
+          <!-- <th *ngIf="operator.roleCode.indexOf('PR') >= 0"  header="Historia" [style]="{'width':'26px','text-align':'center'}">
           <ng-template let-userRow="rowData" pTemplate="body">
           </ng-template>
         </th> -->
       </tr>
       <tr>
-        <th *ngFor="let col of columns" [hidden]="col.hidden">
-          <input class="width-100" [attr.placeholder]="col.header === 'Pula' ? 'Y/N' : 'Filtruj'" pInputText type="text"
-            (input)="tt.filter($event.target.value, col.field, col.filterMatchMode)" *ngIf="col.filter">
-        </th>
+        @for (col of columns; track col) {
+          <th [hidden]="col.hidden">
+            @if (col.filter) {
+              <input class="width-100" [attr.placeholder]="col.header === 'Pula' ? 'Y/N' : 'Filtruj'" pInputText type="text"
+                (input)="tt.filter($event.target.value, col.field, col.filterMatchMode)">
+            }
+          </th>
+        }
       </tr>
     </ng-template>
     <ng-template pTemplate="body" let-rowData let-columns="columns">
       <tr [pSelectableRow]="rowData" [pContextMenuRow]="rowData" [pSelectableRowDblClick]="rowData" (dblclick)="onRowDblclick(rowData)">
-        <td *ngFor="let col of columns" [hidden]="col.hidden" filterMatchMode="col.contains" [ngClass]="col.class"
-          exportable="col.exportable">
-          <div *ngIf="operator.roleCode.indexOf('PR') >= 0 && col.history">
-            <button type="button" pButton (click)="showUserHistory($event, rowData)" icon="fa fa-search"></button>       
-          </div>
-          <span *ngIf="col.user">
-            <span [style.font-weight]="'bolder'" class="">{{rowData.firstName}}
-              {{rowData.lastName}}</span>
-          </span>
-          <span *ngIf="col.isActive">
-            <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'" class=""><i
-                [class]="'fa fa-check'"></i></span>
-            <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'" class=""><i
-                [class]="'fa fa-ban'"></i></span>
-          </span>
-          <span *ngIf="col.role">
-            <span *ngIf="rowData.roleCode.indexOf('CN') > -1" [style.color]="'darkblue'"
-              class="">{{rowData.role}}<i [class]="'fa fa-hand-o-down'"
-                [style.margin-left]="'5px'"></i></span>
-            <span *ngIf="rowData.roleCode.indexOf('CN') == -1" [style.color]="'darkviolet'"
-              class="">{{rowData.role}}<i [class]="'fa fa-hand-o-right'"
-                [style.margin-left]="'5px'"></i></span>
-          </span>
-          <span *ngIf="!col.icon">
-            {{rowData[col.field]}}
-          </span>
-        </td>
+        @for (col of columns; track col) {
+          <td [hidden]="col.hidden" filterMatchMode="col.contains" [ngClass]="col.class"
+            exportable="col.exportable">
+            @if (operator.roleCode.indexOf('PR') >= 0 && col.history) {
+              <div>
+                <button type="button" pButton (click)="showUserHistory($event, rowData)" icon="fa fa-search"></button>
+              </div>
+            }
+            @if (col.user) {
+              <span>
+                <span [style.font-weight]="'bolder'" class="">{{rowData.firstName}}
+                {{rowData.lastName}}</span>
+              </span>
+            }
+            @if (col.isActive) {
+              <span>
+                @if (rowData[col.field]=='Y') {
+                  <span [style.color]="'green'" class=""><i
+                  [class]="'fa fa-check'"></i></span>
+                }
+                @if (rowData[col.field]!='Y') {
+                  <span [style.color]="'grey'" class=""><i
+                  [class]="'fa fa-ban'"></i></span>
+                }
+              </span>
+            }
+            @if (col.role) {
+              <span>
+                @if (rowData.roleCode.indexOf('CN') > -1) {
+                  <span [style.color]="'darkblue'"
+                    class="">{{rowData.role}}<i [class]="'fa fa-hand-o-down'"
+                  [style.margin-left]="'5px'"></i></span>
+                }
+                @if (rowData.roleCode.indexOf('CN') == -1) {
+                  <span [style.color]="'darkviolet'"
+                    class="">{{rowData.role}}<i [class]="'fa fa-hand-o-right'"
+                  [style.margin-left]="'5px'"></i></span>
+                }
+              </span>
+            }
+            @if (!col.icon) {
+              <span>
+                {{rowData[col.field]}}
+              </span>
+            }
+          </td>
+        }
       </tr>
     </ng-template>
     <ng-template pTemplate="footer" let-columns>
       <tr>
-        <td *ngFor="let col of columns" [hidden]="col.hidden">
-        </td>
+        @for (col of columns; track col) {
+          <td [hidden]="col.hidden">
+          </td>
+        }
       </tr>
     </ng-template>
     <ng-template pTemplate="summary" let-columns="columns">
@@ -78,7 +109,7 @@
           <div class="p-col-6"></div>
           <div class="p-col-2">
             <button type="button" pButton icon="fa fa-file-o" iconPos="left" label="CSV"
-              (click)="tt.exportCSV()"></button>
+            (click)="tt.exportCSV()"></button>
           </div>
           <div class="p-col-1"></div>
         </div>
@@ -89,7 +120,10 @@
     </ng-template>
   </p-table>
   <p-contextMenu #cm [model]="items"></p-contextMenu>
-  <p-dialog *ngIf="operator.roleCode.indexOf('PR') >= 0" [(visible)]="displayUserHistoryDialog" [header]="'Historia '+selectedUser?.email" [blockScroll]="true" [contentStyle]="{'height': '900px', 'minWidth': '900'}">
-    <app-user-history [selectedUser]="selectedUser" [staff]="users"></app-user-history>
-  </p-dialog>
+  @if (operator.roleCode.indexOf('PR') >= 0) {
+    <p-dialog [(visible)]="displayUserHistoryDialog" [header]="'Historia '+selectedUser?.email" [blockScroll]="true" [contentStyle]="{'height': '900px', 'minWidth': '900'}">
+      <app-user-history [selectedUser]="selectedUser" [staff]="users"></app-user-history>
+    </p-dialog>
+  }
 </div>
+}

@@ -21,7 +21,7 @@ describe('UsersTimeStatsComponent', () => {
 
   beforeEach(waitForAsync(() => {
     routerSpy = jasmine.createSpyObj('Router', ['navigate']);
-    userServiceSpy = jasmine.createSpyObj('UserService', ['getAllStaff', 'getManagedUsers']);
+    userServiceSpy = jasmine.createSpyObj('UserService', ['getAllStaff', 'getManagedUsers', 'getStaff']);
     alertServiceSpy = jasmine.createSpyObj('AlertService', ['success', 'error', 'info', 'warn']);
     dictServiceSpy = jasmine.createSpyObj('DictService', ['init', 'getOffice', 'getRole', 'getRank']);
     authServiceSpy = jasmine.createSpyObj('AuthenticationService', ['userAsObs']);
@@ -32,7 +32,8 @@ describe('UsersTimeStatsComponent', () => {
     // Mock observable return checks
     // authServiceSpy.userAsObs is a property, not a method, so we define it on the spy object
     Object.defineProperty(authServiceSpy, 'userAsObs', { get: () => of({ roleCode: ['OP'] } as any) });
-    userServiceSpy.getManagedUsers.and.returnValue(of([])); 
+    userServiceSpy.getManagedUsers.and.returnValue(of([]));
+    userServiceSpy.getStaff.and.returnValue(of([]));
 
     TestBed.configureTestingModule({
       imports: [ SharedTestModule ],

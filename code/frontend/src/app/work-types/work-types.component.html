@@ -1,213 +1,274 @@
-<div style="margin-top: 5px" *ngIf="workTypes" class="p-grid">
-
-   <p-table #tt dataKey="id" [columns]="cols" [value]="workTypes" [rows]="20" [paginator]="true" [resizableColumns]="true" 
-   sortField="lastModDate" sortOrder="-1"  [(selection)]="selectedWorkType" selectionMode="single"
-   loadingIcon="fa fa-spinner" [globalFilterFields]="cols"
-
-   (onRowSelect)="onRowSelect($event)" 
-   [metaKeySelection]="true"
-   [contextMenu]="cm"  [(contextMenuSelection)]="selectedWorkType"
-   contextMenuSelectionMode="joint"
-   >
-   <ng-template pTemplate="caption">
-     <div>
-       <i class="fa fa-search"></i>
-       <input type="text" pInputText size="50" placeholder="Filtruj"
-         (input)="tt.filterGlobal($event.target.value, 'contains')" style="width:auto">
-         <button type="button" pButton icon="fa fa-plus"
-         style="float:left" (click)="add()" label="Dodaj"></button>     
-     </div>
-   </ng-template>
-   <ng-template pTemplate="header" let-columns let-rowData>
-     <tr>
-       <th *ngFor="let col of columns" [hidden]="col.hidden" [pSortableColumn]="col.field" [ngClass]="col.class"
-         pResizableColumn excludeGlobalFilter=col.exclude>
-         <span class="header" *ngIf="!col.check">
-           {{col.header}}
-           <p-sortIcon *ngIf="!col.button && col.sortable" [field]="col.field"></p-sortIcon>
-         </span>
-         <p-tableHeaderCheckbox *ngIf="col.check"></p-tableHeaderCheckbox>
-       </th>
-     </tr>
-     <tr>
-       <th *ngFor="let col of columns" [hidden]="col.hidden">
-         <input class="width-100" [attr.placeholder]="col.header === 'Pula' || col.isSummable  ? 'Y/N' : 'Filtruj'" pInputText
-           type="text" (input)="tt.filter($event.target.value, col.field, col.filterMatchMode)" *ngIf="col.filter">        
-       </th>
-     </tr>
-   </ng-template>
-   <ng-template pTemplate="body" let-rowData let-columns="columns" >
-     <tr [pSelectableRow]="rowData" (dblclick)="onRowDblclick($event, rowData)" [pContextMenuRow]="rowData">
-       <td *ngFor="let col of columns" [hidden]="col.hidden" filterMatchMode="col.contains" [ngClass]="col.class">
-         <span *ngIf="col.color">          
-          <span [style.color]="rowData[col.field]" class=""><i [class]="'fa fa-square'"></i></span>
-          <span style="padding: 3px; color: grey">{{rowData[col.field]}}</span>
-         </span>
-         <span *ngIf="col.isFromPool">
-             <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'" class=""><i [class]="'fa fa-users'"></i></span>
-             <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'" class=""><i [class]="'fa fa-street-view'"></i></span>
-         </span>
-         <span *ngIf="col.isSummable">
-          <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'" class=""><i [class]="'fa fa-cubes'"></i></span>
-          <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'" class=""><i [class]="'fa fa-cube'"></i></span>
-      </span>
-         <span *ngIf="col.description">
-          <span [style.color]="rowData['color']" class=""><i [class]="'fa fa-square'"></i></span>
-          <span style="padding: 3px">{{rowData.description}}</span>
-         </span>
-         <span *ngIf="col.office">
-          {{dictService.getOffice(rowData[col.field])}}      
-         </span>
-         <span *ngIf="col.complexityCode">
-            <span class=""><i [class]="rowData[col.field]=='STD' ? 'fa fa-thumbs-o-up': 'fa fa-life-bouy'"></i></span> 
-            <span style="margin-left: 5px;">{{dictService.getComplexitiy(rowData[col.field])}}</span>
-         </span>
-          <span *ngIf="col.complexity">        
-            <span style="margin-left: 5px;">{{rowData[col.field]}}</span><span> godzin</span>
-          </span>
-        <span *ngIf="col.price">
-            <span style="margin-left: 5px;">{{rowData[col.field] | currency:'PLN'}}</span>
-        </span>    
-         <span *ngIf="!col.icon">
-           {{rowData[col.field]}}
-         </span>       
-       </td>
-     </tr>
-   </ng-template>
-   <!-- <ng-template pTemplate="footer" let-columns>
-     <tr>
-       <td *ngFor="let col of columns" [hidden]="col.hidden">
-         <span *ngIf="col.isActive">Aktywnych <br />   </span>
-         <span *ngIf="col.isEmployed">Pracujących <br /></span>
-         <span *ngIf="col.rank"> <br /> </span>
-       </td>
-     </tr>
-   </ng-template>
-   <ng-template pTemplate="summary" let-columns="columns">
-     <div class=" p-fluid ">
-       <div class="p-grid"  style="margin-top: 15px;">
-         <div class="p-col-1"></div>
-         <div class="p-col-2"> </div>
-         <div class="p-col-6"></div>
-         <div class="p-col-2">
-         </div>
-         <div class="p-col-1"></div>
-       </div>
-     </div>
-   </ng-template> -->
-   <ng-template pTemplate="emptymessage">
-    Brak typów zleceń...
-  </ng-template>
-
- </p-table>
- <p-contextMenu #cm [model]="items"></p-contextMenu>
-</div>
-<p-dialog [header]="newWorkType? 'Nowy typ zlecenia' : 'Modyfikacja typu zlecenia'" [(visible)]="displayEditDialog" [style]="{'minWidth': '800'}">
-    <form name="f" (ngSubmit)="f.form?.valid && save()" #f="ngForm">
-        <div class=" p-fluid" *ngIf="editedWorkType">
-
-        <div class="form-group" [ngClass]="{ 'has-error': f.submitted && !typeCode?.valid }">
-            <div class="p-grid" style="margin-top: 10px;">
-              <div class="p-col-4"><label for="typeCode">Typ*</label></div>
-              <div class="p-col-8">
-                  <input [disabled]="!newWorkType" pInputText id="typeCode" class="form-control" name="typeCode" [(ngModel)]="editedWorkType.typeCode" placeholder="Typ zlecenia" required/>
-                  <div *ngIf="f.submitted && !typeCode?.valid" class="help-block">Typ jest wymagany</div>
-              </div>
-            </div>
-              <div class="p-grid" style="margin-top: 10px;">
-                  <div class="p-col-4"><label for="description">Opis typu*</label></div>
-                  <div class="p-col-8">
-                      <input pInputText id="description" class="form-control" name="description" [(ngModel)]="editedWorkType.description" placeholder="Opis zlecenia" required minLength="3"/>
-                      <div *ngIf="f.submitted && !description?.valid" class="help-block">Opis jest wymagany</div>
-                  </div>
-              </div>
-            <div *ngIf="showOffices" class="p-grid" style="margin-top: 10px;">
-              <div class="p-col-4"><label for="officeCode">Region*</label></div>
-              <div class="p-col-8">
-                  <p-select placeholder="Wybierz biuro obsługujące..." [style]="{'width': '100%'}" [disabled]="!newWorkType" id="officeCode" name="officeCode" [options]="offices" [(ngModel)]="editedWorkType.officeCode" required></p-select>
-              </div>
-            </div>
-              <div *ngIf="addMode">
-                <div *ngIf="showComplexities" class="p-grid" style="margin-top: 10px;">
-                  <div class="p-col-4"><label for="complexityCode">Pracochłonność [H] standardowa*</label></div>
-                  <div class="p-col-8">
-                    <input type="number" pInputText id="complexitySTD" class="form-control" name="complexitySTD" [(ngModel)]="complexitySTD" 
-                      placeholder="Pracochłonność w godzinach" />
-                    <!-- <div *ngIf="f.submitted && !complexity?.valid" class="help-block">Pracochłonność jest wymagana</div> -->
-                      <!-- <p-dropdown placeholder="Wybierz złożoność..." 
-                        [style]="{'width': '100%'}" [disabled]="!newWorkType" id="complexityCode" name="complexityCode" 
-                        [options]="complexities" [(ngModel)]="editedWorkType.complexityCode" required autoWidth="false" ></p-dropdown> -->
-                  </div>
-                </div>
-                <div *ngIf="showComplexities" class="p-grid" style="margin-top: 10px;">
-                  <div class="p-col-4"><label for="complexityCode">Pracochłonność [H] złożona*</label></div>
-                  <div class="p-col-8">
-                    <input type="number" pInputText id="complexityHRD" class="form-control" name="complexityHRD" [(ngModel)]="complexityHRD" 
-                      placeholder="Pracochłonność w godzinach" />
-                    <!-- <div *ngIf="f.submitted && !complexity?.valid" class="help-block">Pracochłonność jest wymagana</div> -->
-                      <!-- <p-dropdown placeholder="Wybierz złożoność..." [style]="{'width': '100%'}" [disabled]="!newWorkType" id="complexityCode" name="complexityCode" [options]="complexities" [(ngModel)]="editedWorkType.complexityCode" required autoWidth="false" ></p-dropdown> -->
-                  </div>
-                </div>
-              </div>
-            <div *ngIf="!addMode">
-              <div *ngIf="showComplexities" class="p-grid" style="margin-top: 10px;">
-                <div class="p-col-4"><label for="complexityCode">Złożoność*</label></div>
-                <div class="p-col-8">
-                    <p-select placeholder="Wybierz złożoność..." [style]="{'width': '100%'}" [disabled]="!newWorkType" id="complexityCode" name="complexityCode" [options]="complexities" [(ngModel)]="editedWorkType.complexityCode" required></p-select>
-                </div>
-              </div>
-              <div class="p-grid" style="margin-top: 10px;">
-                <div class="p-col-4"><label for="complexity">Pracochłonność [H]*</label></div>
-                <div class="p-col-8">
-                    <input type="number" pInputText id="complexity" class="form-control" name="complexity" [(ngModel)]="editedWorkType.complexity" placeholder="Pracochłonność w godzinach" required/>
-                    <div *ngIf="f.submitted && !complexity?.valid" class="help-block">Pracochłonność jest wymagana</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="p-grid" style="margin-top: 10px;">
-              <div class="p-col-4"><label for="price">Cena*</label></div>
-              <div class="p-col-8">
-                  <input type="number" pInputText id="price" class="form-control" name="price" [(ngModel)]="editedWorkType.price" placeholder="Cena w PLN" required/>
-                  <div *ngIf="f.submitted && !price?.valid" class="help-block">Cena jest wymagana</div>
-              </div>
-            </div>
-            <div class="p-grid" style="margin-top: 10px;">
-                <div class="p-col-4"><label for="isFromPool">Kategoria*</label></div>
-                <div class="p-col-8">
-                    <div class="form-group" required> 
-                        <p-radioButton name="poolgroup" value="Y" [(ngModel)]="editedWorkType.isFromPool" inputId="wtPoolY"></p-radioButton><label class="p-check-label" for="wtPoolY">Pula (TAK)</label>
-                        <span style="padding: 15px;"></span>
-                        <p-radioButton name="poolgroup" value="N" [(ngModel)]="editedWorkType.isFromPool" inputId="wtPoolN"></p-radioButton><label class="p-check-label" for="wtPoolN">Pula (NIE)</label>
-                    </div>
-                </div>
-            </div>
-            <div class="p-grid" style="margin-top: 10px;">
-              <div class="p-col-4"><label for="isSummable">Grupowalne w protokołach*</label></div>
-              <div class="p-col-8">
-                  <div class="form-group">
-                      <p-radioButton name="summableGroup" value="Y" [(ngModel)]="editedWorkType.isSummable" inputId="wtSummableY"></p-radioButton><label class="p-check-label" for="wtSummableY">Grupowalne w protokołach (TAK)</label>
-                      <span style="padding: 15px;"></span>
-                      <p-radioButton name="summableGroup" value="N" [(ngModel)]="editedWorkType.isSummable" inputId="wtSummableN"></p-radioButton><label class="p-check-label" for="wtSummableN">Grupowalne w protokołach (NIE)</label>
-                  </div>
-              </div>
+@if (workTypes) {
+  <div style="margin-top: 5px" class="p-grid">
+    <p-table #tt dataKey="id" [columns]="cols" [value]="workTypes" [rows]="20" [paginator]="true" [resizableColumns]="true"
+      sortField="lastModDate" sortOrder="-1"  [(selection)]="selectedWorkType" selectionMode="single"
+      loadingIcon="fa fa-spinner" [globalFilterFields]="cols"
+      (onRowSelect)="onRowSelect($event)"
+      [metaKeySelection]="true"
+      [contextMenu]="cm"  [(contextMenuSelection)]="selectedWorkType"
+      contextMenuSelectionMode="joint"
+      >
+      <ng-template pTemplate="caption">
+        <div>
+          <i class="fa fa-search"></i>
+          <input type="text" pInputText size="50" placeholder="Filtruj"
+            (input)="tt.filterGlobal($event.target.value, 'contains')" style="width:auto">
+          <button type="button" pButton icon="fa fa-plus"
+          style="float:left" (click)="add()" label="Dodaj"></button>
+        </div>
+      </ng-template>
+      <ng-template pTemplate="header" let-columns let-rowData>
+        <tr>
+          @for (col of columns; track col) {
+            <th [hidden]="col.hidden" [pSortableColumn]="col.field" [ngClass]="col.class"
+              pResizableColumn excludeGlobalFilter=col.exclude>
+              @if (!col.check) {
+                <span class="header">
+                  {{col.header}}
+                  @if (!col.button && col.sortable) {
+                    <p-sortIcon [field]="col.field"></p-sortIcon>
+                  }
+                </span>
+              }
+              @if (col.check) {
+                <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+              }
+            </th>
+          }
+        </tr>
+        <tr>
+          @for (col of columns; track col) {
+            <th [hidden]="col.hidden">
+              @if (col.filter) {
+                <input class="width-100" [attr.placeholder]="col.header === 'Pula' || col.isSummable  ? 'Y/N' : 'Filtruj'" pInputText
+                  type="text" (input)="tt.filter($event.target.value, col.field, col.filterMatchMode)">
+              }
+            </th>
+          }
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-rowData let-columns="columns" >
+        <tr [pSelectableRow]="rowData" (dblclick)="onRowDblclick($event, rowData)" [pContextMenuRow]="rowData">
+          @for (col of columns; track col) {
+            <td [hidden]="col.hidden" filterMatchMode="col.contains" [ngClass]="col.class">
+              @if (col.color) {
+                <span>
+                  <span [style.color]="rowData[col.field]" class=""><i [class]="'fa fa-square'"></i></span>
+                  <span style="padding: 3px; color: grey">{{rowData[col.field]}}</span>
+                </span>
+              }
+              @if (col.isFromPool) {
+                <span>
+                  @if (rowData[col.field]=='Y') {
+                    <span [style.color]="'green'" class=""><i [class]="'fa fa-users'"></i></span>
+                  }
+                  @if (rowData[col.field]!='Y') {
+                    <span [style.color]="'grey'" class=""><i [class]="'fa fa-street-view'"></i></span>
+                  }
+                </span>
+              }
+              @if (col.isSummable) {
+                <span>
+                  @if (rowData[col.field]=='Y') {
+                    <span [style.color]="'green'" class=""><i [class]="'fa fa-cubes'"></i></span>
+                  }
+                  @if (rowData[col.field]!='Y') {
+                    <span [style.color]="'grey'" class=""><i [class]="'fa fa-cube'"></i></span>
+                  }
+                </span>
+              }
+              @if (col.description) {
+                <span>
+                  <span [style.color]="rowData['color']" class=""><i [class]="'fa fa-square'"></i></span>
+                  <span style="padding: 3px">{{rowData.description}}</span>
+                </span>
+              }
+              @if (col.office) {
+                <span>
+                  {{dictService.getOffice(rowData[col.field])}}
+                </span>
+              }
+              @if (col.complexityCode) {
+                <span>
+                  <span class=""><i [class]="rowData[col.field]=='STD' ? 'fa fa-thumbs-o-up': 'fa fa-life-bouy'"></i></span>
+                  <span style="margin-left: 5px;">{{dictService.getComplexitiy(rowData[col.field])}}</span>
+                </span>
+              }
+              @if (col.complexity) {
+                <span>
+                  <span style="margin-left: 5px;">{{rowData[col.field]}}</span><span> godzin</span>
+                </span>
+              }
+              @if (col.price) {
+                <span>
+                  <span style="margin-left: 5px;">{{rowData[col.field] | currency:'PLN'}}</span>
+                </span>
+              }
+              @if (!col.icon) {
+                <span>
+                  {{rowData[col.field]}}
+                </span>
+              }
+            </td>
+          }
+        </tr>
+      </ng-template>
+      <!-- <ng-template pTemplate="footer" let-columns>
+      <tr>
+        <td *ngFor="let col of columns" [hidden]="col.hidden">
+          <span *ngIf="col.isActive">Aktywnych <br />   </span>
+          <span *ngIf="col.isEmployed">Pracujących <br /></span>
+          <span *ngIf="col.rank"> <br /> </span>
+        </td>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="summary" let-columns="columns">
+      <div class=" p-fluid ">
+        <div class="p-grid"  style="margin-top: 15px;">
+          <div class="p-col-1"></div>
+          <div class="p-col-2"> </div>
+          <div class="p-col-6"></div>
+          <div class="p-col-2">
           </div>
-            <div class="p-grid" style="margin-top: 10px; margin-bottom: 10px;">
-                <div class="p-col-4"><label for="color">Kolor*</label></div>
-                <div class="p-col-8">
-                    <input type="text" pInputText id="color" class="form-control" name="color" [(ngModel)]="editedWorkType.color" placeholder="Kod HTML koloru" required style="margin-bottom: 5px;"/>
-                    <p-colorPicker id="color" name="color" [(ngModel)]="editedWorkType.color" [inline]="true"></p-colorPicker>
-                    <div *ngIf="f.submitted && !color?.valid" class="help-block">Wybierz kolor!</div>
-                </div>
-            </div>
+          <div class="p-col-1"></div>
         </div>
       </div>
-      <ng-template pTemplate="footer">
-        <div class="">
-              <div class="p-grid" style="margin-top: 10px; margin-bottom: 20px;">
-                <div class="p-col-8"></div>
-                <div class="p-col-4">
-                    <button (click)="save()"
+    </ng-template> -->
+    <ng-template pTemplate="emptymessage">
+      Brak typów zleceń...
+    </ng-template>
+  </p-table>
+  <p-contextMenu #cm [model]="items"></p-contextMenu>
+</div>
+}
+<p-dialog [header]="newWorkType? 'Nowy typ zlecenia' : 'Modyfikacja typu zlecenia'" [(visible)]="displayEditDialog" [style]="{'minWidth': '800'}">
+  <form name="f" (ngSubmit)="f.form?.valid && save()" #f="ngForm">
+    @if (editedWorkType) {
+      <div class=" p-fluid">
+        <div class="form-group" [ngClass]="{ 'has-error': f.submitted && !typeCode?.valid }">
+          <div class="p-grid" style="margin-top: 10px;">
+            <div class="p-col-4"><label for="typeCode">Typ*</label></div>
+            <div class="p-col-8">
+              <input [disabled]="!newWorkType" pInputText id="typeCode" class="form-control" name="typeCode" [(ngModel)]="editedWorkType.typeCode" placeholder="Typ zlecenia" required/>
+              @if (f.submitted && !typeCode?.valid) {
+                <div class="help-block">Typ jest wymagany</div>
+              }
+            </div>
+          </div>
+          <div class="p-grid" style="margin-top: 10px;">
+            <div class="p-col-4"><label for="description">Opis typu*</label></div>
+            <div class="p-col-8">
+              <input pInputText id="description" class="form-control" name="description" [(ngModel)]="editedWorkType.description" placeholder="Opis zlecenia" required minLength="3"/>
+              @if (f.submitted && !description?.valid) {
+                <div class="help-block">Opis jest wymagany</div>
+              }
+            </div>
+          </div>
+          @if (showOffices) {
+            <div class="p-grid" style="margin-top: 10px;">
+              <div class="p-col-4"><label for="officeCode">Region*</label></div>
+              <div class="p-col-8">
+                <p-select placeholder="Wybierz biuro obsługujące..." [style]="{'width': '100%'}" [disabled]="!newWorkType" id="officeCode" name="officeCode" [options]="offices" [(ngModel)]="editedWorkType.officeCode" required></p-select>
+              </div>
+            </div>
+          }
+          @if (addMode) {
+            <div>
+              @if (showComplexities) {
+                <div class="p-grid" style="margin-top: 10px;">
+                  <div class="p-col-4"><label for="complexityCode">Pracochłonność [H] standardowa*</label></div>
+                  <div class="p-col-8">
+                    <input type="number" pInputText id="complexitySTD" class="form-control" name="complexitySTD" [(ngModel)]="complexitySTD"
+                      placeholder="Pracochłonność w godzinach" />
+                    <!-- <div *ngIf="f.submitted && !complexity?.valid" class="help-block">Pracochłonność jest wymagana</div> -->
+                    <!-- <p-dropdown placeholder="Wybierz złożoność..."
+                    [style]="{'width': '100%'}" [disabled]="!newWorkType" id="complexityCode" name="complexityCode"
+                  [options]="complexities" [(ngModel)]="editedWorkType.complexityCode" required autoWidth="false" ></p-dropdown> -->
+                </div>
+              </div>
+            }
+            @if (showComplexities) {
+              <div class="p-grid" style="margin-top: 10px;">
+                <div class="p-col-4"><label for="complexityCode">Pracochłonność [H] złożona*</label></div>
+                <div class="p-col-8">
+                  <input type="number" pInputText id="complexityHRD" class="form-control" name="complexityHRD" [(ngModel)]="complexityHRD"
+                    placeholder="Pracochłonność w godzinach" />
+                  <!-- <div *ngIf="f.submitted && !complexity?.valid" class="help-block">Pracochłonność jest wymagana</div> -->
+                  <!-- <p-dropdown placeholder="Wybierz złożoność..." [style]="{'width': '100%'}" [disabled]="!newWorkType" id="complexityCode" name="complexityCode" [options]="complexities" [(ngModel)]="editedWorkType.complexityCode" required autoWidth="false" ></p-dropdown> -->
+                </div>
+              </div>
+            }
+          </div>
+        }
+        @if (!addMode) {
+          <div>
+            @if (showComplexities) {
+              <div class="p-grid" style="margin-top: 10px;">
+                <div class="p-col-4"><label for="complexityCode">Złożoność*</label></div>
+                <div class="p-col-8">
+                  <p-select placeholder="Wybierz złożoność..." [style]="{'width': '100%'}" [disabled]="!newWorkType" id="complexityCode" name="complexityCode" [options]="complexities" [(ngModel)]="editedWorkType.complexityCode" required></p-select>
+                </div>
+              </div>
+            }
+            <div class="p-grid" style="margin-top: 10px;">
+              <div class="p-col-4"><label for="complexity">Pracochłonność [H]*</label></div>
+              <div class="p-col-8">
+                <input type="number" pInputText id="complexity" class="form-control" name="complexity" [(ngModel)]="editedWorkType.complexity" placeholder="Pracochłonność w godzinach" required/>
+                @if (f.submitted && !complexity?.valid) {
+                  <div class="help-block">Pracochłonność jest wymagana</div>
+                }
+              </div>
+            </div>
+          </div>
+        }
+        <div class="p-grid" style="margin-top: 10px;">
+          <div class="p-col-4"><label for="price">Cena*</label></div>
+          <div class="p-col-8">
+            <input type="number" pInputText id="price" class="form-control" name="price" [(ngModel)]="editedWorkType.price" placeholder="Cena w PLN" required/>
+            @if (f.submitted && !price?.valid) {
+              <div class="help-block">Cena jest wymagana</div>
+            }
+          </div>
+        </div>
+        <div class="p-grid" style="margin-top: 10px;">
+          <div class="p-col-4"><label for="isFromPool">Kategoria*</label></div>
+          <div class="p-col-8">
+            <div class="form-group" required>
+              <p-radioButton name="poolgroup" value="Y" [(ngModel)]="editedWorkType.isFromPool" inputId="wtPoolY"></p-radioButton><label class="p-check-label" for="wtPoolY">Pula (TAK)</label>
+              <span style="padding: 15px;"></span>
+              <p-radioButton name="poolgroup" value="N" [(ngModel)]="editedWorkType.isFromPool" inputId="wtPoolN"></p-radioButton><label class="p-check-label" for="wtPoolN">Pula (NIE)</label>
+            </div>
+          </div>
+        </div>
+        <div class="p-grid" style="margin-top: 10px;">
+          <div class="p-col-4"><label for="isSummable">Grupowalne w protokołach*</label></div>
+          <div class="p-col-8">
+            <div class="form-group">
+              <p-radioButton name="summableGroup" value="Y" [(ngModel)]="editedWorkType.isSummable" inputId="wtSummableY"></p-radioButton><label class="p-check-label" for="wtSummableY">Grupowalne w protokołach (TAK)</label>
+              <span style="padding: 15px;"></span>
+              <p-radioButton name="summableGroup" value="N" [(ngModel)]="editedWorkType.isSummable" inputId="wtSummableN"></p-radioButton><label class="p-check-label" for="wtSummableN">Grupowalne w protokołach (NIE)</label>
+            </div>
+          </div>
+        </div>
+        <div class="p-grid" style="margin-top: 10px; margin-bottom: 10px;">
+          <div class="p-col-4"><label for="color">Kolor*</label></div>
+          <div class="p-col-8">
+            <input type="text" pInputText id="color" class="form-control" name="color" [(ngModel)]="editedWorkType.color" placeholder="Kod HTML koloru" required style="margin-bottom: 5px;"/>
+            <p-colorPicker id="color" name="color" [(ngModel)]="editedWorkType.color" [inline]="true"></p-colorPicker>
+            @if (f.submitted && !color?.valid) {
+              <div class="help-block">Wybierz kolor!</div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+  <ng-template pTemplate="footer">
+    <div class="">
+      <div class="p-grid" style="margin-top: 10px; margin-bottom: 20px;">
+        <div class="p-col-8"></div>
+        <div class="p-col-4">
+          <button (click)="save()"
                             [disabled]="!(editedWorkType?.description?.length > 0 
                               && editedWorkType?.typeCode?.length > 0 
                               && editedWorkType?.officeCode?.length > 0 
@@ -215,12 +276,12 @@
                               && editedWorkType?.isFromPool != null
                               && addMode ? complexityHRD > 0 && complexitySTD > 0 : editedWorkType?.complexity >= 0 
                              )"
-                            pButton
-                            type="button" label="Zapisz" icon="fa fa-check  " width="200px" style="width: 200px;"></button>
-                </div>
-            </div>
+            pButton
+          type="button" label="Zapisz" icon="fa fa-check  " width="200px" style="width: 200px;"></button>
         </div>
-      </ng-template>
-    </form>
+      </div>
+    </div>
+  </ng-template>
+</form>
 
 </p-dialog>

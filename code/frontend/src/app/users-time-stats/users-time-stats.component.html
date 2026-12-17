@@ -1,23 +1,16 @@
-<div style="margin-top: 5px" *ngIf="users" class="p-grid">
-  <div class="p-field-radiobutton" style="width:280px;margin-bottom:10px">
-    <div class="p-col-12"><p-radioButton name="group2" value="ALL" [(ngModel)]="employedOnlyFilter" inputId="preopt1" (onClick)="filter('ALL')"></p-radioButton><label class="p-check-label" for="preopt1">Pokaż wszystkich</label></div>
-    <div class="p-col-12"><p-radioButton name="group2" value="EMPLOYED_ONLY" [(ngModel)]="employedOnlyFilter" inputId="preopt2" (onClick)="filter('EMPLOYED_ONLY')"></p-radioButton><label class="p-check-label" for="preopt2">Ukrywaj byłych pracowników</label></div>
-  </div>
-  <div class="p-col-12">
-    <div class="p-grid" style="margin-top: 15px;">
-      <div class="p-col-1"></div>
-      <div class="p-col-2">
-        <button [disabled]="!selectedUsers || selectedUsers.length < 1" type="button" pButton icon="fa fa-calendar" iconPos="left" style="float:left" (click)="showDateChooser()" label="Generuj podsumowanie"></button>
+@if (users) {
+  <div style="margin-top: 5px" class="p-grid">
+    <div class="p-col-12" style="padding-left: 16px; margin-bottom: 10px;">
+      <div style="margin-bottom: 6px;"><p-radioButton name="group2" value="ALL" [(ngModel)]="employedOnlyFilter" inputId="preopt1" (onClick)="filter('ALL')"></p-radioButton><label class="p-check-label" for="preopt1">Pokaż wszystkich</label></div>
+      <div style="margin-bottom: 12px;"><p-radioButton name="group2" value="EMPLOYED_ONLY" [(ngModel)]="employedOnlyFilter" inputId="preopt2" (onClick)="filter('EMPLOYED_ONLY')"></p-radioButton><label class="p-check-label" for="preopt2">Ukrywaj byłych pracowników</label></div>
+      <div>
+        <button [disabled]="!selectedUsers || selectedUsers.length < 1" type="button" pButton icon="fa fa-calendar" iconPos="left" (click)="showDateChooser()" label="Generuj podsumowanie"></button>
       </div>
-      <div class="p-col-6"></div>
-      <div class="p-col-2"></div>
-      <div class="p-col-1"></div>
     </div>
-  </div>
-  <p-table #tt dataKey="id" [columns]="colsTime" [value]="users" [rows]="50" [paginator]="true"
+    <p-table #tt dataKey="id" [columns]="colsTime" [value]="users" [rows]="50" [paginator]="true"
       [resizableColumns]="true"  sortField="excelId" sortOrder="1" [(selection)]="selectedUsers" [metaKeySelection]="true"
       loadingIcon="fa fa-spinner" csvSeparator=";" exportFilename="pracownicy" [globalFilterFields]="colsTime"
->
+      >
       <ng-template pTemplate="caption">
         <div class="text-center">
           <i class="fa fa-search"></i>
@@ -26,57 +19,101 @@
         </div>
       </ng-template>
       <ng-template pTemplate="header" let-columns>
-        <tr>            
-          <th *ngFor="let col of columns" [hidden]="col.hidden" [pSortableColumn]="col.field" [ngClass]="col.class"
-            pResizableColumn excludeGlobalFilter=col.exclude>
-            <span *ngIf="col.check">
-                <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
-            </span>
-            <span class="header">
-              {{col.header}}
-              <p-sortIcon *ngIf="!col.button && col.sortable" [field]="col.field"></p-sortIcon>
-            </span>
-          </th>
+        <tr>
+          @for (col of columns; track col) {
+            <th [hidden]="col.hidden" [pSortableColumn]="col.field" [ngClass]="col.class"
+              pResizableColumn excludeGlobalFilter=col.exclude>
+              @if (col.check) {
+                <span>
+                  <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                </span>
+              }
+              <span class="header">
+                {{col.header}}
+                @if (!col.button && col.sortable) {
+                  <p-sortIcon [field]="col.field"></p-sortIcon>
+                }
+              </span>
+            </th>
+          }
         </tr>
         <tr>
-          <th *ngFor="let col of columns" [hidden]="col.hidden">
-            <input class="width-100" [attr.placeholder]="col.isFromPool || col.isEmployed || col.isActive ? 'Y/N' : 'Filtruj'" pInputText
-              type="text" (input)="tt.filter($event.target.value, col.field, 'contains')" *ngIf="col.filter">            
-          </th>
+          @for (col of columns; track col) {
+            <th [hidden]="col.hidden">
+              @if (col.filter) {
+                <input class="width-100" [attr.placeholder]="col.isFromPool || col.isEmployed || col.isActive ? 'Y/N' : 'Filtruj'" pInputText
+                  type="text" (input)="tt.filter($event.target.value, col.field, 'contains')">
+              }
+            </th>
+          }
         </tr>
       </ng-template>
       <ng-template pTemplate="body" let-rowData let-columns="columns">
         <tr [pSelectableRow]="rowData" [pSelectableRowDblClick]="rowData" [pContextMenuRow]="rowData">
-          <td *ngFor="let col of columns" [hidden]="col.hidden" filterMatchMode="col.contains" [ngClass]="col.class" exportable="col.exportable">
-            <p-tableCheckbox [value]="rowData" *ngIf="col.check"></p-tableCheckbox>
-            <span *ngIf="col.person" [style.font-weight]="'bolder'" class="">{{rowData.firstName}} {{rowData.lastName}}</span>
-            <span *ngIf="col.isActive">
-              <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'" class=""><i [class]="'fa fa-check'"></i></span>
-              <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'"  class=""><i [class]="'fa fa-ban'"></i></span>
-            </span>
-            <span *ngIf="col.isEmployed">
-              <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'" class=""><i [class]="'fa fa-check'"></i></span>
-              <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'"  class=""><i [class]="'fa fa-ban'"></i></span>
-            </span>
-            <span *ngIf="col.isFromPool">
-              <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'" class=""><i [class]="'fa fa-users'"></i></span>
-              <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'" class=""><i [class]="'fa fa-street-view'"></i></span>
-            </span>
-            <span *ngIf="!col.icon">
-              {{rowData[col.field]}}
-            </span>      
-          </td>
+          @for (col of columns; track col) {
+            <td [hidden]="col.hidden" filterMatchMode="col.contains" [ngClass]="col.class" exportable="col.exportable">
+              @if (col.check) {
+                <p-tableCheckbox [value]="rowData"></p-tableCheckbox>
+              }
+              @if (col.person) {
+                <span [style.font-weight]="'bolder'" class="">{{rowData.firstName}} {{rowData.lastName}}</span>
+              }
+              @if (col.isActive) {
+                <span>
+                  @if (rowData[col.field]=='Y') {
+                    <span [style.color]="'green'" class=""><i [class]="'fa fa-check'"></i></span>
+                  }
+                  @if (rowData[col.field]!='Y') {
+                    <span [style.color]="'grey'"  class=""><i [class]="'fa fa-ban'"></i></span>
+                  }
+                </span>
+              }
+              @if (col.isEmployed) {
+                <span>
+                  @if (rowData[col.field]=='Y') {
+                    <span [style.color]="'green'" class=""><i [class]="'fa fa-check'"></i></span>
+                  }
+                  @if (rowData[col.field]!='Y') {
+                    <span [style.color]="'grey'"  class=""><i [class]="'fa fa-ban'"></i></span>
+                  }
+                </span>
+              }
+              @if (col.isFromPool) {
+                <span>
+                  @if (rowData[col.field]=='Y') {
+                    <span [style.color]="'green'" class=""><i [class]="'fa fa-users'"></i></span>
+                  }
+                  @if (rowData[col.field]!='Y') {
+                    <span [style.color]="'grey'" class=""><i [class]="'fa fa-street-view'"></i></span>
+                  }
+                </span>
+              }
+              @if (!col.icon) {
+                <span>
+                  {{rowData[col.field]}}
+                </span>
+              }
+            </td>
+          }
         </tr>
       </ng-template>
       <ng-template pTemplate="footer" let-columns>
         <tr>
-          <td *ngFor="let col of columns" [hidden]="col.hidden" class="text-center">
-            <span *ngIf="col.isActive">Aktywnych <br />  {{summary?.totalActiveUsers}} </span>
-            <span *ngIf="col.isEmployed">Pracujących <br />{{summary?.totalEmployees}}</span>
-            <span *ngIf="col.rank"> <br /> Mł. projektant {{summary?.totalYOURank}}  St. projektant {{summary?.totalSENRank}} <br/>
-              Projektant {{summary?.totalREGRank}} Brak wynagrodzenia {{summary?.totalNONERank}} <br/>
-              Dziekanat {{summary?.totalDZIRank}} </span>
-          </td>
+          @for (col of columns; track col) {
+            <td [hidden]="col.hidden" class="text-center">
+              @if (col.isActive) {
+                <span>Aktywnych <br />  {{summary?.totalActiveUsers}} </span>
+              }
+              @if (col.isEmployed) {
+                <span>Pracujących <br />{{summary?.totalEmployees}}</span>
+              }
+              @if (col.rank) {
+                <span> <br /> Mł. projektant {{summary?.totalYOURank}}  St. projektant {{summary?.totalSENRank}} <br/>
+                  Projektant {{summary?.totalREGRank}} Brak wynagrodzenia {{summary?.totalNONERank}} <br/>
+                Dziekanat {{summary?.totalDZIRank}} </span>
+              }
+            </td>
+          }
         </tr>
       </ng-template>
       <ng-template pTemplate="summary" let-columns="columns">
@@ -98,112 +135,151 @@
         Brak pracowników...
       </ng-template>
     </p-table>
-</div>
+  </div>
+}
 <p-dialog [header]="'Podsumowanie czasów (wybór okresu)'" [(visible)]="displayDateChooserDialog" [style]="{'minWidth': '800px'}">
-    <div>
-        <div class="p-grid" style="margin-top: 10px; margin-bottom: 200px;">
-          <div class="p-col-4"><label for="reportDate">*</label></div>
-          <div class="p-col-8">
-            <div style="margin-bottom: 10px;">
+  <div>
+    <div class="p-grid" style="margin-top: 10px; margin-bottom: 200px;">
+      <div class="p-col-4"><label for="reportDate">*</label></div>
+      <div class="p-col-8">
+        <div style="margin-bottom: 10px;">
           <p-checkbox [binary]="true" inputId="manualWeekMode" [(ngModel)]="isManualWeekMode"></p-checkbox><label class="p-check-label" for="manualWeekMode">Wybór ręczny tygodni</label>
         </div>
-        <p-select *ngIf="!isManualWeekMode" placeholder="Wybierz miesiąc..." [style]="{'width': '100%'}"
+        @if (!isManualWeekMode) {
+          <p-select placeholder="Wybierz miesiąc..." [style]="{'width': '100%'}"
           id="reportDate" name="reportDate" [options]="possibleDates" [(ngModel)]="selectedDate" required></p-select>
-        <p-multiSelect *ngIf="isManualWeekMode" [options]="possibleWeeks" [(ngModel)]="selectedWeeks" [style]="{'width': '100%'}" defaultLabel="Wybierz tygodnie..." selectedItemsLabel="{0} wybranych">
-        </p-multiSelect>
-          </div>
-        </div>
-    </div>
-    <ng-template pTemplate="footer">
-      <div class="ui-dialog-buttonpane p-clearfix">
-              <button [disabled]="(!selectedDate && !isManualWeekMode) || (isManualWeekMode && (!selectedWeeks || selectedWeeks.length < 1))"
-        (click)="isManualWeekMode ? getManualWeeklyTimestatReport() : getWeeklyTimestatReport()"
-        style="width: 200px; height: 30px;" width="200px" pButton class="btn btn-primary" icon="fa fa-check" label="Raport tygodniowy"></button>
-      <button [disabled]="(!selectedDate || isManualWeekMode)" 
-        (click)="getTimestatReport()"
-        style="width: 200px; height: 30px;" width="200px" pButton class="btn btn-primary" icon="fa fa-check" label="Raport miesięczny"></button>
+        }
+        @if (isManualWeekMode) {
+          <p-multiSelect [options]="possibleWeeks" [(ngModel)]="selectedWeeks" [style]="{'width': '100%'}" defaultLabel="Wybierz tygodnie..." selectedItemsLabel="{0} wybranych">
+          </p-multiSelect>
+        }
       </div>
-    </ng-template>
+    </div>
+  </div>
+  <ng-template pTemplate="footer">
+    <div class="ui-dialog-buttonpane p-clearfix">
+      <button [disabled]="(!selectedDate && !isManualWeekMode) || (isManualWeekMode && (!selectedWeeks || selectedWeeks.length < 1))"
+        (click)="isManualWeekMode ? getManualWeeklyTimestatReport() : getWeeklyTimestatReport()"
+      style="width: 200px; height: 30px;" width="200px" pButton class="btn btn-primary" icon="fa fa-check" label="Raport tygodniowy"></button>
+      <button [disabled]="(!selectedDate || isManualWeekMode)"
+        (click)="getTimestatReport()"
+      style="width: 200px; height: 30px;" width="200px" pButton class="btn btn-primary" icon="fa fa-check" label="Raport miesięczny"></button>
+    </div>
+  </ng-template>
 </p-dialog>
 <p-dialog [header]="'Podsumowanie czasów dla ' + (isManualWeekMode ? 'wybranych tygodni' : selectedDate)" [(visible)]="displayReportResultDialog" [style]="{width: '1200px'}">
   <!-- WARN data manipulation - trainingTime added to workTime in userTimeStats.service !!!
-      "leaveTime": 40,
-      "workTime": 138.58,
-      "trainingTime": 0,
-      "poolWorkTime": 138.58,
-      "nonpoolWorkTime": 0,
-      "overTime": 0,
-      "isFromPool": "Y"
-    -->
+  "leaveTime": 40,
+  "workTime": 138.58,
+  "trainingTime": 0,
+  "poolWorkTime": 138.58,
+  "nonpoolWorkTime": 0,
+  "overTime": 0,
+  "isFromPool": "Y"
+  -->
   <p-table #timeSummary dataKey="personId"
-  sortField="user.excelId" sortOrder="1" 
-  [columns]="colsForTimeSummary" [value]="timestats" [rows]="20" [paginator]="true"
-  [resizableColumns]="true"  
-  loadingIcon="fa fa-spinner" csvSeparator=";" [exportFilename]="'podsumowanie_czasow_'+(isManualWeekMode ? getSelectedWeekNumbers() : selectedDate)" 
-  [globalFilterFields]="['user.excelId','user.firstName','user.lastName','user.officeCode', 'isFromPool', 'periodBeginning','periodEnd','workTime','poolWorkTime','nonpoolWorkTime','trainingTime','leaveTime','overTime']"
- >
-  <ng-template pTemplate="caption">
-    <div>
-      <i class="fa fa-search"></i>
-      <input type="text" pInputText size="50" placeholder="Filtruj"
-        (input)="timeSummary.filterGlobal($event.target.value, 'contains')" style="width:auto">
-    </div>
-  </ng-template>
-  <ng-template pTemplate="header" let-columns let-rowData>
-    <tr >
-      <th *ngFor="let col of columns" [hidden]="col.hidden" [pSortableColumn]="col.field" [ngClass]="col.class" 
-        pResizableColumn excludeGlobalFilter=col.exclude exportable="col.export">
-        <span class="header">
-          {{col.header}}
-          <p-sortIcon *ngIf="!col.button && col.sortable" [field]="col.field"></p-sortIcon>
-        </span>
-      </th>
-    </tr>
-    <tr>
-      <th *ngFor="let col of columns" [hidden]="col.hidden">
-        <input *ngIf="!col.user && col.filter" class="width-100" [attr.placeholder]="col.header === 'Pula' ? 'Y/N' : 'Filtruj'" pInputText
-          type="text" (input)="timeSummary.filter($event.target.value, col.field, 'contains')"/> 
-          <input *ngIf="col.excelId && col.filter && col.user" class="width-100" [attr.placeholder]="col.header === 'Pula' ? 'Y/N' : 'Filtruj'" pInputText
-          type="text" (input)="timeSummary.filter($event.target.value, 'user.excelId', 'contains')"/> 
-          <input *ngIf="col.firstName && col.filter && col.user" class="width-100" [attr.placeholder]="col.header === 'Pula' ? 'Y/N' : 'Filtruj'" pInputText
-          type="text" (input)="timeSummary.filter($event.target.value, 'user.firstName', 'contains')"/> 
-          <input *ngIf="col.lastName && col.filter && col.user" class="width-100" [attr.placeholder]="col.header === 'Pula' ? 'Y/N' : 'Filtruj'" pInputText
-          type="text" (input)="timeSummary.filter($event.target.value, 'user.lastName', 'contains')"/> 
-          <input *ngIf="col.officeCode && col.filter && col.user" class="width-100" [attr.placeholder]="col.header === 'Pula' ? 'Y/N' : 'Filtruj'" pInputText
-          type="text" (input)="timeSummary.filter($event.target.value, 'user.officeCode', 'contains')"/> 
-      </th>
-    </tr>
-  </ng-template>
-  <ng-template pTemplate="body" let-rowData let-columns="columns">
-    <tr>
-      <td *ngFor="let col of columns" [hidden]="col.hidden" filterMatchMode="col.contains" [ngClass]="col.class"  exportable="col.exportable">
-       <span *ngIf="col.excelId">{{rowData.user.excelId}}</span>
-       <span *ngIf="col.firstName">{{rowData.user.firstName}}</span>
-       <span *ngIf="col.lastName">{{rowData.user.lastName}}</span>
-       <span *ngIf="col.officeCode">{{rowData.user.officeCode}}</span>
-       <span *ngIf="col.isFromPool">
-        <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'" class=""><i [class]="'fa fa-users'"></i></span>
-        <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'" class=""><i [class]="'fa fa-street-view'"></i></span>
-       </span>
-        <span *ngIf="!col.details">
-          {{rowData[col.field]}}
-        </span>
-      </td>
-    </tr>
-  </ng-template>
-  <ng-template pTemplate="summary" let-columns="columns">
-    <div class=" p-fluid ">
-      <div class="p-grid"  style="margin-top: 15px;">
-        <div class="p-col-2"></div>
-        <div class="p-col-2"></div>
-        <div class="p-col-4"> <button type="button" pButton icon="fa fa-file-o" style="float:left"label="CSV" (click)="customExportCsv(timeSummary)"></button> </div>
-        <div class="p-col-2"> </div>
-        <div class="p-col-2"> </div>
+    sortField="user.excelId" sortOrder="1"
+    [columns]="colsForTimeSummary" [value]="timestats" [rows]="20" [paginator]="true"
+    [resizableColumns]="true"
+    loadingIcon="fa fa-spinner" csvSeparator=";" [exportFilename]="'podsumowanie_czasow_'+(isManualWeekMode ? getSelectedWeekNumbers() : selectedDate)"
+    [globalFilterFields]="['user.excelId','user.firstName','user.lastName','user.officeCode', 'isFromPool', 'periodBeginning','periodEnd','workTime','poolWorkTime','nonpoolWorkTime','trainingTime','leaveTime','overTime']"
+    >
+    <ng-template pTemplate="caption">
+      <div>
+        <i class="fa fa-search"></i>
+        <input type="text" pInputText size="50" placeholder="Filtruj"
+          (input)="timeSummary.filterGlobal($event.target.value, 'contains')" style="width:auto">
       </div>
-    </div>
-  </ng-template>
-  <ng-template pTemplate="emptymessage">
-    Brak raportu podsumowania czasów...
-  </ng-template>
-</p-table>
+    </ng-template>
+    <ng-template pTemplate="header" let-columns let-rowData>
+      <tr >
+        @for (col of columns; track col) {
+          <th [hidden]="col.hidden" [pSortableColumn]="col.field" [ngClass]="col.class"
+            pResizableColumn excludeGlobalFilter=col.exclude exportable="col.export">
+            <span class="header">
+              {{col.header}}
+              @if (!col.button && col.sortable) {
+                <p-sortIcon [field]="col.field"></p-sortIcon>
+              }
+            </span>
+          </th>
+        }
+      </tr>
+      <tr>
+        @for (col of columns; track col) {
+          <th [hidden]="col.hidden">
+            @if (!col.user && col.filter) {
+              <input class="width-100" [attr.placeholder]="col.header === 'Pula' ? 'Y/N' : 'Filtruj'" pInputText
+                type="text" (input)="timeSummary.filter($event.target.value, col.field, 'contains')"/>
+            }
+            @if (col.excelId && col.filter && col.user) {
+              <input class="width-100" [attr.placeholder]="col.header === 'Pula' ? 'Y/N' : 'Filtruj'" pInputText
+                type="text" (input)="timeSummary.filter($event.target.value, 'user.excelId', 'contains')"/>
+            }
+            @if (col.firstName && col.filter && col.user) {
+              <input class="width-100" [attr.placeholder]="col.header === 'Pula' ? 'Y/N' : 'Filtruj'" pInputText
+                type="text" (input)="timeSummary.filter($event.target.value, 'user.firstName', 'contains')"/>
+            }
+            @if (col.lastName && col.filter && col.user) {
+              <input class="width-100" [attr.placeholder]="col.header === 'Pula' ? 'Y/N' : 'Filtruj'" pInputText
+                type="text" (input)="timeSummary.filter($event.target.value, 'user.lastName', 'contains')"/>
+            }
+            @if (col.officeCode && col.filter && col.user) {
+              <input class="width-100" [attr.placeholder]="col.header === 'Pula' ? 'Y/N' : 'Filtruj'" pInputText
+                type="text" (input)="timeSummary.filter($event.target.value, 'user.officeCode', 'contains')"/>
+            }
+          </th>
+        }
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-rowData let-columns="columns">
+      <tr>
+        @for (col of columns; track col) {
+          <td [hidden]="col.hidden" filterMatchMode="col.contains" [ngClass]="col.class"  exportable="col.exportable">
+            @if (col.excelId) {
+              <span>{{rowData.user.excelId}}</span>
+            }
+            @if (col.firstName) {
+              <span>{{rowData.user.firstName}}</span>
+            }
+            @if (col.lastName) {
+              <span>{{rowData.user.lastName}}</span>
+            }
+            @if (col.officeCode) {
+              <span>{{rowData.user.officeCode}}</span>
+            }
+            @if (col.isFromPool) {
+              <span>
+                @if (rowData[col.field]=='Y') {
+                  <span [style.color]="'green'" class=""><i [class]="'fa fa-users'"></i></span>
+                }
+                @if (rowData[col.field]!='Y') {
+                  <span [style.color]="'grey'" class=""><i [class]="'fa fa-street-view'"></i></span>
+                }
+              </span>
+            }
+            @if (!col.details) {
+              <span>
+                {{rowData[col.field]}}
+              </span>
+            }
+          </td>
+        }
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="summary" let-columns="columns">
+      <div class=" p-fluid ">
+        <div class="p-grid"  style="margin-top: 15px;">
+          <div class="p-col-2"></div>
+          <div class="p-col-2"></div>
+          <div class="p-col-4"> <button type="button" pButton icon="fa fa-file-o" style="float:left"label="CSV" (click)="customExportCsv(timeSummary)"></button> </div>
+          <div class="p-col-2"> </div>
+          <div class="p-col-2"> </div>
+        </div>
+      </div>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      Brak raportu podsumowania czasów...
+    </ng-template>
+  </p-table>
 </p-dialog>

@@ -11,100 +11,120 @@
   <div class="p-grid">
     <div class="p-col">
       <p-panel header="Anulowanie urlopu">
-       W celu anulowania urlopu należy z listy wybrać dni dla danej osoby, które chemy anulować a następnie przycisk "Anuluj zaznaczone"
-    </p-panel>
-    <div class="p-col">
-      <form #f="ngForm" (submit)="search()">
-        <div class=" p-fluid ">
-          <div class="p-grid"  style="margin-top: 20px;">
-            <div class="p-col-1"><label style="float: right" for="afterDate">Od</label></div>
-            <div class="p-col-3">
-              <p-datepicker id="afterDate" name="afterDate" [minDate]="minDateValue" [(ngModel)]="afterDate" [showIcon]="true" dateFormat="dd.mm.yy" ></p-datepicker>
-            </div>
-            <div class="p-col-1"><label style="float: right" for="beforeDate">Do</label></div>
-            <div class="p-col-3">
-              <p-datepicker id="beforeDate" name="beforeDate" [minDate]="minDateValue" [(ngModel)]="beforeDate" [showIcon]="true" dateFormat="dd.mm.yy" ></p-datepicker>
-            </div>
-            <div class="p-col-4">
-              <button pButton type="button" (click)="search()" icon="fa fa-search" label="Szukaj" style="margin-left: 0px; min-width: 140px; max-width: 200px;"></button>
+        W celu anulowania urlopu należy z listy wybrać dni dla danej osoby, które chemy anulować a następnie przycisk "Anuluj zaznaczone"
+      </p-panel>
+      <div class="p-col">
+        <form #f="ngForm" (submit)="search()">
+          <div class=" p-fluid ">
+            <div class="p-grid"  style="margin-top: 20px;">
+              <div class="p-col-1"><label style="float: right" for="afterDate">Od</label></div>
+              <div class="p-col-3">
+                <p-datepicker id="afterDate" name="afterDate" [minDate]="minDateValue" [(ngModel)]="afterDate" [showIcon]="true" dateFormat="dd.mm.yy" ></p-datepicker>
+              </div>
+              <div class="p-col-1"><label style="float: right" for="beforeDate">Do</label></div>
+              <div class="p-col-3">
+                <p-datepicker id="beforeDate" name="beforeDate" [minDate]="minDateValue" [(ngModel)]="beforeDate" [showIcon]="true" dateFormat="dd.mm.yy" ></p-datepicker>
+              </div>
+              <div class="p-col-4">
+                <button pButton type="button" (click)="search()" icon="fa fa-search" label="Szukaj" style="margin-left: 0px; min-width: 140px; max-width: 200px;"></button>
+              </div>
             </div>
           </div>
-        </div>
 
-      </form>
-    </div>
+        </form>
+      </div>
     </div>
   </div>
   <div class="p-grid">
     <div class="p-col">
-        <p-table #tt dataKey="rowid" [columns]="cols" 
-        [value]="usersWithSheets" 
-        [resizableColumns]="true"   sortOrder="1" 
+      <p-table #tt dataKey="rowid" [columns]="cols"
+        [value]="usersWithSheets"
+        [resizableColumns]="true"   sortOrder="1"
         loadingIcon="fa fa-spinner"  [globalFilterFields]="cols"
 
         [(selection)]="selectedLeaveToCancel"
         [rows]="15" [paginator]="true"  sortField="lastName" sortOrder="1"
-      >
-      <ng-template pTemplate="caption">
-        <div>
-          <i class="fa fa-search"></i>
-          <input type="text" pInputText size="50" placeholder="Filtruj"
-            (input)="tt.filterGlobal($event.target.value, 'contains')" style="width:auto">
-        </div>
-      </ng-template>
-      <ng-template pTemplate="header" let-columns>
-        <tr>
-          <th *ngFor="let col of columns" [hidden]="col.hidden" [pSortableColumn]="col.field" [ngClass]="col.class"
-            pResizableColumn excludeGlobalFilter=col.exclude>
-            <span class="header">
-              {{col.header}}
-              <p-sortIcon *ngIf="!col.button && col.sortable" [field]="col.field"></p-sortIcon>
-            </span>
-          </th>
-        </tr>
-        <tr>
-          <th *ngFor="let col of columns" [hidden]="col.hidden">
-            <input *ngIf="col.filter && !col.inOut" class="width-100" [attr.placeholder]="'Filtruj'" pInputText
-              type="text" (input)="tt.filter($event.target.value, col.field, col.filterMatchMode)">
-            <input *ngIf="col.filter && col.inOut" class="width-100" [attr.placeholder]="'Y/N'" pInputText
-                  type="text" (input)="tt.filter($event.target.value, col.field, 'contains')">
-          </th>
-        </tr>
-      </ng-template>
-      <ng-template pTemplate="body" let-rowData let-columns="columns" >
-        <tr>       
-          <td *ngFor="let col of columns" 
-            [hidden]="col.hidden" [ngClass]="col.class">
-            <p-tableCheckbox [value]="rowData" *ngIf="col.check"></p-tableCheckbox>
-              <span *ngIf="!col.fromCopy">
-                {{rowData[col.field]}}
-              </span>    
-              <span *ngIf="col.fromCopy">
-                {{rowData.copy[col.nested]}}
-              </span>  
-              <span *ngIf="col.cancelLeave">
-                <button type="button" pButton [icon]="'fa fa-times'" (click)="callRemoveIsLeave(rowData)" [label]="'Anuluj'" class="p-button-danger"></button>
-              </span>          
-          </td>
-        </tr> 
-      </ng-template>
-      <ng-template pTemplate="summary" let-columns="columns">
-        <div class=" p-fluid ">
-          <div class="p-grid"  style="margin-top: 15px;">
-            <div class="p-col-2"></div>
-            <div class="p-col-2"></div>
-            <div class="p-col-4">
-              <button type="button" pButton icon="fa fa-times" [disabled]="selectedLeaveToCancel.length > 0 ? false : true" 
-                style="float:left"label="Anuluj zaznaczone" (click)="cancelSelected()" class="p-button-danger"></button> </div>
-            <div class="p-col-2"> </div>
-            <div class="p-col-2"> </div>
+        >
+        <ng-template pTemplate="caption">
+          <div>
+            <i class="fa fa-search"></i>
+            <input type="text" pInputText size="50" placeholder="Filtruj"
+              (input)="tt.filterGlobal($event.target.value, 'contains')" style="width:auto">
           </div>
-        </div>
-      </ng-template>
-      <ng-template pTemplate="emptymessage">
-        Brak danych...
-      </ng-template>
-    </p-table>
-  </div>
-  </div>
-</p-dialog>
+        </ng-template>
+        <ng-template pTemplate="header" let-columns>
+          <tr>
+            @for (col of columns; track col) {
+              <th [hidden]="col.hidden" [pSortableColumn]="col.field" [ngClass]="col.class"
+                pResizableColumn excludeGlobalFilter=col.exclude>
+                <span class="header">
+                  {{col.header}}
+                  @if (!col.button && col.sortable) {
+                    <p-sortIcon [field]="col.field"></p-sortIcon>
+                  }
+                </span>
+              </th>
+            }
+          </tr>
+          <tr>
+            @for (col of columns; track col) {
+              <th [hidden]="col.hidden">
+                @if (col.filter && !col.inOut) {
+                  <input class="width-100" [attr.placeholder]="'Filtruj'" pInputText
+                    type="text" (input)="tt.filter($event.target.value, col.field, col.filterMatchMode)">
+                }
+                @if (col.filter && col.inOut) {
+                  <input class="width-100" [attr.placeholder]="'Y/N'" pInputText
+                    type="text" (input)="tt.filter($event.target.value, col.field, 'contains')">
+                }
+              </th>
+            }
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-rowData let-columns="columns" >
+          <tr>
+            @for (col of columns; track col) {
+              <td
+                [hidden]="col.hidden" [ngClass]="col.class">
+                @if (col.check) {
+                  <p-tableCheckbox [value]="rowData"></p-tableCheckbox>
+                }
+                @if (!col.fromCopy) {
+                  <span>
+                    {{rowData[col.field]}}
+                  </span>
+                }
+                @if (col.fromCopy) {
+                  <span>
+                    {{rowData.copy[col.nested]}}
+                  </span>
+                }
+                @if (col.cancelLeave) {
+                  <span>
+                    <button type="button" pButton [icon]="'fa fa-times'" (click)="callRemoveIsLeave(rowData)" [label]="'Anuluj'" class="p-button-danger"></button>
+                  </span>
+                }
+              </td>
+            }
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="summary" let-columns="columns">
+          <div class=" p-fluid ">
+            <div class="p-grid"  style="margin-top: 15px;">
+              <div class="p-col-2"></div>
+              <div class="p-col-2"></div>
+              <div class="p-col-4">
+                <button type="button" pButton icon="fa fa-times" [disabled]="selectedLeaveToCancel.length > 0 ? false : true"
+                style="float:left"label="Anuluj zaznaczone" (click)="cancelSelected()" class="p-button-danger"></button> </div>
+                <div class="p-col-2"> </div>
+                <div class="p-col-2"> </div>
+              </div>
+            </div>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            Brak danych...
+          </ng-template>
+        </p-table>
+      </div>
+    </div>
+  </p-dialog>

@@ -1,128 +1,173 @@
 <div class="p-grid" style="max-width: 1200px;">
 
-  <div style="margin-top: 5px" *ngIf="userHistory" class="p-grid">
-    <p-table #tt dataKey="histCreationDate" [columns]="cols" [value]="userHistory" [rows]="20" [paginator]="true"
-      [resizableColumns]="true" sortField="histCreationDate" sortOrder="1" loadingIcon="fa fa-spinner"
-      [globalFilterFields]="cols" expandableRows="true">
-      <ng-template pTemplate="caption">
-        <div>
-          <i class="fa fa-search"></i>
-          <input type="text" pInputText size="50" placeholder="Filtruj"
-            (input)="tt.filterGlobal($event.target.value, 'contains')" style="width:auto">
-        </div>
-      </ng-template>
-      <ng-template pTemplate="header" let-columns let-rowData>
-        <tr>
-          <th *ngFor="let col of columns" [hidden]="col.hidden" [pSortableColumn]="col.field" [ngClass]="col.class"
-            pResizableColumn excludeGlobalFilter=col.exclude>
-            <span class="header">
-              {{col.header}}
-            </span>
-          </th>
-        </tr>
-      </ng-template>
-      <ng-template pTemplate="body" let-rowData let-columns="columns" let-expanded="expanded">
-        <tr>
-          <td *ngFor="let col of columns " [hidden]="col.hidden" filterMatchMode="col.contains" [ngClass]="col.class"
-            exportable="col.exportable">
-            <a href="#" [pRowToggler]="rowData" *ngIf="col.button">
-              <i [ngClass]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"></i>
-            </a>
-            <span *ngIf="col.user">
-              <span *ngIf="rowData['isDeleted']!='Y'" [style.font-weight]="'bolder'" class="color-green">{{rowData.firstName}}
-                {{rowData.lastName}}</span>
-              <span *ngIf="rowData['isDeleted']=='Y'" [style.text-decoration]="'line-through'" [style.color]="'grey'" class="color-grey">{{rowData.firstName}}
-                {{rowData.lastName}}</span>
-            </span>
-            <span *ngIf="col.isFromPool">
-              <span *ngIf="rowData[col.field]=='Y'" [style.color]="'green'" class=""><i
-                  [class]="'fa fa-users'"></i></span>
-              <span *ngIf="rowData[col.field]!='Y'" [style.color]="'grey'" class=""><i
-                  [class]="'fa fa-street-view'"></i></span>
-            </span>
-
-            <span *ngIf="col.lastModDate && rowData['histCreationDate']==CURRENT_EOF" [style.color]="'green'">
-              <span class="">{{rowData[col.field]}}</span>
-            </span>
-            <span *ngIf="col.lastModDate && rowData['histCreationDate']!=CURRENT_EOF">
-              <span class="">{{rowData[col.field]}}</span>
-            </span>
-
-            <span *ngIf="col.histCreationDate">
-              <span *ngIf="rowData[col.field]==CURRENT_EOF" [style.color]="'green'"
-                class="">Bieżący</span>
-              <span *ngIf="rowData[col.field]!=CURRENT_EOF">{{rowData[col.field]}}</span>
-            </span>
-            <span *ngIf="!col.icon">
-              {{rowData[col.field]}}
-            </span>
-          </td>
-        </tr>
-      </ng-template>
-      <ng-template let-user pTemplate="rowexpansion" let-columns="columns">
-        <tr>
-          <td [attr.colspan]="columns.length + 1">
-            <div class=" p-fluid" style="font-size:16px;padding:20px">
-
-              <div *ngIf="user?.modifiedBy" class="p-grid" style="text-align:left; font-size: smaller;">
-                Rekord modyfikowany przez: <span style="font-weight: bold">{{user?.modifiedByUser?.email}}</span>
-              </div>
-
-              <!-- Samę for all
-              <div *ngIf="user?.creationDate" class="p-grid" style="text-align:left; font-size: smaller;">
-                Utworzony dnia: <span style="font-weight: bold">{{user?.creationDate}}</span>
-              </div>
-              -->
-
-              <div *ngIf="user?.histCreationDate == CURRENT_EOF" class="p-grid"
-                style="text-align:left; font-size: smaller;">
-                Rekord bieżący
-              </div>
-              <div *ngIf="user?.histCreationDate && user?.histCreationDate != CURRENT_EOF" class="p-grid" style="text-align:left; font-size: smaller;">
-                Zarchiwizowany dnia: <span style="font-weight: bold">{{user?.histCreationDate}}</span>
-              </div>
-
-              <div *ngIf="user?.lastModDate && user?.isDeleted=='Y'" class="p-grid" style="text-align:left; font-size: smaller;">
-                W przeszłości obowiązywał od: <span style="font-weight: bold">{{user?.lastModDate}}</span>
-              </div>
-              <div *ngIf="user?.lastModDate && user?.isDeleted!='Y'" class="p-grid" style="text-align:left; font-size: smaller;">
-                Oobowiązujący od: <span style="font-weight: bold">{{user?.lastModDate}}</span>
-              </div>
-
-
-              <hr>
-              <div class="p-grid">
-                <div *ngIf="user?.email" class="p-col-12" style="text-align:left; font-size: smaller;">
-                  Dane kontaktowe: tel. <span style="font-weight: bold">{{user?.phone}}</span>, email: <span
-                    style="font-weight: bold">{{user?.email}}</span>, adres: <span
+  @if (userHistory) {
+    <div style="margin-top: 5px" class="p-grid">
+      <p-table #tt dataKey="histCreationDate" [columns]="cols" [value]="userHistory" [rows]="20" [paginator]="true"
+        [resizableColumns]="true" sortField="histCreationDate" sortOrder="1" loadingIcon="fa fa-spinner"
+        [globalFilterFields]="cols" expandableRows="true">
+        <ng-template pTemplate="caption">
+          <div>
+            <i class="fa fa-search"></i>
+            <input type="text" pInputText size="50" placeholder="Filtruj"
+              (input)="tt.filterGlobal($event.target.value, 'contains')" style="width:auto">
+          </div>
+        </ng-template>
+        <ng-template pTemplate="header" let-columns let-rowData>
+          <tr>
+            @for (col of columns; track col) {
+              <th [hidden]="col.hidden" [pSortableColumn]="col.field" [ngClass]="col.class"
+                pResizableColumn excludeGlobalFilter=col.exclude>
+                <span class="header">
+                  {{col.header}}
+                </span>
+              </th>
+            }
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-rowData let-columns="columns" let-expanded="expanded">
+          <tr>
+            @for (col of columns ; track col) {
+              <td [hidden]="col.hidden" filterMatchMode="col.contains" [ngClass]="col.class"
+                exportable="col.exportable">
+                @if (col.button) {
+                  <a href="#" [pRowToggler]="rowData">
+                    <i [ngClass]="expanded ? 'pi pi-chevron-down' : 'pi pi-chevron-right'"></i>
+                  </a>
+                }
+                @if (col.user) {
+                  <span>
+                    @if (rowData['isDeleted']!='Y') {
+                      <span [style.font-weight]="'bolder'" class="color-green">{{rowData.firstName}}
+                      {{rowData.lastName}}</span>
+                    }
+                    @if (rowData['isDeleted']=='Y') {
+                      <span [style.text-decoration]="'line-through'" [style.color]="'grey'" class="color-grey">{{rowData.firstName}}
+                      {{rowData.lastName}}</span>
+                    }
+                  </span>
+                }
+                @if (col.isFromPool) {
+                  <span>
+                    @if (rowData[col.field]=='Y') {
+                      <span [style.color]="'green'" class=""><i
+                      [class]="'fa fa-users'"></i></span>
+                    }
+                    @if (rowData[col.field]!='Y') {
+                      <span [style.color]="'grey'" class=""><i
+                      [class]="'fa fa-street-view'"></i></span>
+                    }
+                  </span>
+                }
+                @if (col.lastModDate && rowData['histCreationDate']==CURRENT_EOF) {
+                  <span [style.color]="'green'">
+                    <span class="">{{rowData[col.field]}}</span>
+                  </span>
+                }
+                @if (col.lastModDate && rowData['histCreationDate']!=CURRENT_EOF) {
+                  <span>
+                    <span class="">{{rowData[col.field]}}</span>
+                  </span>
+                }
+                @if (col.histCreationDate) {
+                  <span>
+                    @if (rowData[col.field]==CURRENT_EOF) {
+                      <span [style.color]="'green'"
+                      class="">Bieżący</span>
+                    }
+                    @if (rowData[col.field]!=CURRENT_EOF) {
+                      <span>{{rowData[col.field]}}</span>
+                    }
+                  </span>
+                }
+                @if (!col.icon) {
+                  <span>
+                    {{rowData[col.field]}}
+                  </span>
+                }
+              </td>
+            }
+          </tr>
+        </ng-template>
+        <ng-template let-user pTemplate="expandedrow" let-columns="columns">
+          <tr>
+            <td [attr.colspan]="columns.length + 1">
+              <div class=" p-fluid" style="font-size:16px;padding:20px">
+                @if (user?.modifiedBy) {
+                  <div class="p-grid" style="text-align:left; font-size: smaller;">
+                    Rekord modyfikowany przez: <span style="font-weight: bold">{{user?.modifiedByUser?.email}}</span>
+                  </div>
+                }
+                <!-- Samę for all
+                <div *ngIf="user?.creationDate" class="p-grid" style="text-align:left; font-size: smaller;">
+                  Utworzony dnia: <span style="font-weight: bold">{{user?.creationDate}}</span>
+                </div>
+                -->
+                @if (user?.histCreationDate == CURRENT_EOF) {
+                  <div class="p-grid"
+                    style="text-align:left; font-size: smaller;">
+                    Rekord bieżący
+                  </div>
+                }
+                @if (user?.histCreationDate && user?.histCreationDate != CURRENT_EOF) {
+                  <div class="p-grid" style="text-align:left; font-size: smaller;">
+                    Zarchiwizowany dnia: <span style="font-weight: bold">{{user?.histCreationDate}}</span>
+                  </div>
+                }
+                @if (user?.lastModDate && user?.isDeleted=='Y') {
+                  <div class="p-grid" style="text-align:left; font-size: smaller;">
+                    W przeszłości obowiązywał od: <span style="font-weight: bold">{{user?.lastModDate}}</span>
+                  </div>
+                }
+                @if (user?.lastModDate && user?.isDeleted!='Y') {
+                  <div class="p-grid" style="text-align:left; font-size: smaller;">
+                    Oobowiązujący od: <span style="font-weight: bold">{{user?.lastModDate}}</span>
+                  </div>
+                }
+                <hr>
+                  <div class="p-grid">
+                    @if (user?.email) {
+                      <div class="p-col-12" style="text-align:left; font-size: smaller;">
+                        Dane kontaktowe: tel. <span style="font-weight: bold">{{user?.phone}}</span>, email: <span
+                      style="font-weight: bold">{{user?.email}}</span>, adres: <span
                     style="font-weight: bold">{{user?.addressStreet}}, {{user?.addressPost}}</span>
-                </div>
+                  </div>
+                }
               </div>
               <div class="p-grid">
-                <div *ngIf="user?.account" class="p-col-12" style="text-align:left; font-size: smaller;">
-                  Rachunek: <span style="font-weight: bold">{{user.account}}</span>
-                </div>
+                @if (user?.account) {
+                  <div class="p-col-12" style="text-align:left; font-size: smaller;">
+                    Rachunek: <span style="font-weight: bold">{{user.account}}</span>
+                  </div>
+                }
               </div>
               <div class="p-grid">
-                <div *ngIf="user?.company" class="p-col-12" style="text-align:left; font-size: smaller;">
-                  <span style="font-weight: bold">{{user?.company}}</span>
+                @if (user?.company) {
+                  <div class="p-col-12" style="text-align:left; font-size: smaller;">
+                    <span style="font-weight: bold">{{user?.company}}</span>
+                  </div>
+                }
+              </div>
+              @if (user?.excelId) {
+                <div class="p-grid" style="text-align:left; font-size: smaller;">
+                  Numer Excel: <span style="font-weight: bold">{{user?.excelId}}</span>
                 </div>
-              </div>
-              <div *ngIf="user?.excelId" class="p-grid" style="text-align:left; font-size: smaller;">
-                Numer Excel: <span style="font-weight: bold">{{user?.excelId}}</span>
-              </div>
-              <div *ngIf="user" class="p-grid" style="text-align:left; font-size: smaller;">
-                Aktywny: <span style="font-weight: bold; padding-right: 5px;">{{user?.isActive}}</span>
-                Zatrudniony: <span style="font-weight: bold">{{user?.isEmployed}}</span>
-              </div>
+              }
+              @if (user) {
+                <div class="p-grid" style="text-align:left; font-size: smaller;">
+                  Aktywny: <span style="font-weight: bold; padding-right: 5px;">{{user?.isActive}}</span>
+                  Zatrudniony: <span style="font-weight: bold">{{user?.isEmployed}}</span>
+                </div>
+              }
             </div>
           </td>
         </tr>
       </ng-template>
       <ng-template pTemplate="footer" let-columns>
         <tr>
-          <td *ngFor="let col of columns" [hidden]="col.hidden">
-          </td>
+          @for (col of columns; track col) {
+            <td [hidden]="col.hidden">
+            </td>
+          }
         </tr>
       </ng-template>
       <ng-template pTemplate="emptymessage">
@@ -130,4 +175,5 @@
       </ng-template>
     </p-table>
   </div>
+}
 </div>

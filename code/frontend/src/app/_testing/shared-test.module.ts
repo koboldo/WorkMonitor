@@ -1,4 +1,4 @@
-import { NgModule, LOCALE_ID } from '@angular/core';
+import { NgModule, LOCALE_ID, provideZoneChangeDetection } from '@angular/core';
 import { CommonModule, registerLocaleData } from '@angular/common';
 import localePl from '@angular/common/locales/pl';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -94,6 +94,7 @@ const SHARED_MODULES = [
     ProjectFactorValidatorDirective
   ],
   providers: [
+    provideZoneChangeDetection(),
     provideWorkMonitorPrimeNG(),
     { provide: LOCALE_ID, useValue: 'pl-PL' }
   ]

@@ -1,3 +1,4 @@
+import { provideZoneChangeDetection } from '@angular/core';
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { LoginComponent } from './login.component';
 import { AuthenticationService, AlertService } from '../_services/index';
@@ -5,6 +6,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { FormsModule, NgForm } from '@angular/forms';
 import { of, throwError } from 'rxjs';
 import { By } from '@angular/platform-browser';
+import { ButtonModule } from 'primeng/button';
 import { PasswordModule } from 'primeng/password';
 import { RouterTestingModule } from '@angular/router/testing';
 
@@ -23,11 +25,13 @@ describe('LoginComponent', () => {
         await TestBed.configureTestingModule({
             imports: [
                 FormsModule,
+                ButtonModule,
                 PasswordModule,
                 RouterTestingModule
             ],
             declarations: [LoginComponent],
             providers: [
+                provideZoneChangeDetection(),
                 { provide: AuthenticationService, useValue: authServiceSpy },
                 { provide: AlertService, useValue: alertServiceSpy },
                 { 
