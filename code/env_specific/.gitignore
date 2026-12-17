@@ -1,4 +1,6 @@
+databases
 /live.db
+/live.db.new
 /work-monitor-dev.db
 /work-monitor-live.db
 /work-monitor.7z
