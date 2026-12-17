@@ -36,6 +36,11 @@ body .p-datatable .p-datatable-tbody > tr > td {
   border: 1px solid #c8c8c8;
 }
 
+body .p-datatable .p-datatable-tbody > tr > td.width-35 {
+  padding-left: 2px;
+  padding-right: 2px;
+}
+
 body .p-datatable .p-datatable-thead > tr > th {
     border: 1px solid #c8c8c8;
 }
@@ -193,8 +198,8 @@ body .p-datatable:not(.p-datatable-scrollable) table {
     table-layout: fixed;
 }
 
-body .p-datatable.p-datatable-resizable:not(.p-datatable-scrollable) > .p-datatable-wrapper {
-    overflow-x: visible;
+body .p-datatable:not(.p-datatable-scrollable):not(.payroll-scroll-table) > .p-datatable-wrapper {
+    overflow: visible;
 }
 
 /* Vertically scrollable tables with sticky headers and guaranteed HTML table column alignment */

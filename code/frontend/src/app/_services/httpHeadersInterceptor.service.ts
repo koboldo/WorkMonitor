@@ -6,7 +6,6 @@ import { AlertService } from '../_services/alert.service';
 import { AuthenticationService } from '../_services/authentication.service';
 import { VersionService } from '../_services/version.service';
 import { Router } from '@angular/router';
-import { Md5 } from 'ts-md5/dist/md5';
 
 @Injectable()
 export class HttpHeadersInterceptor implements HttpInterceptor {

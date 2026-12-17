@@ -113,4 +113,35 @@ describe('WoComponent', () => {
     component.customExportCsv({} as any);
     expect(exportServiceSpy.exportCsvWithPipe).toHaveBeenCalledWith({} as any, ['complexity', 'price']);
   });
+
+  it('should render visible search and edit icon buttons in the last two columns', () => {
+    const table: HTMLElement = fixture.nativeElement.querySelector('table');
+    const buttons: NodeListOf<HTMLElement> = fixture.nativeElement.querySelectorAll('tbody p-button');
+    expect(buttons.length).toBe(2);
+
+    const searchBtn = buttons[0].querySelector('button') as HTMLElement;
+    const editBtn = buttons[1].querySelector('button') as HTMLElement;
+    const searchIcon = buttons[0].querySelector('span.fa-search') as HTMLElement;
+    const editIcon = buttons[1].querySelector('span.fa-edit') as HTMLElement;
+
+    expect(searchBtn).toBeTruthy();
+    expect(editBtn).toBeTruthy();
+    expect(searchIcon).toBeTruthy();
+    expect(editIcon).toBeTruthy();
+
+    const tableRect = table.getBoundingClientRect();
+    const searchBtnRect = searchBtn.getBoundingClientRect();
+    const editBtnRect = editBtn.getBoundingClientRect();
+    const searchIconRect = searchIcon.getBoundingClientRect();
+    const editIconRect = editIcon.getBoundingClientRect();
+
+    expect(searchBtnRect.width).toBeGreaterThanOrEqual(20);
+    expect(searchBtnRect.height).toBeGreaterThanOrEqual(20);
+    expect(editBtnRect.width).toBeGreaterThanOrEqual(20);
+    expect(editBtnRect.height).toBeGreaterThanOrEqual(20);
+    expect(searchIconRect.width).toBeGreaterThan(5);
+    expect(editIconRect.width).toBeGreaterThan(5);
+    expect(getComputedStyle(searchBtn).color).toBe('rgb(255, 255, 255)');
+    expect(editBtnRect.right).toBeLessThanOrEqual(tableRect.right + 2);
+  });
 });
