@@ -7,7 +7,8 @@ import { User } from '../_models/user';
 @Component({
     selector: 'app-progress',
     templateUrl: './progress.component.html',
-    styleUrls: ['./progress.component.css']
+    styleUrls: ['./progress.component.css'],
+    standalone: false
 })
 export class ProgressComponent implements OnInit {
 

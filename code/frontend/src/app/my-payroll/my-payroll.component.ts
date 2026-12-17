@@ -11,7 +11,8 @@ import { CompletedOrderService } from '../_services/completedOrders.service';
 @Component({
     selector: 'app-my-payroll',
     templateUrl: './my-payroll.component.html',
-    styleUrls: ['./my-payroll.component.css']
+    styleUrls: ['./my-payroll.component.css'],
+    standalone: false
 })
 export class MyPayrollComponent implements OnInit {
 

@@ -6,9 +6,10 @@ import { Router } from '@angular/router';
 import { MenuItem } from 'primeng/api';
 
 @Component({
-  selector: 'app-contractors',
-  templateUrl: './contractors.component.html',
-  styleUrls: ['./contractors.component.css']
+    selector: 'app-contractors',
+    templateUrl: './contractors.component.html',
+    styleUrls: ['./contractors.component.css'],
+    standalone: false
 })
 export class ContractorsComponent implements OnInit {
 

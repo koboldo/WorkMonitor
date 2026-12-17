@@ -17,7 +17,8 @@ import { ExportService } from 'app/_services/export.service';
 @Component({
     selector: 'app-wo',
     templateUrl: './wo.component.html',
-    styleUrls: ['./wo.component.css']
+    styleUrls: ['./wo.component.css'],
+    standalone: false
 })
 export class WoComponent implements OnInit {
 

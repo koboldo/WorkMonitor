@@ -163,8 +163,9 @@
                     </div>-->
 
                     <div class="form-group">
-                        <p-radioButton name="poolgroup" value="Y" [(ngModel)]="user.isFromPool" label="Pula (TAK)"></p-radioButton>
-                        <p-radioButton name="poolgroup" value="N" [(ngModel)]="user.isFromPool" label="Pula (NIE)"></p-radioButton>
+                        <p-radioButton name="poolgroup" value="Y" [(ngModel)]="user.isFromPool" inputId="regPoolY"></p-radioButton><label class="p-check-label" for="regPoolY">Pula (TAK)</label>
+                        <span style="padding: 15px;"></span>
+                        <p-radioButton name="poolgroup" value="N" [(ngModel)]="user.isFromPool" inputId="regPoolN"></p-radioButton><label class="p-check-label" for="regPoolN">Pula (NIE)</label>
                     </div>
 
                     <div *ngIf="showProjectFactor()" class="form-group" [ngClass]="{ 'has-error': f.submitted && !projectFactor?.valid }">
@@ -178,15 +179,15 @@
           
 
             <div *ngIf="user.roleCode.indexOf('CN') == -1" class="form-group">
-                <p-radioButton name="activegroup" value="Y" [(ngModel)]="user.isActive" label="Aktywny (Konto - może się logować)"></p-radioButton>
+                <p-radioButton name="activegroup" value="Y" [(ngModel)]="user.isActive" inputId="regActiveY"></p-radioButton><label class="p-check-label" for="regActiveY">Aktywny (Konto - może się logować)</label>
                 <span style="padding: 15px;"></span>
-                <p-radioButton name="activegroup" value="N" [(ngModel)]="user.isActive" label="Nie aktywny (Brak konta)"></p-radioButton>
+                <p-radioButton name="activegroup" value="N" [(ngModel)]="user.isActive" inputId="regActiveN"></p-radioButton><label class="p-check-label" for="regActiveN">Nie aktywny (Brak konta)</label>
             </div>
             <div *ngIf="show">                    
                 <div class="form-group">
-                    <p-radioButton name="employgroup" value="Y" [(ngModel)]="user.isEmployed" label="Jest pracownikiem"></p-radioButton>
+                    <p-radioButton name="employgroup" value="Y" [(ngModel)]="user.isEmployed" inputId="regEmployY"></p-radioButton><label class="p-check-label" for="regEmployY">Jest pracownikiem</label>
                     <span style="padding: 15px;"></span>
-                    <p-radioButton name="employgroup" value="N" [(ngModel)]="user.isEmployed" label="Nie jest pracownikiem"></p-radioButton>
+                    <p-radioButton name="employgroup" value="N" [(ngModel)]="user.isEmployed" inputId="regEmployN"></p-radioButton><label class="p-check-label" for="regEmployN">Nie jest pracownikiem</label>
                 </div>
             </div>
 

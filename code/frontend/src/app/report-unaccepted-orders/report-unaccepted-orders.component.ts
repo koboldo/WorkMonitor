@@ -10,7 +10,8 @@ import { MenuItem } from 'primeng/api';
 @Component({
     selector: 'app-report-unaccepted-orders',
     templateUrl: './report-unaccepted-orders.component.html',
-    styleUrls: ['./report-unaccepted-orders.component.css']
+    styleUrls: ['./report-unaccepted-orders.component.css'],
+    standalone: false
 })
 export class ReportUnacceptedOrdersComponent implements OnInit {
 

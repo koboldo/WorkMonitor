@@ -6,7 +6,8 @@ import { AlertService, AuthenticationService, UserService } from '../_services/i
 @Component({
     selector: 'app-user-reset-password',
     templateUrl: './user-reset-password.component.html',
-    styleUrls: ['./user-reset-password.component.css']
+    styleUrls: ['./user-reset-password.component.css'],
+    standalone: false
 })
 export class UserResetPasswordComponent implements OnInit {
 

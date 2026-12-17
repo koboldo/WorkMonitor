@@ -5,9 +5,10 @@ import { ToolsService, WOService, DictService, AlertService, WorkTypeService, Us
 import { Observable } from 'rxjs';
 
 @Component({
-  selector: 'app-group-assignment-wo',
-  templateUrl: './group-assignment-wo.component.html',
-  styleUrls: ['./group-assignment-wo.component.css']
+    selector: 'app-group-assignment-wo',
+    templateUrl: './group-assignment-wo.component.html',
+    styleUrls: ['./group-assignment-wo.component.css'],
+    standalone: false
 })
 export class GroupAssignmentWoComponent implements OnInit {
 

@@ -1,12 +1,12 @@
 <div style="margin-top: 5px" *ngIf="users" class="p-grid">
   <div class="p-grid" style="width:250px;margin-bottom:10px">
     <div class="p-col-12">
-      <p-radioButton name="group2" value="ALL" label="Pokaż wszystkich" [(ngModel)]="employedOnlyFilter"
-        inputId="preopt1" (onClick)="filter('ALL')"></p-radioButton>
+      <p-radioButton name="group2" value="ALL" [(ngModel)]="employedOnlyFilter"
+        inputId="preopt1" (onClick)="filter('ALL')"></p-radioButton><label class="p-check-label" for="preopt1">Pokaż wszystkich</label>
     </div>
     <div class="p-col-12">
-      <p-radioButton name="group2" value="EMPLOYED_ONLY" label="Ukryjwaj byłych pracowników"
-        [(ngModel)]="employedOnlyFilter" inputId="preopt2" (onClick)="filter('EMPLOYED_ONLY')"></p-radioButton>
+      <p-radioButton name="group2" value="EMPLOYED_ONLY"
+        [(ngModel)]="employedOnlyFilter" inputId="preopt2" (onClick)="filter('EMPLOYED_ONLY')"></p-radioButton><label class="p-check-label" for="preopt2">Ukrywaj byłych pracowników</label>
     </div>
   </div>
   <p-table #tt dataKey="id" [columns]="cols" [value]="users" [rows]="20" [paginator]="true" [resizableColumns]="true"

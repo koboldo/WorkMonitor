@@ -6,7 +6,8 @@ import { Calendar } from '../_models/calendar';
 @Component({
     selector: 'user-leave',
     templateUrl: './user-leave.component.html',
-    styleUrls: ['./user-leave.component.css']
+    styleUrls: ['./user-leave.component.css'],
+    standalone: false
 })
 export class UserLeaveComponent implements OnInit {
 

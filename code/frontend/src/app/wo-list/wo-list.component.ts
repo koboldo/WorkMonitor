@@ -12,7 +12,8 @@ import { Table } from 'primeng/table';
 @Component({
     selector: 'app-wo-list',
     templateUrl: './wo-list.component.html',
-    styleUrls: ['./wo-list.component.css']
+    styleUrls: ['./wo-list.component.css'],
+    standalone: false
 })
 export class WoListComponent implements OnInit {
 

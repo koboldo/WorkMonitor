@@ -104,10 +104,14 @@ describe('UsersTimeStatsComponent', () => {
     expect(component.displayReportResultDialog).toBeTrue();
   });
 
-  it('should show date chooser dialog', () => {
+  it('should show date chooser dialog with manual week mode checkbox label', () => {
     component.showDateChooser();
+    fixture.detectChanges();
     expect(component.displayDateChooserDialog).toBeTrue();
     expect(component.displayReportResultDialog).toBeFalse();
+    const label = fixture.nativeElement.querySelector('label[for="manualWeekMode"]');
+    expect(label).toBeTruthy();
+    expect(label.textContent).toContain('Wybór ręczny tygodni');
   });
 
 });

@@ -6,7 +6,8 @@ import { User, CodeValue } from '../_models/index';
 import {SelectItem} from 'primeng/api'
 
 @Component({
-    templateUrl: 'user-register.component.html'
+    templateUrl: 'user-register.component.html',
+    standalone: false
 })
 
 export class UserRegisterComponent implements OnInit {

@@ -20,7 +20,8 @@ import { ExportService } from 'app/_services/export.service';
 @Component({
     selector: 'app-users-payroll',
     templateUrl: './users-payroll.component.html',
-    styleUrls: ['./users-payroll.component.css']
+    styleUrls: ['./users-payroll.component.css'],
+    standalone: false
 })
 export class UsersPayrollComponent implements OnInit {
 

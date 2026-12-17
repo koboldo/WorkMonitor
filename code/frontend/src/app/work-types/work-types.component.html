@@ -176,9 +176,9 @@
                 <div class="p-col-4"><label for="isFromPool">Kategoria*</label></div>
                 <div class="p-col-8">
                     <div class="form-group" required> 
-                        <p-radioButton name="poolgroup" value="Y" [(ngModel)]="editedWorkType.isFromPool" label="Pula (TAK)"></p-radioButton>
+                        <p-radioButton name="poolgroup" value="Y" [(ngModel)]="editedWorkType.isFromPool" inputId="wtPoolY"></p-radioButton><label class="p-check-label" for="wtPoolY">Pula (TAK)</label>
                         <span style="padding: 15px;"></span>
-                        <p-radioButton name="poolgroup" value="N" [(ngModel)]="editedWorkType.isFromPool" label="Pula (NIE)"></p-radioButton>
+                        <p-radioButton name="poolgroup" value="N" [(ngModel)]="editedWorkType.isFromPool" inputId="wtPoolN"></p-radioButton><label class="p-check-label" for="wtPoolN">Pula (NIE)</label>
                     </div>
                 </div>
             </div>
@@ -186,9 +186,9 @@
               <div class="p-col-4"><label for="isSummable">Grupowalne w protokołach*</label></div>
               <div class="p-col-8">
                   <div class="form-group">
-                      <p-radioButton name="summableGroup" value="Y" [(ngModel)]="editedWorkType.isSummable" label="Grupowalne w protokołach (TAK)"></p-radioButton>
+                      <p-radioButton name="summableGroup" value="Y" [(ngModel)]="editedWorkType.isSummable" inputId="wtSummableY"></p-radioButton><label class="p-check-label" for="wtSummableY">Grupowalne w protokołach (TAK)</label>
                       <span style="padding: 15px;"></span>
-                      <p-radioButton name="summableGroup" value="N" [(ngModel)]="editedWorkType.isSummable" label="Grupowalne w protokołach (NIE)"></p-radioButton>
+                      <p-radioButton name="summableGroup" value="N" [(ngModel)]="editedWorkType.isSummable" inputId="wtSummableN"></p-radioButton><label class="p-check-label" for="wtSummableN">Grupowalne w protokołach (NIE)</label>
                   </div>
               </div>
           </div>

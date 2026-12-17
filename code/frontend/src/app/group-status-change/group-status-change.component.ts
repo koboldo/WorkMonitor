@@ -6,7 +6,8 @@ import { WoComponent } from '../wo/wo.component';
 @Component({
     selector: 'app-group-status-change',
     templateUrl: './group-status-change.component.html',
-    styleUrls: ['./group-status-change.component.css']
+    styleUrls: ['./group-status-change.component.css'],
+    standalone: false
 })
 export class GroupStatusChangeComponent implements OnInit {
 

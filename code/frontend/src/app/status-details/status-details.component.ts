@@ -5,9 +5,10 @@ import { WOService, RelatedItemService, UserService, DictService, AlertService, 
 
 
 @Component({
-  selector: 'app-status-details',
-  templateUrl: './status-details.component.html',
-  styleUrls: ['./status-details.component.css']
+    selector: 'app-status-details',
+    templateUrl: './status-details.component.html',
+    styleUrls: ['./status-details.component.css'],
+    standalone: false
 })
 export class StatusDetailsComponent implements OnInit {
 

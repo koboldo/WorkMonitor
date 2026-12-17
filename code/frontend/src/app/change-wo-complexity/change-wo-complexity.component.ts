@@ -13,7 +13,8 @@ import { TableSummary } from 'app/_models/tableSummary';
 @Component({
     selector: 'app-change-wo-complexity',
     templateUrl: './change-wo-complexity.component.html',
-    styleUrls: ['./change-wo-complexity.component.css']
+    styleUrls: ['./change-wo-complexity.component.css'],
+    standalone: false
 })
 export class ChangeWoComplexityComponent implements OnInit {
     leader:User;

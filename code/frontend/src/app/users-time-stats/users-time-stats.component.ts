@@ -10,9 +10,10 @@ import { ExportService } from 'app/_services/export.service';
 
 
 @Component({
-  selector: 'app-users-time-stats',
-  templateUrl: './users-time-stats.component.html',
-  styleUrls: ['./users-time-stats.component.css']
+    selector: 'app-users-time-stats',
+    templateUrl: './users-time-stats.component.html',
+    styleUrls: ['./users-time-stats.component.css'],
+    standalone: false
 })
 export class UsersTimeStatsComponent extends UsersDisplayComponent{
 

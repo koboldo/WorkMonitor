@@ -177,8 +177,9 @@
           *ngIf="newOrder && assignedVentureRepresentative && assignedVentureRepresentative?.user?.officeCode !== 'WAW'">
           <div class="p-col-2"><label for="generategroup">Generuj numer zlecenia</label></div>
           <div class="form-group p-col-10">
-            <p-radioButton name="generategroup" value="Y" [(ngModel)]="generateWorkNoFlag" label="TAK"></p-radioButton>
-            <p-radioButton name="generategroup" value="N" [(ngModel)]="generateWorkNoFlag" label="NIE"></p-radioButton>
+            <p-radioButton name="generategroup" value="Y" [(ngModel)]="generateWorkNoFlag" inputId="generateWorkNoY"></p-radioButton><label class="p-check-label" for="generateWorkNoY">TAK</label>
+            <span style="padding: 10px;"></span>
+            <p-radioButton name="generategroup" value="N" [(ngModel)]="generateWorkNoFlag" inputId="generateWorkNoN"></p-radioButton><label class="p-check-label" for="generateWorkNoN">NIE</label>
           </div>
         </div>
         <div class="p-grid" style="margin-top: 10px; "

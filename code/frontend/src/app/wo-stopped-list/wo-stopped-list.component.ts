@@ -12,7 +12,8 @@ import { TableSummary } from 'app/_models/tableSummary';
 @Component({
     selector: 'app-wo-stopped-list',
     templateUrl: './wo-stopped-list.component.html',
-    styleUrls: ['./wo-stopped-list.component.css']
+    styleUrls: ['./wo-stopped-list.component.css'],
+    standalone: false
 })
 export class WoStoppedListComponent implements OnInit {
 

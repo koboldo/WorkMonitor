@@ -8,7 +8,8 @@ import { User } from '../_models/user';
 
 @Component({
     selector: 'alert',
-    templateUrl: 'alert.component.html'
+    templateUrl: 'alert.component.html',
+    standalone: false
 })
 @Injectable({
   providedIn: 'root'

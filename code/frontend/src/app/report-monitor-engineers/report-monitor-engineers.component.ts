@@ -21,7 +21,8 @@ import plLocale from '@fullcalendar/core/locales/pl';
 @Component({
     selector: 'app-report-monitor-engineers',
     templateUrl: './report-monitor-engineers.component.html',
-    styleUrls: ['./report-monitor-engineers.component.css']
+    styleUrls: ['./report-monitor-engineers.component.css'],
+    standalone: false
 })
 export class ReportMonitorEngineersComponent implements OnInit {
 

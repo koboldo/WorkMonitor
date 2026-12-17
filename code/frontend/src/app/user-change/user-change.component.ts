@@ -10,7 +10,8 @@ import {  UntypedFormControl, Validators, UntypedFormGroup, }     from '@angular
 @Component({
     selector: 'app-user-change',
     templateUrl: './user-change.component.html',
-    styleUrls: ['./user-change.component.css']
+    styleUrls: ['./user-change.component.css'],
+    standalone: false
 })
 
 

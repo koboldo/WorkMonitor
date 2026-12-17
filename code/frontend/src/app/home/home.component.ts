@@ -9,7 +9,8 @@ import { User } from '../_models/index';
 import { Router } from '@angular/router';
 
 @Component({
-    templateUrl: 'home.component.html'
+    templateUrl: 'home.component.html',
+    standalone: false
 })
 
 export class HomeComponent implements OnInit {

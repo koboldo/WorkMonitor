@@ -15,7 +15,8 @@ import { UserTableSummary } from 'app/_models/userTableSummary';
 @Component({
     selector: 'app-timesheets',
     templateUrl: './timesheets.component.html',
-    styleUrls: ['./timesheets.component.css']
+    styleUrls: ['./timesheets.component.css'],
+    standalone: false
 })
 export class TimesheetsComponent implements OnInit {
 

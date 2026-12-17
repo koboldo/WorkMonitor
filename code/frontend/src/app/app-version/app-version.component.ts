@@ -2,9 +2,10 @@ import { Component, OnInit } from '@angular/core';
 import { VersionService } from '../_services/index';
 
 @Component({
-  selector: 'app-app-version',
-  templateUrl: './app-version.component.html',
-  styleUrls: ['./app-version.component.css']
+    selector: 'app-app-version',
+    templateUrl: './app-version.component.html',
+    styleUrls: ['./app-version.component.css'],
+    standalone: false
 })
 export class AppVersionComponent implements OnInit {
 

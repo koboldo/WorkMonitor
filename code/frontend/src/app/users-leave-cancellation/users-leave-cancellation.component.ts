@@ -8,9 +8,10 @@ import { UserWithSheet } from 'app/_models/userWithSheet';
 import { DatePipe } from '@angular/common'
 
 @Component({
-  selector: 'app-users-leave-cancellation',
-  templateUrl: './users-leave-cancellation.component.html',
-  styleUrls: ['./users-leave-cancellation.component.css']
+    selector: 'app-users-leave-cancellation',
+    templateUrl: './users-leave-cancellation.component.html',
+    styleUrls: ['./users-leave-cancellation.component.css'],
+    standalone: false
 })
 export class UsersLeaveCancellationComponent implements OnInit {
   datepipe :DatePipe = new DatePipe('en-US');

@@ -14,7 +14,8 @@ import { UserTableSummary } from 'app/_models/userTableSummary';
 @Component({
     selector: 'app-users-display',
     templateUrl: './users-display.component.html',
-    styleUrls: ['./users-display.component.css']
+    styleUrls: ['./users-display.component.css'],
+    standalone: false
 })
 export class UsersDisplayComponent implements OnInit {
 

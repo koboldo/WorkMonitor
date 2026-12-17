@@ -9,9 +9,10 @@ import { Table, TableModule } from 'primeng/table';
 
 
 @Component({
-  selector: 'app-users-payroll-report',
-  templateUrl: './users-payroll-report.component.html',
-  styleUrls: ['./users-payroll-report.component.css']
+    selector: 'app-users-payroll-report',
+    templateUrl: './users-payroll-report.component.html',
+    styleUrls: ['./users-payroll-report.component.css'],
+    standalone: false
 })
 export class UsersPayrollReportComponent extends UsersPayrollComponent implements OnInit {
 

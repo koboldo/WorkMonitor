@@ -13,7 +13,8 @@ import { ProtocolOrdersSummary } from 'app/_models/protocolOrdersSummary';
 @Component({
     selector: 'app-wo-clearing',
     templateUrl: './wo-clearing.component.html',
-    styleUrls: ['./wo-clearing.component.css']
+    styleUrls: ['./wo-clearing.component.css'],
+    standalone: false
 })
 export class WoClearingComponent implements OnInit {
 

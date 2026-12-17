@@ -14,9 +14,10 @@ import { ExportService } from 'app/_services/export.service';
 
 
 @Component({
-  selector: 'app-report-monthly-engineers',
-  templateUrl: './report-monthly-engineers.component.html',
-  styleUrls: ['./report-monthly-engineers.component.css']
+    selector: 'app-report-monthly-engineers',
+    templateUrl: './report-monthly-engineers.component.html',
+    styleUrls: ['./report-monthly-engineers.component.css'],
+    standalone: false
 })
 export class ReportMonthlyEngineersComponent implements OnInit {
 

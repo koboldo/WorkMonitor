@@ -13,7 +13,8 @@ import { forkJoin } from 'rxjs';
 @Component({
     selector: 'app-my-wo',
     templateUrl: './my-wo.component.html',
-    styleUrls: ['./my-wo.component.css']
+    styleUrls: ['./my-wo.component.css'],
+    standalone: false
 })
 export class MyWoComponent implements OnInit {
 

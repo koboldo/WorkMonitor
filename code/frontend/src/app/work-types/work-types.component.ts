@@ -10,7 +10,8 @@ import { MenuItem, SelectItem } from 'primeng/api'
 @Component({
     selector: 'app-work-types',
     templateUrl: './work-types.component.html',
-    styleUrls: ['./work-types.component.css']
+    styleUrls: ['./work-types.component.css'],
+    standalone: false
 })
 export class WorkTypesComponent implements OnInit {
 

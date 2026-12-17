@@ -240,3 +240,19 @@ body .p-datatable.payroll-scroll-table .p-datatable-thead {
 .p-fluid .p-button:not(.p-button-icon-only) {
     width: 100%;
 }
+
+/* PrimeNG 18+: explicit labels for p-checkbox and p-radioButton */
+label.p-check-label {
+    margin-left: 6px;
+    margin-bottom: 0;
+    font-weight: normal;
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+/* PrimeNG 18+: restore spacing between buttons wrapped in legacy .ui-dialog-buttonpane inside dialog footers */
+.p-dialog-footer .ui-dialog-buttonpane {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
